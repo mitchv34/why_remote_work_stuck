@@ -1,0 +1,116 @@
+% Table 1: Target Moments and Identification
+\begin{table}[ht]
+\centering
+\begin{threeparttable}
+\caption{Target Moments and Identification Strategy}
+\label{tab:target_moments}
+\small
+\begin{tabular}{lccl}
+\toprule
+\textbf{Moment} & \textbf{Data (2024)} & \textbf{Std. Error} & \textbf{Primary Parameters} \\
+\midrule
+\multicolumn{4}{l}{\textit{Panel A: Distributional Moments}} \\
+Mean log wage & 3.115 & 0.008 & $A_1$, $a_h$, $b_h$ \\
+Variance log wage & 0.477 & 0.012 & $a_h$, $b_h$, $\sigma$ \\
+$p90/p10$ log wage & 1.529 & 0.023 & $a_h$, $b_h$ \\
+Mean $\alpha$ & 0.158 & 0.003 & $c_0$, $\chi$ \\
+Variance $\alpha$ & 0.104 & 0.005 & $\sigma$, $\chi$ \\
+In-person share & 0.797 & 0.004 & $c_0$, $\chi$ \\
+Hybrid share & 0.090 & 0.003 & $\sigma$, $\chi$ \\
+Remote share & 0.113 & 0.003 & $c_0$, $\sigma$ \\
+Mean $\psi$ & 0.193 & 0.005 & (from data) \\
+\\
+\multicolumn{4}{l}{\textit{Panel B: Wage Regression Moments}} \\
+Flexibility premium ($\beta_\psi$) & 0.676 & 0.089 & $\psi_0$, $\nu$, $\phi$ \\
+Flexibility curvature ($\beta_{\psi^2}$) & $-$0.268 & 0.112 & $\nu$, $\rho$ \\
+Remote work wage ($\beta_\alpha$) & 0.481 & 0.124 & $\rho$, $\psi_0$ \\
+Remote work curvature ($\beta_{\alpha^2}$) & $-$0.402 & 0.156 & $\chi$, $\rho$ \\
+\\
+\multicolumn{4}{l}{\textit{Panel C: Sorting Moment}} \\
+$\alpha$-$\psi$ slope ($\lambda$) & 0.493 & 0.045 & $\sigma$, $\nu$, $c_0$ \\
+\\
+\multicolumn{4}{l}{\textit{Panel D: Non-Teleworkable Job Moments ($\psi=0$)}} \\
+Mean $\alpha$ $|\psi=0$ & 0.025 & 0.002 & (validation) \\
+Wage premium $\psi>0$ & 0.504 & 0.067 & $\psi_0$, $\nu$ \\
+Share $\psi=0$ & 0.405 & 0.006 & (from data) \\
+\\
+\multicolumn{4}{l}{\textit{Panel E: External Moment}} \\
+Market tightness ($\theta$) & 1.155 & 0.089 & $\kappa_0$ \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\small
+\item \textit{Notes:} This table presents the 19 target moments used in SMM estimation. ``Data (2024)'' reports moments computed from the 2024 Current Population Survey. ``Std. Error'' is the bootstrap standard error from 500 resamples. ``Primary Parameters'' indicates which structural parameters are primarily identified by each moment, though the system is jointly identified. Wage regressions control for age, experience, sex, race, education, state fixed effects, and industry fixed effects. Sorting regression controls for demographics and state $\times$ year fixed effects. Work arrangement classifications: in-person ($\alpha \leq 0.2$), hybrid ($0.2 < \alpha < 0.8$), remote ($\alpha \geq 0.8$).
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+% Table 2: Parameter Estimates and Bounds
+\begin{table}[ht]
+\centering
+\begin{threeparttable}
+\caption{Estimated Parameters: Bounds and Transformations}
+\label{tab:parameters}
+\small
+\begin{tabular}{lcccl}
+\toprule
+\textbf{Parameter} & \textbf{Symbol} & \textbf{Bounds} & \textbf{Transform} & \textbf{Role} \\
+\midrule
+\multicolumn{5}{l}{\textit{Panel A: Preference Parameters}} \\
+Taste location & $c_0$ & $[-3, 5]$ & Identity & Mean remote preference \\
+Taste dispersion & $\sigma$ & $[0.37, 7.39]$ & $\exp(x)$ & Preference heterogeneity \\
+Amenity curvature & $\chi$ & $[0.08, 20.1]$ & $\exp(x)$ & Diminishing returns \\
+\\
+\multicolumn{5}{l}{\textit{Panel B: Technology Parameters}} \\
+Remote prod. scale & $\psi_0$ & $[0.05, 20.1]$ & $\exp(x)$ & Base remote efficiency \\
+Skill elasticity & $\phi$ & $[0.05, 20.1]$ & $\exp(x)$ & Skill-remote synergy \\
+Telework elasticity & $\nu$ & $[0.05, 20.1]$ & $\exp(x)$ & Returns to $\psi$ \\
+Substitution param. & $\rho$ & $[0.005, 0.995]$ & $0.5+0.5\tanh(x)$ & In-person/remote subst. \\
+TFP scale & $A_1$ & $[5, 500]$ & Identity & Productivity level \\
+\\
+\multicolumn{5}{l}{\textit{Panel C: Market \& Distribution Parameters}} \\
+Vacancy cost & $\kappa_0$ & $[0.1, 5000]$ & Identity & Posting cost scale \\
+Skill shape 1 & $a_h$ & $[0.37, 20.1]$ & $\exp(x)$ & Beta parameter \\
+Skill shape 2 & $b_h$ & Positive & $\exp(x)$ & Beta parameter \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\small
+\item \textit{Notes:} This table describes the 11 estimated structural parameters. ``Bounds'' show the feasible ranges for the parameters after applying transformations. ``Transform'' indicates the constraint method: identity means no transformation, $\exp(x)$ ensures positivity, and $0.5+0.5\tanh(x)$ maps $\mathbb{R}$ to $(0,1)$. All transformations ensure parameters satisfy their economic constraints during optimization.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}
+
+% Table 3: Fixed Parameters
+\begin{table}[ht]
+\centering
+\begin{threeparttable}
+\caption{Fixed Parameters}
+\label{tab:fixed_params}
+\begin{tabular}{lcll}
+\toprule
+\textbf{Parameter} & \textbf{Symbol} & \textbf{Value} & \textbf{Source/Justification} \\
+\midrule
+\multicolumn{4}{l}{\textit{Panel A: Time and Flow Parameters}} \\
+Discount factor & $\beta$ & 0.996 & Monthly rate (4\% annual) \\
+Separation rate & $\delta$ & 0.011 & JOLTS monthly average \\
+Home production & $b$ & 0.4 & Shimer (2005) calibration \\
+\\
+\multicolumn{4}{l}{\textit{Panel B: Bargaining and Matching}} \\
+Worker bargaining power & $\xi$ & 0.2 & Standard in literature \\
+Matching efficiency & $\gamma_0$ & 1.0 & Normalization \\
+Matching elasticity & $\gamma_1$ & 0.767 & Petrongolo-Pissarides (2001) \\
+\\
+\multicolumn{4}{l}{\textit{Panel C: Cost Function}} \\
+Vacancy cost curvature & $\kappa_1$ & 1.0 & Standard (quadratic costs) \\
+\\
+\multicolumn{4}{l}{\textit{Panel D: Baseline Parameters}} \\
+Baseline TFP & $A_0$ & 0.0 & Not used (absorbed into $A_1$) \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\small
+\item \textit{Notes:} This table lists the 8 parameters that are fixed rather than estimated. Time parameters assume a monthly model period. The separation rate $\delta = 0.011$ corresponds to a monthly separation probability, calibrated to match JOLTS data. Worker bargaining power $\xi = 0.2$ is standard in the search literature. The matching function elasticity $\gamma_1 = 0.767$ is from \citet{petrongolo2001looking}. Home production value $b = 0.4$ is set following \citet{shimer2005calibration}.
+\end{tablenotes}
+\end{threeparttable}
+\end{table}

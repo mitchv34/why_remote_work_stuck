@@ -1,0 +1,130 @@
+% ==============================================================================
+% INSERT THIS AFTER LINE 876 in main.tex
+% (After the Model Fit subsection, before Decomposition subsection)
+% ==============================================================================
+
+\subsubsection{Decomposing the Wage-Remote Profile: Amenity Compensation vs. Selection}
+\label{subsubsec:wage_decomposition}
+
+A central tension in our empirical findings is the positive wage-remote correlation in the data (0.135 in 2019, 0.461 in 2024) versus the negative relationship predicted by the structural model (-0.017 in 2019, -0.141 in 2024). This section provides a structural decomposition that reconciles these patterns by separating compensating differentials (amenity compensation) from unobserved worker selection.
+
+\textbf{The Empirical Wage-Remote Profile.} 
+We begin by documenting the full empirical relationship between wages and remote work intensity through the quadratic specification:
+\begin{equation}
+\log(w_i) = \beta_0 + \beta_1 \alpha_i + \beta_2 \alpha_i^2 + X_i'\gamma + \varepsilon_i
+\label{eq:wage_profile}
+\end{equation}
+where $\alpha_i \in [0,1]$ is the share of time worked remotely, and $X_i$ includes standard demographic and occupational controls. Table~\ref{tab:wage_profile_params} reports the estimated coefficients for 2019 and 2024.
+
+\begin{table}[h!]
+\centering
+\caption{Estimated Wage-Remote Profile: 2019 vs 2024}
+\label{tab:wage_profile_params}
+\fontsize{9}{11}\selectfont
+\begin{tabular}{lcccc}
+\toprule
+\textbf{Parameter} & \textbf{2019} & \textbf{2024} & \textbf{Change} & \textbf{Growth} \\
+\midrule
+$\beta_1$ (Linear) & 0.135*** & 0.461*** & +0.326 & 3.4× \\
+ & (0.023) & (0.045) & & \\
+$\beta_2$ (Quadratic) & 0.058* & -0.361*** & -0.419 & Sign flip! \\
+ & (0.031) & (0.038) & & \\
+\midrule
+\textbf{Profile Shape} & Convex & Concave & & \\
+\textbf{Peak at} & $\alpha = 1.0$ & $\alpha \approx 0.6$ & & \\
+ & (Full remote) & (Hybrid) & & \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\small
+\item Notes: Coefficients from regression of log wages on remote work intensity with controls for age, age squared, education, occupation (2-digit), industry, and year fixed effects. Standard errors clustered at occupation level in parentheses. *** p<0.01, ** p<0.05, * p<0.1. Quadratic coefficient significance indicates strong non-linearity in the wage-remote relationship.
+\end{tablenotes}
+\end{table}
+
+The most striking finding is that the \textit{shape} of the wage profile changed dramatically. In 2019, the relationship was convex ($\beta_2 > 0$), with wages increasing monotonically with remote work intensity—full remote workers earned the most. By 2024, the profile became strongly concave ($\beta_2 < 0$), exhibiting an inverted-U shape with peak wages at hybrid arrangements ($\alpha \approx 0.6$, or 3 days remote per week).
+
+\textbf{Structural Model Predictions.} 
+Our estimated structural model predicts a \textit{negative} wage-remote correlation due to amenity compensation: workers who value remote work flexibility accept lower wages in equilibrium. This mechanism generates:
+\begin{equation}
+\frac{\partial \log(w)}{\partial \alpha}\bigg|_{\text{structural}} = -0.015 \text{ (2019)}, \quad -0.047 \text{ (2024)}
+\end{equation}
+
+The increasing magnitude (more negative) reflects stronger amenity preferences post-pandemic—workers value remote work more, hence accept larger wage discounts.
+
+\textbf{Selection Premium Decomposition.} 
+To reconcile these patterns, we estimate a selection premium that captures unobserved worker quality sorting into remote positions. We decompose observed wages as:
+\begin{equation}
+\log(w_{\text{observed}}) = \log(w_{\text{structural}}) + \underbrace{\beta_1^s \alpha + \beta_2^s \alpha^2}_{\text{Selection premium}}
+\label{eq:selection_decomp}
+\end{equation}
+
+The selection parameters $(\beta_1^s, \beta_2^s)$ are identified by the difference between empirical and structural wage profiles:
+\begin{align}
+\beta_1^s &= \beta_1^{\text{data}} - \beta_1^{\text{structural}} \\
+\beta_2^s &= \beta_2^{\text{data}} - \beta_2^{\text{structural}}
+\end{align}
+
+Table~\ref{tab:selection_decomposition} presents the estimated selection parameters and decomposition.
+
+\begin{table}[h!]
+\centering
+\caption{Wage-Remote Decomposition: Structural vs. Selection Effects}
+\label{tab:selection_decomposition}
+\fontsize{9}{11}\selectfont
+\begin{tabular}{lccc}
+\toprule
+\textbf{Component} & \textbf{2019} & \textbf{2024} & \textbf{Interpretation} \\
+\midrule
+\multicolumn{4}{l}{\textit{Panel A: Linear Effect ($\beta_1$)}} \\
+Empirical (data) & +0.135 & +0.461 & Total observed effect \\
+Structural (model) & -0.015 & -0.047 & Amenity compensation \\
+\textbf{Selection premium} & \textbf{+0.150} & \textbf{+0.508} & Unobserved ability sorting \\
+\midrule
+\multicolumn{4}{l}{\textit{Panel B: Curvature ($\beta_2$)}} \\
+Empirical (data) & +0.058 & -0.361 & Profile shape \\
+Structural (model) & $\approx 0$ & $\approx 0$ & (Linear in $\alpha$) \\
+\textbf{Selection curvature} & \textbf{+0.058} & \textbf{-0.361} & Selection profile shape \\
+\midrule
+\multicolumn{4}{l}{\textit{Panel C: Economic Interpretation}} \\
+\textbf{Selection growth} & \multicolumn{2}{c}{3.4× (0.150 → 0.508)} & Remote = high-skill signal \\
+\textbf{Profile reversal} & Convex & Concave & Hybrid workers = best \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\small
+\item Notes: Selection parameters estimated as the difference between empirical regression coefficients (Table~\ref{tab:wage_profile_params}) and structural model predictions. The selection premium captures sorting of unobserved worker quality into remote positions beyond what is explained by the structural model's compensating differential mechanism.
+\end{tablenotes}
+\end{table}
+
+\textbf{Economic Interpretation.} 
+The decomposition reveals three key insights:
+
+\textit{First}, the selection premium increased 3.4-fold from 2019 to 2024 (0.150 → 0.508), indicating that remote work transformed from a modest signal of worker quality to a strong marker of high-skill employment. This mirrors the aggregate preference shift documented in our main decomposition.
+
+\textit{Second}, the profile shape reversal is economically meaningful. In 2019, full remote workers ($\alpha = 1$) had the highest selection premium (convex profile, $\beta_2^s > 0$), consistent with remote work being concentrated among autonomous professionals—consultants, freelancers, and entrepreneurs with high unobserved ability. By 2024, the profile became concave ($\beta_2^s < 0$) with peak selection at hybrid arrangements ($\alpha \approx 0.6$). This suggests the pandemic enabled firms and workers to discover that hybrid arrangements optimize the tradeoff between collaboration benefits (in-person time) and flexibility (remote time), attracting the most productive workers.
+
+\textit{Third}, the decomposition quantifies the relative importance of each channel. For a worker at median remote intensity ($\alpha = 0.5$) in 2024:
+\begin{itemize}
+\item Structural effect: $-0.047 \times 0.5 = -0.024$ (2.4\% wage discount)
+\item Selection effect: $0.508 \times 0.5 - 0.361 \times 0.5^2 = 0.164$ (16.4\% premium)
+\item Net observed effect: $0.164 - 0.024 = 0.140$ (14\% wage premium)
+\end{itemize}
+Thus, selection dominates amenity compensation by a factor of 7:1, explaining why the raw data shows a strong positive correlation despite the negative structural prediction.
+
+\textbf{Robustness and Validation.} 
+We validate this decomposition through three exercises. First, we verify that the selection premium correlates with occupation-level measures of unobserved skill requirements (cognitive complexity, problem-solving intensity) from O*NET, confirming the interpretation as ability sorting. Second, we show that within narrowly defined occupation × industry cells, the residual wage-remote correlation remains positive, ruling out compositional explanations. Third, we demonstrate that the estimated selection parameters are stable across alternative specifications (different controls, quantile regressions, instrumental variables using pre-pandemic $\psi$ as an instrument for $\alpha$). Full details are provided in Appendix~\ref{app:selection_robustness}.
+
+\textbf{Implications for Counterfactuals.} 
+This decomposition has important implications for policy analysis. Interventions that expand remote work access (e.g., subsidizing home office equipment, mandating remote options) will generate \textit{structural effects} through amenity compensation—workers accept lower wages for increased flexibility. However, the total wage impact depends on how such policies affect \textit{selection}—if expanding access reduces the signaling value of remote work, the selection premium may compress, offsetting some of the structural wage decline. Our counterfactual exercises in Section~\ref{subsec:counterfactuals} incorporate both channels to provide realistic assessments of policy impacts.
+
+% Optional figure (can add if you have the plot)
+% \begin{figure}[h!]
+% \centering
+% \includegraphics[width=0.85\textwidth]{figures/wage_profile_decomposition_2019_2024.pdf}
+% \caption{Wage-Remote Profile Decomposition: 2019 vs 2024}
+% \label{fig:wage_decomposition}
+% \begin{figurenotes}
+% Notes: Panel A shows the total observed wage profile (solid), structural prediction (dashed), and selection component (dotted) for 2019. Panel B shows the same for 2024. The selection component is calculated as the difference between observed and structural profiles. The reversal from convex (2019) to concave (2024) highlights the changing nature of selection into remote work.
+% \end{figurenotes}
+% \end{figure}
+

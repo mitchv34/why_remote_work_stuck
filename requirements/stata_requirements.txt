@@ -1,0 +1,31 @@
+# Stata Requirements for Empirical Analysis
+
+Stata Version: 17 or higher
+
+# Required user-written packages
+# Install with: ssc install packagename
+
+estout          # Enhanced estimation output
+reghdfe         # High-dimensional fixed effects
+ftools          # Fast tools for reghdfe
+ivreg2          # IV/2SLS regression
+outreg2         # Regression output formatting
+moremata        # Mata library extensions
+
+# For multiple imputation
+ice             # Multiple imputation by chained equations
+
+# For visualization
+coefplot        # Coefficient plots
+binscatter      # Binned scatterplots
+
+# Installation commands:
+# ssc install estout
+# ssc install reghdfe
+# ssc install ftools
+# ssc install ivreg2
+# ssc install outreg2
+# ssc install moremata
+# ssc install ice
+# ssc install coefplot
+# ssc install binscatter

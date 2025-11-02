@@ -1,0 +1,122 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+.Python
+env/
+venv/
+*.egg-info/
+.pytest_cache/
+
+# Stata
+*.log
+*.smcl
+
+# Julia
+*.jl.cov
+*.jl.*.cov
+*.jl.mem
+
+# LaTeX
+*.aux
+*.log
+*.out
+*.fls
+*.fdb_latexmk
+*.blg
+*.bbl
+*.synctex.gz
+*.nav
+*.snm
+*.vrb
+.nfs*
+
+# ============================================
+# DATA FILES - Too large for GitHub
+# ============================================
+
+# Processed data (73GB total - use Git LFS or host externally)
+data/processed/cps/*.csv
+data/processed/cps/*.dta
+data/processed/sipp/*.csv
+data/processed/sipp/*.csv.gz
+data/processed/atus/*.csv
+data/processed/atus/*.dta
+data/processed/harmonized/*.csv
+data/processed/harmonized/*.csv.gz
+data/processed/harmonized/*.feather
+data/processed/empirical/*.csv
+data/processed/empirical/*.dta
+data/processed/empirical/*.feather
+
+# Keep small processed files for structure
+!data/processed/empirical/*_variables.csv
+!data/aux/*.csv
+
+# Raw data (never committed)
+data/raw/
+
+# Large simulation files
+data/processed/simulation_scaffolding_all_years.feather
+data/processed/simulation_scaffolding_all_years.csv
+
+# ============================================
+# RESULTS - Optimization outputs (large)
+# ============================================
+
+# Full optimization history (47MB each)
+results/global_optimization/final/*.json
+
+# Keep best parameter files (small YAML)
+!results/global_optimization/final/*_best.yaml
+
+# Snapshots and monitoring (temporary)
+results/global_optimization/snapshots/
+results/global_optimization/monitoring/
+
+# ============================================
+# LOGS - Runtime logs
+# ============================================
+
+logs/*.out
+logs/*.err
+
+# ============================================
+# OS & IDE
+# ============================================
+
+.DS_Store
+Thumbs.db
+._*
+*.swp
+*.swo
+*~
+.vscode/
+.idea/
+*.sublime-*
+
+# ============================================
+# TEMPORARY FILES
+# ============================================
+
+tmp/
+temp/
+*.tmp
+*_backup_*.json
+ga_backup_results_*.json
+
+# Session/development notes (keep in docs/development_logs instead)
+SESSION_*.md
+*_SUMMARY.md
+*_COMPARISON.md
+*_ANALYSIS.md
+CHANGES_APPLIED_*.md
+
+# ============================================
+# GitHub-Friendly Alternative:
+# To include data, use Git LFS:
+#   git lfs track "data/processed/**/*.csv"
+#   git lfs track "data/processed/**/*.feather"
+#   git lfs track "results/**/*.json"
+# ============================================

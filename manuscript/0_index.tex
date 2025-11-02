@@ -1,0 +1,2938 @@
+% Options for packages loaded elsewhere
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  letterpaper,
+  DIV=11,
+  numbers=noendperiod]{scrartcl}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{-\maxdimen} % remove section numbering
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+% Make \paragraph and \subparagraph free-standing
+\makeatletter
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}{
+    \@ifstar
+      \xxxParagraphStar
+      \xxxParagraphNoStar
+  }
+  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
+  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}{
+    \@ifstar
+      \xxxSubParagraphStar
+      \xxxSubParagraphNoStar
+  }
+  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
+  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+\makeatother
+
+
+\usepackage{longtable,booktabs,array}
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+
+
+
+
+
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+ 
+
+
+\KOMAoption{captions}{tableheading}
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Table of contents}
+\else
+  \newcommand\contentsname{Table of contents}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{List of Figures}
+\else
+  \newcommand\listfigurename{List of Figures}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{List of Tables}
+\else
+  \newcommand\listtablename{List of Tables}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figure}
+\else
+  \newcommand\figurename{Figure}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Table}
+\else
+  \newcommand\tablename{Table}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listing}
+\newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={The Great Re-Valuation: Preferences, Technology, and the Rise of Remote Work},
+  pdfauthor={Mitchell Valdes-Bobes; Anna Lukianova},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+
+\title{The Great Re-Valuation: Preferences, Technology, and the Rise of
+Remote Work}
+\author{Mitchell Valdes-Bobes \and Anna Lukianova}
+\date{September 18, 2025}
+\begin{document}
+\maketitle
+\begin{abstract}
+The post-pandemic labor markettured a persistent, increase in remote
+work arrangements. We ask whether this ``Great Re-Valuation'' of work is
+mostly due to a shift in worker preferences for flexibility or advances
+in technology that make remote work more feasible. To answer this, we
+develop and estimate a general equilibrium search model featuring
+heterogeneity in worker skill, firm remote-work efficiency, and
+idiosyncratic worker tastes. We estimate the model's deep parameters via
+Simulated Method of Moments (SMM), disciplined by rich microdata from
+two distinct periods 2019 (pre-pandemic) and 2024 (post-pandemic). The
+analysis reveals that the shift is overwhelmingly driven by a
+\textcolor{red}{profound revaluation of in-office time by workers; this preference shock is quantitatively over $X$ times larger than the concurrent shock to remote work technology}\textbar{}\textcolor{blue}{the shift is overwhelmingly driven by a technological shock that enhanced remote productivity; this technology shock was quantitatively $X$ times larger than the concurrent shift in worker preferences.}.
+Our primary contribution is to provide the first structural
+decomposition of the forces behind the rise of remote work, a
+decomposition made possible by a novel, continuous measure of
+occupational teleworkability that we develop.
+\end{abstract}
+
+
+\section{Introduction}\label{introduction}
+
+The persistence of remote work arrangements in the post-pandemic economy
+cannot be explained solely by
+\textcolor{blue}{advances in digital technology}\textbar{}\textcolor{red}{by changes in workers preferences for remote flexibility};
+it reflects a
+\textcolor{red}{deeper shift in social preferences}\textbar{}\textcolor{blue}{massive improvement of remote-work augmenting technologies}.
+In this paper, we develop and estimate a structural model of the U.S.
+labor market and find that the surge in remote work is overwhelmingly
+explained by
+\textcolor{red}{a fundamental change in worker preferences for workplace flexibility}\textbar{}\textcolor{blue}{by a significant albeit unequally distributed, improvement in remote work productivity}.
+Our estimates reveal that this
+\textcolor{red}{preference shock}\textbar{}\textcolor{blue}{technological improvement}
+was quantitatively over \(X\)\$ times more powerful than concurrent
+\textcolor{blue}{improvements in remote-work technology}\textbar{}\textcolor{red}{preference shift}
+in driving the new equilibrium. This ``Great Re-Valuation'' of work
+arrangements, therefore, reflects a deep-seated shift in
+\textcolor{red}{how workers value their time}\textbar{}\textcolor{blue}{how firms choose to organize},
+with profound implications for the future of the labor market.
+
+This paper quantitatively decomposes the post-pandemic rise of remote
+work, which stabilized at nearly \(X\%\) of U.S. workdays by 2024, a
+\(Y-times\) increase from 2019. We seek to distinguish between two
+potential channels: (1) a preference shock, reflecting a change in
+workers' valuation of the amenity value of remote work, and (2) a
+technology shock, reflecting an improvement in the productivity of
+remote work. We further ask how assortative matching between
+heterogeneous workers and firms shapes the new equilibrium in wages and
+work arrangements, which is characterized by a complex set of empirical
+regularities that simple theories struggle to explain.
+
+To disentangle these channels, we build a general equilibrium search and
+matching model with three key dimensions of heterogeneity: continuously
+distributed latent worker skill, firm-level remote work efficiency, and
+idiosyncratic worker tastes for flexibility. A key innovation of our
+approach is a novel, continuous measure of an occupation's intrinsic
+amenability to remote work, which we construct using machine learning
+techniques. This index allows for a more nuanced identification of firm
+technology and sorting patterns than the binary measures used in prior
+work. We estimate the model's deep parameters separately for 2019 and
+2024 using the Simulated Method of Moments, matching key moments from
+the Current Population Survey (CPS) and the Survey of Income and Program
+Participation (SIPP).
+
+\textcolor{red}{Our estimates reveal a dramatic shift in the structure of worker preferences. We find a significant increase in the parameter governing the average disutility of in-office presence, an effect that is over $N$ times larger than the concurrent increase we estimate in the parameter for baseline remote work technology. Counterfactual simulations confirm this finding: the preference shock alone can explain approximately X\% of the observed shift in the aggregate share of remote work, while the technology shock accounts for only Y\%.}
+
+\textcolor{blue}{Our estimates reveal a significant technological shock that enhanced the viability and productivity of remote work. We find a substantial increase in the parameters governing remote work technology, an effect that is over $N$ times larger than the concurrent shift we estimate in worker preferences for flexibility. Counterfactual simulations confirm this finding: the technology shock alone can explain approximately X\% of the observed shift in the aggregate share of remote work, while the preference shock accounts for only Y\%.}
+
+Our work builds on and contributes to two key literatures. First, we
+extend the rich empirical literature that documents the rise of remote
+work and its correlates. We contribute to the foundational work on
+classifying occupational teleworkability by developing a continuous,
+data-driven index that moves beyond the limitations of binary
+classifications. Crucially, we move beyond documenting stylized facts to
+provide the first structural estimation that decomposes the underlying
+forces. Second, we apply the canonical framework of structural search
+models with sorting to the novel and policy-relevant question of
+workplace flexibility, demonstrating how these models can be used to
+understand the complex new equilibrium in the post-pandemic labor
+market.
+
+The remainder of the paper is organized as follows. Section 2 presents
+the data and frames the key empirical patterns as three motivating
+puzzles. Section 3 develops the structural model. Section 4 details the
+estimation strategy and identification. Section 5 presents the main
+parameter estimates and discusses model fit. Section 6 uses
+counterfactual simulations to decompose the roles of preferences,
+technology, and sorting. Section 7 concludes.
+
+\section{Data and Stylized Facts of the Remote Work
+Landscape}\label{data-and-stylized-facts-of-the-remote-work-landscape}
+
+The rise of remote work is a major structural shift in the modern labor
+market, but rigorous assessment requires moving beyond anecdote and
+coarse classifications. This section establishes the empirical
+foundation and vocabulary for our analysis in two parts. First, we
+introduce a continuous, data-driven index of an occupation's intrinsic
+amenability to remote work or teleworkability, denoted \(\psi\). We
+detail its construction, validate its accuracy, and use it to map the
+technological landscape of remote-work potential across the U.S. labor
+market. Second, using this high-resolution lens, we document a set of
+stylized facts that reveal three core empirical puzzles: \((i)\) a
+persistent, concave wage premium for remote-work potential, even after
+controlling for observable worker and occupation characteristics;
+\((ii)\) the widespread prevalence of hybrid work arrangements that defy
+simple corner-solution predictions; and \((iii)\) substantial dispersion
+in work arrangements among observationally identical workers within the
+same job. These puzzles motivate the structural sorting model with
+heterogeneous agents developed in the sections that follow.
+
+\subsection{A Novel Tool to Analyze Remote Work
+Potential}\label{a-novel-tool-to-analyze-remote-work-potential}
+
+Before presenting the motivating puzzles of our paper, it is essential
+to establish the credibility and utility of our key empirical tool: a
+continuous teleworkability index, denoted as \(\psi\). In this section
+we introduce the index, detail its construction and validation, and then
+use it to map the distribution of remote work in the labor market.
+
+\textbf{A Data-Driven Measure of Occupational Technology}
+
+We frame the \(\psi\) index not merely as a variable, but as a new
+analytical ``lens'' that provides a high-resolution map of the remote
+work landscape. This lens offers a more nuanced view than the binary
+classifications introduced by {[}CITE DN{]}. While foundational, a
+simple ``teleworkable'' or ``not teleworkable'' flag necessarily masks
+significant heterogeneity. The limitations of a binary approach can be
+made intuitive by considering three occupations: a construction worker,
+a call-center operator, and a software engineer. A binary system
+correctly identifies the construction worker as non-teleworkable and
+flags both the operator and the engineer as teleworkable. However, the
+productivity implications and potential for collaborative synergies
+differ profoundly between the latter two. For the call-center operator,
+remote productivity may be similar to in-office work. For the software
+engineer, the collaborative aspect of the job might be impacted by the
+lack of face-to-face contact, affecting productivity. A continuous
+measure is required to capture these distinctions.
+
+\textbf{Construction}
+
+Our methodology builds upon the foundational work of {[}CITE DN{]}, who
+pioneered the classification of occupations based on their suitability
+for remote work. Their approach relies on classifying occupations as
+either teleworkable or not based on specific O*NET dimensions. Our
+methodology advances this work in two crucial ways.
+
+First, as motivated above, we construct a continuous index rather than a
+binary flag. This allows \(\psi\) to capture the \emph{degree} to which
+an occupation is amenable to remote work, providing a richer, more
+realistic measure of occupational technology.
+
+Second, our index is data-driven and predictive, not based on
+subjective, a priori rules. We train a two-stage machine learning model
+on objective survey evidence of remote work feasibility from the
+\href{https://www.bls.gov/ors/}{Bureau of Labor Statistics' Occupational
+Requirements Survey (ORS)}. The ORS is uniquely suited to serve as our
+ground truth because it assesses whether telework is permitted as a
+regular part of performing a job's ``critical function.'' The survey's
+definition is nuanced: it codes telework as feasible even if some tasks
+require in-person contact (e.g., a lawyer who can do most work from home
+but must occasionally appear in court), but not if the core function
+requires a physical presence (e.g., a delivery driver). This focus on
+the intrinsic, regular potential for remote work---rather than ad hoc or
+emergency arrangements---provides a direct, objective measure of
+occupational amenability that is perfect for training our model. This
+data-driven approach allows the model to discover complex, non-linear
+relationships between a rich set of over 200 occupational
+characteristics from the O*NET database and an occupation's intrinsic
+potential for remote work.
+
+The model architecture is designed to address the zero-inflated nature
+of remote work potential. The first stage employs a Random Forest
+classifier to distinguish occupations with any remote work potential
+(\(\psi>0\)) from those with none (\(\psi=0\)). For occupations
+identified as ``remote-amenable,'' a second-stage Random Forest
+regressor then estimates the continuous share of remote-workable jobs.
+By training this model on the intersection of the ORS and O\emph{NET
+datasets, we can identify the most predictive characteristics of remote
+work suitability. The trained model is then used to impute a remote work
+potential score for all occupations in the O}NET database. The final
+output is the comprehensive index, \(\psi \in [0,1]\), representing the
+predicted fraction of jobs within an occupation that are intrinsically
+suitable for remote work.
+
+\textbf{Validation}
+
+To move the index from a ``black box'' to an intuitive and credible
+measure, it is vital to demonstrate that it captures a meaningful
+economic concept. This validation proceeds in three steps: assessing the
+model's predictive accuracy, interpreting its key drivers, and examining
+the real-world occupations it identifies at the extremes.
+
+First, we evaluate the predictive performance of the two-stage model on
+a held-out test set to ensure its technical robustness. The results are
+summarized in Table~\ref{tbl-ml-performance}. The first-stage classifier
+performs exceptionally well, achieving an F1-score of
+\textbf{\(0.948\)}. This high score is driven by an excellent recall of
+\textbf{\(0.994\)}, indicating the model successfully identifies nearly
+all true teleworkable occupations, and a strong precision of
+\textbf{\(0.906\)}. For the second-stage regressor, the model explains
+\textbf{\(56.8\%\)} of the variance in remote work potential
+(\(R^2=0.568\)). More intuitively, the Mean Absolute Error (MAE) is a
+low \textbf{0.069}, showing that, on average, our model's prediction for
+an occupation's \(\psi\) score deviates from the true value by only
+\textbf{\(6.9\) percentage points}. Taken together, these strong
+performance metrics confirm the model's robust predictive power and its
+suitability for creating a credible teleworkability index.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.0909}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1364}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.6545}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.1182}}@{}}
+\caption{Model Performance
+Metrics}\label{tbl-ml-performance}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Stage
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Metric
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Description
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Value
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Stage
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Metric
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Description
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Value
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Stage 1: Classifier} & Accuracy & Overall percentage of
+occupations correctly classified. & 0.952 \\
+& Precision & Of occupations predicted as \(\psi>0\), the percentage
+that truly are. & 0.906 \\
+& Recall & Of occupations that are truly \(\psi>0\), the percentage we
+correctly identify. & 0.994 \\
+& F1-Score & A single metric balancing Precision and Recall. & 0.948 \\
+\textbf{Stage 2: Regressor} & R-Squared (\(R^2\)) & Proportion of
+variance in the true \(\psi\) scores explained by the model. & 0.568 \\
+& MAE & The average absolute difference between predicted and true
+\(\psi\) scores. & 0.069 \\
+\end{longtable}
+
+Second, to ensure the model is not just accurate but also intuitive, we
+examine the O*NET features that drive its predictions. We report the MDI
+(Mean Decrease in Impurity) importance for the top features in
+Table~\ref{tbl-Classifier-feature-importance} for the classifier and
+Table Table~\ref{tbl-Regressor-feature-importance} for the regressor.
+This metric quantifies how much each feature contributes to the model's
+decision-making accuracy by measuring how effectively it helps to create
+pure nodes in the decision trees.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\caption{Classifier Feature
+Importance}\label{tbl-Classifier-feature-importance}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Feature
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+MDI Importance
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Direction
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Feature
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+MDI Importance
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Direction
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Stamina & 0.050 & \textcolor{red}{$(-)$} Decreases Teleworkability \\
+Extent Flexibility & 0.050 & \textcolor{red}{$(-)$} Decreases
+Teleworkability \\
+Dynamic Strength & 0.048 & \textcolor{red}{$(-)$} Decreases
+Teleworkability \\
+Static Strength & 0.048 & \textcolor{red}{$(-)$} Decreases
+Teleworkability \\
+Trunk Strength & 0.047 & \textcolor{red}{$(-)$} Decreases
+Teleworkability \\
+Gross Body Coordination & 0.041 & \textcolor{red}{$(-)$} Decreases
+Teleworkability \\
+Multilimb Coordination & 0.040 & \textcolor{red}{$(-)$} Decreases
+Teleworkability \\
+Written Expression & 0.040 & \textcolor{blue}{$(+)$} Increases
+Teleworkability \\
+Arm-Hand Steadiness & 0.040 & \textcolor{red}{$(-)$} Decreases
+Teleworkability \\
+Manual Dexterity & 0.039 & \textcolor{red}{$(-)$} Decreases
+Teleworkability \\
+\end{longtable}
+
+The features identified by the model align strongly with economic
+intuition. Table Table~\ref{tbl-Classifier-feature-importance} (the
+classifier) shows that the ability to work remotely at all is primarily
+determined by the absence of physical tasks as requirements to perform
+an occupation. The most important features are all physical requirements
+that negatively impact teleworkability, such as Stamina, Extent
+Flexibility, and various forms of physical strength. Conversely, an
+analytical skill like Written Expression is a positive predictor.
+
+Table Table~\ref{tbl-Regressor-feature-importance} (the regressor)
+reveals that among this set of remote amenable jobs, the degree of
+remote potential is predicted by a similar trade-off. The model assigns
+a lower \(\psi\) score to occupations that still require tasks like
+Handling and Moving Objects or Assisting and Caring for Others.
+Conversely, it assigns a higher score to jobs that heavily involve tasks
+like Working with Computers and Systems Analysis. This confirms that our
+index is not a statistical black box but is capturing a meaningful
+economic concept of what makes a job technologically suited for remote
+work.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\caption{Regressor Feature
+Importance}\label{tbl-Regressor-feature-importance}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Feature
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+MDI Importance
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Direction
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Feature
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+MDI Importance
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Direction
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Handling and Moving Objects & 0.188 & \textcolor{red}{$(-)$} Decreases
+Teleworkability \\
+Controlling Machines and Processes & 0.083 & \textcolor{red}{$(-)$}
+Decreases Teleworkability \\
+Assisting and Caring for Others & 0.057 & \textcolor{red}{$(-)$}
+Decreases Teleworkability \\
+Performing General Physical Activities & 0.047 & \textcolor{red}{$(-)$}
+Decreases Teleworkability \\
+Working with Computers & 0.045 & \textcolor{blue}{$(+)$} Increases
+Teleworkability \\
+Stamina & 0.020 & \textcolor{red}{$(-)$} Decreases Teleworkability \\
+Explosive Strength & 0.020 & \textcolor{red}{$(-)$} Decreases
+Teleworkability \\
+Gross Body Coordination & 0.019 & \textcolor{red}{$(-)$} Decreases
+Teleworkability \\
+Systems Analysis & 0.018 & \textcolor{blue}{$(+)$} Increases
+Teleworkability \\
+Hearing Sensitivity & 0.017 & \textcolor{red}{$(-)$} Decreases
+Teleworkability \\
+\end{longtable}
+
+Finally, a review of occupations with the highest and lowest \(\psi\)
+scores serves as a powerful real-world validity check. As shown in
+Table~\ref{tbl-occupation-ranking}, the index correctly identifies
+knowledge-intensive roles like lawyers, marketing managers, and
+financial specialists at the top of the distribution. Conversely, manual
+or service-based roles requiring physical presence, such as construction
+workers, assemblers, and food service workers, are correctly identified
+as having zero potential for remote work.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4500}}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1000}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4500}}@{}}
+\caption{Occupations ranked by average
+(\(\psi\)).}\label{tbl-occupation-ranking}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Top 10 Occupations
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Avg \(\psi\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Sample of Occupations with \(\psi\) = 0
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Top 10 Occupations
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Avg \(\psi\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Sample of Occupations with \(\psi\) = 0
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Lawyers, Judges, and Related Workers & 0.824 & Entertainment Attendants
+and Related Workers \\
+Advertising, Marketing, Promotions, Public Relations, and Sales Managers
+& 0.695 & Supervisors of Farming, Fishing, and Forestry Workers \\
+Sales Representatives, Wholesale and Manufacturing & 0.605 & Forest,
+Conservation, and Logging Workers \\
+Mathematical Science Occupations & 0.590 & Metal Workers and Plastic
+Workers \\
+Operations Specialties Managers & 0.580 & Other Teachers and
+Instructors \\
+Architects, Surveyors, and Cartographers & 0.571 & Supervisors of
+Protective Service Workers \\
+Physical Scientists & 0.569 & Other Food Preparation and Serving Related
+Workers \\
+Financial Specialists & 0.519 & Material Moving Workers \\
+Sales Representatives, Services & 0.478 & Firefighting and Prevention
+Workers \\
+Business Operations Specialists & 0.466 & Construction Trades Workers \\
+& & \\
+\(\mathbb{E}[\psi \mid \psi > 0] = 0.215\) & & Share \(\psi = 0\):
+26.1\% \\
+\end{longtable}
+
+\subsubsection{The Uneven Terrain of the Modern Labor
+Market}\label{the-uneven-terrain-of-the-modern-labor-market}
+
+Next we use our index \(\psi\) to paint a broad-strokes picture of the
+labor market. The central themes that emerge are the scarcity of
+high-amenability jobs and the powerful concentration of these jobs among
+specific workers and industries. This descriptive groundwork is not
+merely background information; it establishes the necessary
+preconditions for our subsequent puzzles to be economically meaningful.
+By first establishing that high remote-work potential is scarce and
+unequally distributed, we highlight the importance of a model for
+understanding how it is allocated and priced in equilibrium.
+
+\textbf{The Extensive and Intensive Margins}
+
+Evidence reveals a ``remote work desert.'' As shown in
+Figure~\ref{fig-psi-proportions}, a large and stable fraction of the
+U.S. workforce is employed in occupations with no intrinsic potential
+for remote work (\(\psi=0\)). This figure, showing the extensive margin,
+highlights that the portion of employment in non-teleworkable
+occupations has been constant around \(45\%\) from \(2019\) to \(2024\).
+
+\begin{figure}
+
+\centering{
+
+\includegraphics[width=0.8\linewidth,height=\textheight,keepaspectratio]{figures/psi_proportions_by_year.png}
+
+}
+
+\caption{\label{fig-psi-proportions}Proportion of Workers by Remote Work
+Amenability}
+
+\end{figure}%
+
+Furthermore, for the subset of jobs with any remote potential
+(\(\psi>0\)), the intensive margin reveals that high-amenability is
+rare. Figure~\ref{fig-psi-distribution} plots the employment-weighted
+distribution of the \(\psi\) index, which is heavily skewed toward lower
+values. This reinforces the core idea that high-amenability jobs (e.g.,
+\(\psi>0.5\)) are the exception, not the rule. This scarcity is
+consistent feature of the labor market in pre and post pandemic periods,
+and is a key driver of the sorting patterns we document next.
+
+\begin{figure}
+
+\centering{
+
+\includegraphics[width=0.8\linewidth,height=\textheight,keepaspectratio]{figures/psi_distribution_by_year_box.png}
+
+}
+
+\caption{\label{fig-psi-distribution}Distribution of Remote Work
+Potential for Amenable Jobs}
+
+\end{figure}%
+
+\textbf{The Sorting Landscape}
+
+Finally, descriptive evidence illustrates the powerful sorting of
+workers into these scarce, high-\(\psi\) jobs.
+Table~\ref{tbl-quartile-distribution} shows a dramatic educational
+gradient: while \(71.2\%\) of workers with a high school education or
+less are concentrated in the lowest quartile of remote work potential,
+\(40.7\%\) of college-educated workers are in the highest quartile. This
+is complemented by strong industry concentration, with Finance and
+Professional Services overwhelmingly represented in high-\(\psi\)
+occupations.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.6000}}
+  >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1000}}
+  >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1000}}
+  >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1000}}
+  >{\centering\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1000}}@{}}
+\caption{Distribution of demographic and industry groups across \(\psi\)
+quartiles. Numbers in parentheses show overall share of
+workforce.}\label{tbl-quartile-distribution}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Group
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Lowest 25\%
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+2nd Quartile
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+3rd Quartile
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Highest 25\%
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Group
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Lowest 25\%
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+2nd Quartile
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+3rd Quartile
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Highest 25\%
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Education Distribution} & & & & \\
+Bachelor's+ (41.1\%) & 16.1\% & 9.9\% & 33.3\% & 40.7\% \\
+Some College/Associate (26.4\%) & 50.4\% & 5.7\% & 26.2\% & 17.7\% \\
+High School or Less (32.5\%) & 71.2\% & 4.4\% & 15.2\% & 9.2\% \\
+& & & & \\
+\textbf{Gender Distribution} & & & & \\
+Male (52.9\%) & 50.6\% & 4.7\% & 18.9\% & 25.8\% \\
+Female (47.1\%) & 34.6\% & 9.6\% & 33.1\% & 22.7\% \\
+& & & & \\
+\textbf{Top Industries (by \% in Highest Quartile)} & & & & \\
+Finance Insurance (5.2\%) & 4.6\% & 0.3\% & 21.8\% & 73.3\% \\
+Professional Scientific Technical (8.2\%) & 6.4\% & 0.3\% & 25.8\% &
+67.4\% \\
+Management Companies (0.1\%) & 5.6\% & 0.7\% & 35.0\% & 58.7\% \\
+Information (1.8\%) & 14.1\% & 0.1\% & 28.1\% & 57.6\% \\
+Wholesale Trade (2.1\%) & 33.4\% & 1.1\% & 13.8\% & 51.7\% \\
+Real Estate Rental (1.6\%) & 23.6\% & 0.2\% & 35.4\% & 40.8\% \\
+Utilities (1.0\%) & 39.6\% & 0.3\% & 33.1\% & 26.9\% \\
+Public Administration (5.7\%) & 32.8\% & 1.3\% & 41.2\% & 24.7\% \\
+Manufacturing (10.1\%) & 46.6\% & 0.5\% & 28.4\% & 24.6\% \\
+Mining Oil Gas (0.4\%) & 58.6\% & 0.1\% & 18.7\% & 22.6\% \\
+\end{longtable}
+
+This clear occupational divide drives the powerful educational sorting
+we document. By plotting the average teleworkability index (\(\psi\)) by
+educational attainment from 2019 to 2024.
+(Figure~\ref{fig-psi-by-education}) we ilustrate two crucial facts.
+First, a clear and persistent educational hierarchy exists:
+post-graduates consistently work in occupations with the highest average
+\(\psi\), followed by those with bachelor's degrees, some college, and
+high school degrees. Second, these average levels are remarkably stable,
+indicating that the pandemic did not fundamentally alter which
+educational groups have access to remote-amenable occupations, but
+rather accelerated the use of that pre-existing potential. This
+descriptive fact of strong assortative matching serves as the natural
+jumping-off point for our first motivating puzzle.
+
+\begin{figure}
+
+\centering{
+
+\includegraphics[width=0.8\linewidth,height=\textheight,keepaspectratio]{figures/psi_by_education_time_series.png}
+
+}
+
+\caption{\label{fig-psi-by-education}Average Teleworkability Index by
+Education Level}
+
+\end{figure}%
+
+\subsection{Why is Remote-Work Potential Priced in the
+Market?}\label{why-is-remote-work-potential-priced-in-the-market}
+
+The sorting of highly educated workers into remote-amenable jobs is a
+stark descriptive fact. A simple human capital model would predict that
+once we control for education and other observable skills, any wage
+premium associated with an occupation's technology should disappear. Our
+first puzzle, therefore, is not simply that sorting occurs, but that a
+significant wage premium for an occupation's remote work potential
+persists after accounting for these observable characteristics. This
+finding creates a challenge for simple models and points directly toward
+the importance of sorting on a latent, unobserved skill dimension, which
+we label \$\(h\).
+
+The core evidence is presented in \textbf{?@tbl-wage-flexibility}, which
+documents this persistent premium through a series of Mincer-style wage
+regressions. The specification progressively introduces controls to
+isolate the relationship between our teleworkability index, \(\psi\) and
+\(\log\) wages, including a quadratic term to capture potential
+non-linearities. The goal of this exercise is not to claim a causal
+``return to \(\psi\),'' but to provide evidence consistent with a
+sorting mechanism where higher-skilled workers---both observably and
+unobservably---sort into high-\(\psi\) jobs.
+
+\% Auto-generated regression table
+
+\begin{table}[!htbp]
+    \centering
+    \caption{Wage–Flexibility ($\psi$) Relationship, Quadratic vs Linear}
+    \label{tab:wage_flexibility}
+    \begin{tabular}{lrrrrr}
+\toprule
+                                         &          \multicolumn{5}{c}{$\log(\text{Wage})$}          \\ 
+\cmidrule(lr){2-6} 
+                                         &       (1) &       (2) &       (3) &       (4) &       (5) \\ 
+\midrule
+Teleworkability Index $(\psi)$           &  1.699*** &  0.945*** &  0.941*** &  0.770*** &  0.530*** \\ 
+                                         &   (0.010) &   (0.009) &   (0.009) &   (0.009) &   (0.015) \\ 
+Squared Teleworkability Index $(\psi^2)$ & -0.876*** & -0.527*** & -0.536*** & -0.399*** & -0.240*** \\ 
+                                         &   (0.014) &   (0.013) &   (0.013) &   (0.013) &   (0.019) \\ 
+\midrule
+State Fixed Effects                      &           &           &       Yes &       Yes &       Yes \\ 
+Year Fixed Effects                       &           &           &       Yes &       Yes &       Yes \\ 
+Industry Fixed Effects                   &           &           &           &       Yes &           \\ 
+Occupation Fixed Effects                 &           &           &           &           &       Yes \\ 
+\midrule
+Observations                             &   638,406 &   638,406 &   638,406 &   638,406 &   638,406 \\ 
+$R^2$                                    &     0.181 &     0.356 &     0.364 &     0.401 &     0.421 \\ 
+$R^2_{\text{Within}}$                    &           &           &     0.348 &     0.237 &     0.137 \\ 
+Controls:                                &        No &       Yes &       Yes &       Yes &       Yes \\ 
+\bottomrule
+\end{tabular}
+
+\end{table}
+
+The most comprehensive specification, corresponding to Column (5) in the
+table, is given by:
+
+\[
+\log(w_i) = \beta_1 \psi_j + \beta_2 \psi_j^2 + \mathbf{X}_i'\Gamma + \gamma_s + \delta_t + \zeta_o + \epsilon_i
+\]
+
+Where \(\log(w_i)\) is the logarithm of real wages for individual \(i\),
+\(\psi_j\) is the teleworkability (or remote amenability) index of their
+occupation \(j\), \(\mathbf{X}_i\) is a vector of demographic and
+educational controls, and \(\gamma_s\), \(\delta_t\), and \(\zeta_o\)
+are full sets of fixed effects for state, year, and occupation,
+respectively.
+
+\textbf{?@tbl-wage-flexibility} systematically documents the wage
+premium associated with teleworkability by progressively adding controls
+to this specification. The analysis begins with a large, unconditional
+correlation in Column \((1)\). The subsequent addition of demographic
+controls and education in Columns \((2)\) and \((3)\) reduces the
+magnitude of the coefficient on \(\psi\), indicating that much of the
+premium is explained by higher-skilled workers sorting into
+high-\(\psi\) jobs. However, the premium remains large and statistically
+significant. Finally, the inclusion of detailed industry and broad
+\textbf{occupation group} fixed effects in Columns \((4)\) and \((5)\)
+further attenuates the coefficient, yet it remains positive and
+significant. This final result is particularly telling, as it reveals
+that even \emph{within} similar occupational categories, a higher
+potential for remote work is associated with higher wages, suggesting
+\(\psi\) is a priced job amenity that captures technological differences
+not fully explained by standard occupational classifications.
+
+While the regressions on \textbf{?@tbl-wage-flexibility} establish the
+existence of the premium, Figure~\ref{fig-wage-flexibility-residuals}
+visualizes its non-linear and concave nature. The binned scatter plot,
+which shows the relationship after partialling out a full set of
+demographic and educational controls, clearly illustrates that the wage
+premium flattens out at the highest levels of remote-work potential.
+This concavity, captured by the negative and significant coefficient on
+the squared term \((\psi^2)\) in our regressions, is an important
+feature that our structural model is designed to rationalize.
+
+\begin{figure}
+
+\centering{
+
+\includegraphics[width=0.8\linewidth,height=\textheight,keepaspectratio]{figures/wage_flexibility_residuals.png}
+
+}
+
+\caption{\label{fig-wage-flexibility-residuals}Visualizing the
+non-linear wage premium for teleworkability. Binned scatter plot of
+residual \(\log\) wages against the residual teleworkability index
+\((\psi)\), based on the regression with full demographic and
+educational controls. The solid red line (quadratic fit) clearly
+illustrates the concave relationship: the wage premium associated with
+an occupation's remote work potential is substantial but flattens out at
+the highest levels of amenability.}
+
+\end{figure}%
+
+This empirical evidence of a persistent, concave wage premium for
+occupational remote work potential that survives controls for education
+is the primary motivation for our structural model. The model is
+explicitly designed to rationalize this fact through two key mechanisms:
+
+\begin{itemize}
+\item
+  \textbf{Positive Assortative Matching:} The existence of a premium
+  after controlling for observables motivates the complementarity
+  between latent worker skill \((h)\) and occupational technology
+  (\(\psi\)).
+\item
+  \textbf{Non-Linear Production:} The concavity of the premium motivates
+  the use of a CES production function, which allows for diminishing
+  returns and a flexible, non-linear relationship between in-person and
+  remote work.
+\end{itemize}
+
+Of course. Let's write this subsection using the excellent plot you
+provided and then explore some other visualizations that could further
+strengthen the argument.
+
+Here is the complete subsection draft.
+
+\subsubsection{The Great Re-Valuation: A Structural Shift in the Price
+of Remote
+Work}\label{the-great-re-valuation-a-structural-shift-in-the-price-of-remote-work}
+
+Our analysis thus far has established the
+\textcolor{red}{key relationships in the post-pandemic labor market}.
+However, our central premise of a ``Great Re-Valuation'' requires
+showing that these relationships have fundamentally changed since before
+the pandemic. To test this, we now formally compare the wage premium
+structures of the pre-pandemic (2018-2019) and post-pandemic (2023-2024)
+periods.
+
+To formally test for a structural change in these relationships, we pool
+the data from the pre-pandemic (2018-2019) and post-pandemic (2023-2024)
+periods and estimate the following comprehensive wage regression:
+
+\begin{equation}\phantomsection\label{eq-wage-model-pre-post}{
+\begin{aligned}
+\log(w_{i,j,s,t}) = & \ (\beta_1 \alpha_{i} + \beta_2 \alpha_{i}^2) + (\gamma_1 \psi_{j} + \gamma_2 \psi_{j}^2) \\
+& + \delta_1 (D_{post} \times \alpha_{i}) + \delta_2 (D_{post} \times \alpha_{i}^2) \\
+& + \eta_1 (D_{post} \times \psi_{j}) + \eta_2 (D_{post} \times \psi_{j}^2) \\
+& + \mathbf{X}_i'\mathbf{\Gamma} + \lambda_t + \mu_s + \zeta_o + \epsilon_{i,j,s,t}
+\end{aligned}
+}\end{equation}
+
+where \(\log(w_{i,j,s,t})\) is the log real wage for worker \emph{i} in
+occupation \emph{j}, state \emph{s}, and year \emph{t}. The variable
+\(D_{post}\) is an indicator equal to one for the post-pandemic years
+(2023-2024). The model includes quadratic terms for both remote work
+practice (\(\alpha_i\)) and potential (\(\psi_j\)), a full vector of
+individual controls (\(\mathbf{X}_i\)), and fixed effects for year
+(\(\lambda_t\)), state (\(\mu_s\)), and occupation (\(\zeta_o\)).
+
+The key parameters of interest are the interaction coefficients
+(\(\delta_1, \delta_2, \eta_1, \eta_2\)), which capture the change in
+the wage premium profiles between the pre- and post-pandemic periods. A
+statistically significant coefficient on these interaction terms
+provides a formal test of a structural shift. The results of this
+estimation are presented in {[}Table \#{]}, and we show in
+Figure~\ref{fig-psi-profile-comparison} and
+Figure~\ref{fig-alpha-profile-comparison} the predicted wage premium
+profiles derived from these coefficients, along with their 95\%
+confidence intervals.
+
+\% Auto-generated regression table
+
+\begin{table}[!htbp]
+    \centering
+    \caption{Wage Model Comparison: Pre vs Post Pandemic}
+    \label{tab:wage_model_pre_post_comparison}
+    \begin{tabular}{lrrr}
+\toprule
+                                                                          &         \multicolumn{3}{c}{$\log(\text{Wage})$}         \\ 
+\cmidrule(lr){2-4} 
+                                                                          &          (1) &           (2) &                      (3) \\ 
+\midrule
+Remote Work Intensity $(\alpha)$                                          &     0.342*** &      0.573*** &                 0.351*** \\ 
+                                                                          &      (0.033) &       (0.020) &                  (0.035) \\ 
+Squared Remote Work Intensity $(\alpha)$                                  &      -0.170* &     -0.435*** &                 -0.221** \\ 
+                                                                          &      (0.069) &       (0.020) &                  (0.074) \\ 
+Post-Pandemic Indicator $\times$ Remote Work Intensity $(\alpha)$         &              &               &                 0.218*** \\ 
+                                                                          &              &               &                  (0.039) \\ 
+Post-Pandemic Indicator $\times$ Squared Remote Work Intensity $(\alpha)$ &              &               &                 -0.210** \\ 
+                                                                          &              &               &                  (0.077) \\ 
+Teleworkability Index $(\psi)$                                            &     0.481*** &      0.392*** &                 0.522*** \\ 
+                                                                          &      (0.029) &       (0.031) &                  (0.026) \\ 
+Squared Teleworkability Index $(\psi^2)$                                  &    -0.327*** &        -0.065 &                -0.314*** \\ 
+                                                                          &      (0.036) &       (0.038) &                  (0.033) \\ 
+Post-Pandemic Indicator $\times$ Teleworkability Index $(\psi)$           &              &               &                -0.178*** \\ 
+                                                                          &              &               &                  (0.025) \\ 
+Post-Pandemic Indicator $\times$ Squared Teleworkability Index $(\psi^2)$ &              &               &                 0.272*** \\ 
+                                                                          &              &               &                  (0.034) \\ 
+\midrule
+Year Fixed Effects                                                        &          Yes &           Yes &                      Yes \\ 
+State Fixed Effects                                                       &          Yes &           Yes &                      Yes \\ 
+Occupation Fixed Effects                                                  &          Yes &           Yes &                      Yes \\ 
+\midrule
+Observations                                                              &      181,914 &       177,794 &                  359,708 \\ 
+$R^2$                                                                     &        0.437 &         0.410 &                    0.421 \\ 
+$R^2_{\text{Within}}$                                                     &        0.152 &         0.137 &                    0.143 \\ 
+Sample:                                                                   & Pre-Pandemic & Post-Pandemic & Pooled with Interactions \\ 
+Years:                                                                    &    2018-2019 &     2023-2024 &     2018-2019, 2023-2024 \\ 
+Individual Controls:                                                      &          Yes &           Yes &                      Yes \\ 
+\bottomrule
+\end{tabular}
+
+\end{table}
+
+\paragraph{\texorpdfstring{The Flattening Premium for Potential
+(\(\psi\))}{The Flattening Premium for Potential (\textbackslash psi)}}\label{the-flattening-premium-for-potential-psi}
+
+The first key finding is a structural flattening of the wage premium for
+an occupation's intrinsic teleworkability. In Table {[}Your Table \#{]},
+the interaction term between the post-pandemic indicator and the linear
+\(\psi\) term is negative and highly significant (-0.178), while the
+interaction with the squared term is positive and significant (0.272).
+
+Figure~\ref{fig-psi-profile-comparison} shows that before the pandemic,
+the wage premium for potential was a steep, concave curve (solid blue
+line), indicating that the market paid a significant premium for jobs
+that were teleworkable, but this premium saturated at the highest levels
+of potential. In the post-pandemic era, this relationship has pivoted.
+The profile is now flatter and more linear (dashed orange line).
+
+\begin{figure}
+
+\centering{
+
+\includegraphics[width=0.8\linewidth,height=\textheight,keepaspectratio]{figures/wage_psi_profile_pre_post_with_ci.png}
+
+}
+
+\caption{\label{fig-psi-profile-comparison}Wage Premium Profiles: Pre-
+vs.~Post-Pandemic}
+
+\end{figure}%
+
+This flattening suggests a maturation of the market. Pre-pandemic,
+high-\(\psi\) was a scarce feature of elite jobs, commanding a large
+premium. Post-pandemic, with high potential becoming a standard feature
+in knowledge-based industries, the marginal premium for having a
+slightly higher \(\psi\) score has diminished. The market has shifted
+from pricing the scarce \emph{option} of remote work to pricing its
+actual implementation.
+
+The other side of this re-valuation is the dramatic steepening of the
+premium for the actual remote work share. The interaction terms for
+\(\alpha\) in Table {[}Your Table \#{]} are the opposite of those for
+\(\psi\): the linear interaction is positive and significant (0.218),
+and the quadratic interaction is negative and significant (-0.210).
+
+Figure~\ref{fig-alpha-profile-comparison} visualizes this dramatic
+shift. The pre-pandemic wage profile for remote work practice was a
+modest, gentle curve. In contrast, the post-pandemic profile is
+significantly steeper and more concave. The wage premium now rises
+sharply as workers move into hybrid arrangements, peaks around a remote
+work share of 0.65 (roughly 3-4 days per week), and then declines for
+fully remote workers.
+
+\begin{figure}
+
+\centering{
+
+\includegraphics[width=0.8\linewidth,height=\textheight,keepaspectratio]{figures/wage_alpha_profile_pre_post_with_ci.png}
+
+}
+
+\caption{\label{fig-alpha-profile-comparison}Wage Premium Profiles: Pre-
+vs.~Post-Pandemic}
+
+\end{figure}%
+
+The non-overlapping confidence intervals over the majority of the hybrid
+work range confirm that this structural change is highly statistically
+significant. The widening of the confidence interval for the
+pre-pandemic profile at high levels of \(\alpha\) reflects the reality
+that fully remote work was a rare arrangement before 2020. The much
+tighter post-pandemic interval highlights the emergence of a thick,
+well-defined market for these arrangements. This steepening reveals that
+the market now has a much more defined view on the optimal trade-off
+between productivity and amenities, with a clear compensating
+differential emerging for workers who are fully remote.
+
+\textbf{Figure X: The Structural Shift in Wage Premium Profiles, Pre-
+vs.~Post-Pandemic.} The figures plot the predicted log wage premium and
+95\% confidence intervals, based on the coefficients from our pooled
+regression model in Table {[}Your Table \#{]}. \textbf{Panel A} shows
+that the wage premium for teleworkability \emph{potential} (\(\psi\))
+has structurally flattened since the pandemic. \textbf{Panel B} shows
+the opposite for remote work \emph{practice} (\(\alpha\)): the wage
+premium profile has become significantly steeper and more concave. This
+illustrates a fundamental shift in the labor market from pricing the
+potential for remote work to pricing its actual implementation.
+
+\subsection{Why Are Interior Solutions So
+Common?}\label{why-are-interior-solutions-so-common}
+
+Next we motivate the need for non-linear production technology in our
+model, specifically the imperfect substitutability between remote and
+in-person work. We capture this with a Constant Elasticity of
+Substitution (CES) production function where the elasticity of
+substitution is finite (\(\rho < 1\)). A simple model with perfect
+substitutes predicts sharp cutoffs and corner solutions. But the data
+show a large share of interior choices (hybrid arrangements). Therefore,
+a richer technological assumption, namely imperfect substitution, is
+required. A simple benchmark model where remote and in-person work are
+perfect substitutes would predict that most workers choose a corner
+solution---either working fully remote (\(\alpha=1\)) or fully in-person
+(\(\alpha=0\)). The widespread prevalence of hybrid arrangements in the
+data, particularly among workers in the most remote-amenable jobs, is
+therefore puzzling and points to a more complex technological trade-off.
+This imply that the marginal product of in-person time is highest when
+it is used sparingly (and vice versa), naturally leading to interior
+optima where workers and employers combine both modes of work.
+
+\begin{figure}
+
+\centering{
+
+\includegraphics[width=0.8\linewidth,height=\textheight,keepaspectratio]{figures/alpha_psi_residuals.png}
+
+}
+
+\caption{\label{fig-alpha-psi-residual}Remote Work Share vs Flexibility
+Relationship (Residualized)}
+
+\end{figure}%
+
+Figure~\ref{fig-alpha-psi-residual} presents a binned scatter plot of
+the residual remote work share (\(\alpha\)) against the residual
+teleworkability index (\(\psi\)). The quadratic fit (solid red line)
+demonstrates that the share of remote work increases with occupational
+amenability at a diminishing rate.
+
+The relationship is clearly concave. While the share of remote work
+increases with an occupation's technological potential (\(\psi\)), it
+does so at a diminishing rate. This flattening is the central empirical
+fact. It demonstrates that even as the technological potential for
+remote work becomes nearly total (the far right of the x-axis), workers
+and firms systematically pull back from the corner solution of fully
+remote work. The average share of remote work does not approach one.
+This prevalence of interior solutions directly contradicts the
+``all-or-nothing'' prediction of a perfect-substitutes model and
+provides strong motivation for a production technology, like the CES
+function we employ, that rationalizes the existence and popularity of
+hybrid work.
+
+Figure~\ref{fig-alpha-histogram-top-decile-occupations} provides direct
+evidence for this puzzle. It shows the distribution of the remote work
+share \((\alpha)\) for workers in the top decile of teleworkable
+occupations---the group with the most technological freedom to work
+remotely. The data clearly refutes the corner-solution prediction of a
+simple benchmark model. While there are significant clusters of workers
+at the fully in-person \((\alpha=0)\) and fully remote \((\alpha=1)\)
+extremes, the majority of workers are found in hybrid arrangements,
+spread across the interior of the distribution. The fact that nearly
+40\% of workers in these highly amenable jobs choose to be fully
+in-person, and that the average choice is only \(\alpha=0.334\), points
+to a powerful trade-off. This prevalence of interior solutions strongly
+motivates the need for a production technology that features imperfect
+substitution between remote and in-person work.
+
+\begin{figure}
+
+\centering{
+
+\includegraphics[width=0.8\linewidth,height=\textheight,keepaspectratio]{figures/alpha_histogram_top_decile_occupations.png}
+
+}
+
+\caption{\label{fig-alpha-histogram-top-decile-occupations}The
+Prevalence of Hybrid Work in High-Amenability Jobs. The histogram
+displays the distribution of remote work share \((\alpha)\) for workers
+in the top \(10\%\) of teleworkable occupations. Contrary to a simple
+model that would predict choices at the corners, the data shows a large
+concentration of workers in hybrid arrangements \((0<\alpha<1)\). The
+dashed red line indicates the mean choice, which is an interior value,
+providing strong evidence for a technological trade-off between remote
+and in-person work.}
+
+\end{figure}%
+
+\subsection{The Dispersion of Choices --- Why Do Similar Workers in
+Identical Jobs Have Different Work
+Arrangements?}\label{the-dispersion-of-choices-why-do-similar-workers-in-identical-jobs-have-different-work-arrangements}
+
+The final puzzle motivates the need for idiosyncratic preference
+heterogeneity in our model, which we introduce via Fréchet-distributed
+taste shocks governed by a parameter \(\mu\). Having established that
+high-skilled workers sort into high-\(\psi\) jobs and that their choices
+result in a non-linear wage-amenity tradeoff, we now turn to the choices
+themselves. Even after accounting for sorting and production technology,
+a crucial piece of the puzzle remains: the sheer variety of choices
+observed at the micro level. The question is simple and intuitive: ``Why
+might a colleague, with the same job title and education, work from home
+five days a week while another works only two?''
+
+Documenting this dispersion in choices is central to the paper's primary
+objective: to decompose the aggregate rise of remote work into its
+constituent drivers of technology and preferences. To plausibly argue
+that a shift in preferences was a factor in driving the aggregate trend,
+we must first establish that preference heterogeneity is a significant
+determinant of choices in the cross-section. Documenting this widespread
+dispersion provides the empirical foundation for a model that
+incorporates idiosyncratic taste shocks. This feature is the key
+mechanism that allows us to ultimately distinguish between changes in
+tastes and changes in technology.
+
+Figure~\ref{fig-top-occupations-alpha-kde}, displays kernel density
+plots of the remote work share (\(\alpha\)) for workers within several
+narrowly-defined, high-\(\psi\) occupations. As the plots for ``Software
+Developers,'' ``Financial Specialists,'' and ``Lawyers'' demonstrate,
+the distribution of work arrangements is highly dispersed. We do not
+observe a single spike at the occupation's average remote work share.
+Instead, the distributions cover a wide range of choices, often with
+significant mass at the corners (\(\alpha=0\) for fully in-person and
+\(\alpha=1\) for fully remote) as well as across the hybrid middle. This
+is powerful visual evidence that observable worker and job
+characteristics are not sufficient statistics for the work arrangement
+choice, necessitating a model that allows for random, idiosyncratic
+tastes.
+
+\begin{figure}
+
+\centering{
+
+\includegraphics[width=0.8\linewidth,height=\textheight,keepaspectratio]{figures/top_occupations_alpha_kde.png}
+
+}
+
+\caption{\label{fig-top-occupations-alpha-kde}Distribution of Remote
+Work Share \((\alpha)\) within Homogenous Occupations. The figure
+displays kernel density estimates of the remote work share for four
+high-\(\psi\) occupations from 2022-2024. The vertical dashed line in
+each panel indicates the mean remote work share for that occupation. The
+wide dispersion and multiple modes demonstrate significant heterogeneity
+in choices even among observationally similar workers.}
+
+\end{figure}%
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1967}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.0492}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1311}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1148}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1148}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1639}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1148}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 14\tabcolsep) * \real{0.1148}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Occupation
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+\(\psi\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Mean \(\alpha\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Std \(\alpha\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+P10 \(\alpha\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Median \(\alpha\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+P90 \(\alpha\)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+N Obs
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Web Developers & 1.0 & 0.635 & 0.376 & 0.0 & 0.786 & 1.0 & 723 \\
+Lawyers & 0.835 & 0.298 & 0.328 & 0.0 & 0.205 & 1.0 & 14683 \\
+Fundraisers & 0.831 & 0.366 & 0.325 & 0.0 & 0.383 & 0.919 & 1079 \\
+Compensation, Benefits, and Job Analysis Specialists & 0.831 & 0.433 &
+0.379 & 0.0 & 0.364 & 1.0 & 624 \\
+\end{longtable}
+
+\textbf{Notes:} :Distribution of remote work across top \(\psi\)
+occupations. \{\#tbl-top-teleworkable-occupations\}
+
+\textbf{?@tbl-top-teleworkable-occupations} quantifies the dispersion
+shown in the figures. The standard deviation of the remote work share
+for the most teleworkable occupation: ``Web Developers'', for instance,
+is a substantial \(0.376\). Furthermore, the range between the 10th and
+90th percentiles of choices is vast across all listed occupations. This
+range spans from working fully in-person (\(\alpha=0.0\)) to fully
+remote (\(\alpha\approx1.0\)), confirming that workers and employers in
+the same detailed occupation category are making fundamentally different
+choices. This level of heterogeneity cannot be explained by sorting on
+observables alone and points directly to the importance of idiosyncratic
+preferences.
+
+A skeptic might argue that the dispersion in remote work choices
+\emph{within} an occupation is driven by observable differences between
+the workers themselves. For example, perhaps senior workers with higher
+education choose more remote work than their junior colleagues. To
+address this, we must show that significant dispersion remains even
+after accounting for a rich set of observable worker characteristics.
+
+To do this, we estimate the following linear regression:
+
+\[
+\alpha_i = \mathbf{X}_i'\Gamma + \zeta_o + \varepsilon_i
+\]
+
+Here, \(\alpha_i\) is the remote work share for individual \emph{i}. The
+vector \(\mathbf{X}_i\) includes our full set of demographic and
+educational controls (age, experience, sex, race, and education level),
+\(\zeta_o\) are fixed effects at the detailed occupation level. This
+specification allows us to isolate the variation in remote work choices
+\emph{within} detailed occupations that is orthogonal to (i.e.,
+unexplained by) all these observable controls. The residual from this
+regression, \(\hat{\varepsilon}_i\), represents the portion of an
+individual's remote work choice that cannot be predicted by their
+observable characteristics or their specific job title. This residual is
+our empirical proxy for idiosyncratic preferences.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3235}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2059}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.4706}}@{}}
+\caption{Decomposition of remote work choice variance (\(\alpha\)) into
+explained and unexplained
+components.}\label{tbl-alpha-variance-decomposition}\tabularnewline
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Statistic
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Value
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Interpretation
+\end{minipage} \\
+\midrule\noalign{}
+\endfirsthead
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Statistic
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Value
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Interpretation
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Std. Dev. of Raw \(\alpha\) & 0.25 & Total observed dispersion in
+choices. \\
+Std. Dev. of Residuals \(\hat{\varepsilon}_i\) & 0.2 & Dispersion
+remaining after controlling for observables. \\
+R-squared of Regression & 0.38 & Share of variance explained by all
+observables. \\
+\end{longtable}
+
+Table~\ref{tbl-alpha-variance-decomposition} quantifies the outcome of
+this exercise. The first row shows the standard deviation of the raw,
+unconditional remote work share, which is a substantial \(0.25\). The
+second row shows the standard deviation of the residuals,
+\(\hat{\varepsilon}_i\). While slightly lower, it remains very large at
+\(0.2\). The \(R\)-squared of this regression is only \(0.38\), which is
+a powerful result: a comprehensive set of observable worker and
+occupation characteristics can only explain about a third of the total
+variation in remote work arrangements.
+
+To visualize this residual heterogeneity,
+Figure~\ref{fig-alpha-residuals-kde} plots the kernel density of the
+residuals, \(\hat{\varepsilon}_i\), this confirms that the unexplained
+component of worker choices is substantial and continuously distributed.
+This provides a strong empirical justification for modeling this
+heterogeneity with a continuous distribution of taste shocks.
+
+\begin{figure}
+
+\centering{
+
+\includegraphics[width=0.8\linewidth,height=\textheight,keepaspectratio]{figures/alpha_residuals_kde.png}
+
+}
+
+\caption{\label{fig-alpha-residuals-kde}Kernel density of residual
+remote work share \((\hat{\varepsilon_i})\) after controlling for a
+comprehensive set of worker characteristics (age, education, etc.) and
+detailed occupation fixed effects. The wide dispersion around the mean
+of zero demonstrates that a substantial portion of an individual's
+remote work choice is unexplained by observables, providing powerful
+evidence for the role of idiosyncratic preferences.}
+
+\end{figure}%
+
+\section{A Model of Labor Search with Heterogeneous Preferences for
+Workplace
+Flexibility}\label{a-model-of-labor-search-with-heterogeneous-preferences-for-workplace-flexibility}
+
+We consider a labor market populated by a continuum of firms and
+infinitely lived, risk-neutral worker we abstract from life-cycle and
+precautionary savings motives and focus only on the trade-offs present
+in job search and workplace arrangements. The model is populated by
+heterogenous agents: workers differ in their skill level,
+\(h \in \mathcal{H}\), which determines their baseline productivity,
+while firms differ in their remote work efficiency, \(\psi \in \Psi\).
+This parameter primarily reflects occupation-level characteristics that
+determine a job's suitability for remote work, but it also encompasses
+firm-specific factors like technological infrastructure and
+organizational capacity.
+
+The measure of unemployed workers of skill level \(h\) is denoted
+\(u(h)\), we assume no ont-the-job search therefore the aggregate stock
+of job seekers is \(L=\int_{\mathcal{H}}u(h)dh\). Similarly, the measure
+of vacancies posted for type-\(\psi\) jobs is \(v(\psi)\), which
+aggregates to a total of \(V=\int v(\psi)d\psi\) job opportunities. This
+supply of vacancies is determined by a free-entry condition, where firms
+can create and post jobs at a cost \(\kappa(v)\), doing so until the
+expected value of filling a position equals the cost of posting. Looking
+for a job is a time consuming effort, something we characterized by
+assuming search and matching frictions. A standard
+constant-returns-to-scale matching function, \(M(L,V)\), governs the
+meeting process between unemployed workers and vacancies. This process
+determines the outcomes of the search process: the job-finding rate for
+workers, \(p(\theta)\), and the vacancy-filling rate for firms,
+\(q(\theta)\), both of which depend on the aggregate labor market
+tightness, \(\theta = V/L\).
+
+\textbf{Worker preferences} are defined over wage and remote work
+bundles \(\{(w, \alpha)\}_{\mathbb{R}_{+}\times[0,1]}\). We assume
+utility is quasi-linear and increasing in both wages and the amenity
+value derived from remote work.
+
+\textbf{The Production technology} \(Y\), depends on the remote work
+share \(\alpha\), the worker's skill \(h\), and the firm/occupation's
+remote conduciveness \(\psi\). To allow for a flexible, non-linear
+relationship between in-person and remote work, we adopt a Constant
+Elasticity of Substitution (CES) production function. This nests a
+linear production function where remote and in person works are perfect
+substitutes as a special case and allows us to use the data to determine
+the optimal degree of substitutability (complementarity). The production
+function is given by:
+
+\begin{equation}\phantomsection\label{eq-prod-fun}{Y(\alpha \mid \psi, h)  = (A_0 + A_1 h) \cdot  \big[ (1-\alpha)^\rho + g(h,\psi) \cdot \alpha^\rho \big]^{1/\rho}}\end{equation}
+
+Here, \((A_0 + A_1 h)\) is the Total Factor Productivity (TFP) of the
+match, which depends on worker skill. The parameter \(\rho\) governs the
+elasticity of substitution between in-person work \((1-\alpha)\) and
+remote work \((\alpha)\), which is given by \(\sigma = 1 / (1 - \rho)\).
+
+Remote work productivity is scaled by a relative efficiency adjustment
+factor, \(g(h, \psi)\), which we specify with a flexible functional
+form:
+
+\begin{equation}\phantomsection\label{eq-remote-prod}{g(h, \psi) = \psi_0 \cdot h^\phi \cdot \psi^\nu}\end{equation}
+
+In this specification, \(\psi_0\)\hspace{0pt} is a baseline technology
+parameter for remote productivity, we interpret this parameter the
+economy-wide technological capability for remote work; think of the
+adoption of the internet as a permanent increase in \(\psi_0\) in the
+1990's and the recent improvement of video-conference software like Zoom
+or Microsoft Teams as further increases of \(\psi_0\). The parameters
+\(\phi\) and \(\nu\) are the output elasticities with respect to worker
+skill and firm remote work efficiency, respectively. This functional
+form implies a \textbf{complementarity} between worker skill and firm
+remote efficiency, which is a central force driving assortative matching
+in the model.
+
+\subsection{A Benchmark Model with Homogeneous
+Preferences}\label{a-benchmark-model-with-homogeneous-preferences}
+
+To build intuition for the core trade-offs governing workplace
+flexibility, we first analyze a simplified benchmark model where the
+choice of work arrangement is deterministic. This approach allows us to
+isolate the fundamental economic forces driven by technology and
+preferences before we introduce additional sources of heterogeneity.
+
+Assume that worker preferences are given by:
+
+\begin{equation}\phantomsection\label{eq-worker-preferences-deterministic}{u(w, \alpha) = w + \bar{z} \cdot A(\alpha)}\end{equation}
+
+where \(A(\alpha)\) is the common valuation that workers place in
+\(\alpha \in[0,1]\) amount of remote work flexibility and \(\bar{z}\) is
+just a scaling factor which we assume is common for all workers. The
+firm's per-period profit is its output net of the wage paid,
+\(\pi(h, \psi \mid w, \alpha)=Y(h, \psi\mid \alpha)−w\). As the wage,
+\(w\), is a pure intra-match transfer, it cancels out when we consider
+the joint surplus of the match. This leaves the surplus dependent only
+on the match's total output and the worker's non-pecuniary amenity
+value.
+
+We assume the wage is determined by generalized Nash bargaining, which
+implies an efficient contract. The remote work share, \(\alpha\), is
+therefore chosen jointly to maximize the total surplus generated by the
+match:
+
+\begin{equation}\phantomsection\label{eq-surplus-max-deterministic}{\pi(h, \psi) = \max_{\alpha \in [0,1]} \quad \Big\{ Y(\alpha \mid \psi, h) + \bar{z} \cdot A(\alpha)\Big\}}\end{equation}
+
+The solution to this problem, \(\alpha^*(\psi, h)\), is found by
+balancing the marginal productivity of remote work against its marginal
+amenity value. The first-order condition for an interior solution is:
+
+\begin{equation}\phantomsection\label{eq-surplus-max-deterministic-foc}{ \frac{\partial Y}{\partial \alpha} + \bar{z} \cdot \frac{\partial A}{\partial \alpha} = 0 }\end{equation}
+
+This condition states that the optimal hybrid arrangement occurs where
+the marginal gain in production from an additional unit of in-person
+time is exactly equal to the marginal amenity value lost. The optimal
+work arrangement partitions the market into three distinct regimes based
+on the firm's remote efficiency \(\psi\) and the worker's skill \(h\):
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{Full In-Person (\(\alpha^*=0\)):} This occurs in matches where
+  the marginal productivity of the first increment of remote work is
+  negative and so large that it outweighs the marginal amenity gain.
+  This is typical for low-skill workers in low-efficiency occupations.
+\item
+  \textbf{Full Remote (\(\alpha^*=1\)):} This occurs in matches where,
+  even at full remote work, the marginal productivity of remote time
+  still outweighs the diminishing marginal amenity value. This is
+  characteristic of high-skill workers in highly efficient remote
+  occupations.
+\item
+  \textbf{Hybrid Work (\(0 < \alpha^* < 1\)):} This emerges for the
+  intermediate matches where a clear trade-off exists. The match chooses
+  an interior solution that perfectly balances the marginal trade-off
+  between production and the amenity value.
+\end{enumerate}
+
+This deterministic model provides a sharp prediction: for any given
+worker-firm type \((h, \psi)\), there is a single, optimal work
+arrangement. However, this stark segmentation is at odds with the smooth
+distribution of work arrangements observed in the data, where we see a
+wide variety of choices even within the same occupation and for workers
+with similar observable skills. This motivates the introduction of
+idiosyncratic, heterogeneous preferences, which allows for a richer and
+more realistic pattern of matching.
+
+\subsection{The Full Model with Heterogeneous
+Preferences}\label{the-full-model-with-heterogeneous-preferences}
+
+To be able to rationalize the heterogeneity in work arrangements
+observed in the data, we model worker preferences as being
+idiosyncratic. We posit that workers differ in their intrinsic ability
+to derive utility from a flexible work arrangement. This heterogeneity
+is captured by a worker-specific preference parameter.
+
+Similar to the deterministic case worker's utility is the sum of their
+wage and the non-pecuniary amenity value they derive from that
+arrangement:
+
+\begin{equation}\phantomsection\label{eq-utility-amenity}{u(w, \alpha ; z)=w+z \cdot A(\alpha)}\end{equation}
+
+Now, \(z\) is the worker-specific preference parameter, which is a
+random variable drawn from a distribution across the population. A high
+\(z\) signifies a worker who strongly values the remote work amenity.
+The function \(A(\alpha)\) is a deterministic component that governs how
+the amenity scales with the remote share.
+
+Analogous to a deterministic model, the total \textbf{joint surplus} for
+a given arrangement is the sum of the firm's profit and the worker's
+utility. The wage remains a pure transfer and cancels out, leaving the
+surplus dependent only on the physical output and the worker's
+non-pecuniary utility:
+
+\begin{equation}\phantomsection\label{eq-surplus}{ \pi(h, \psi; z) = Y(\alpha \mid \psi, h) + z \cdot A(\alpha) }\end{equation}
+
+Following a rich literature in international trade and industrial
+organization, we assume that worker-specific preference parameter \(z\)
+is drawn from a \textbf{Fréchet distribution}:
+
+\begin{equation}\phantomsection\label{eq-frechet-distribution}{ F(z) = e^{-c_0 z^{-\mu}} }\end{equation}
+
+This choice is motivated by tractability and closed-form solution for
+the expected surplus of a match. The parameter \(c_0\) is the Fréchet
+scale parameter, governing the average preference for the amenity in the
+population. The parameter \(\mu\) is the Fréchet shape parameter, which
+governs the dispersion of preferences and must be greater than one for
+the model's solution to be well-defined.
+
+Before a worker's specific preference type is known, the firm and worker
+jointly maximize the expected value of their match. This \emph{inclusive
+value} accounts for the option to choose the best possible work
+arrangement after the worker's type is revealed. The ex-ante joint
+maximization problem is:
+
+\begin{equation}\phantomsection\label{eq-flow-value-expected-frechet}{\pi(h, \psi) = \mathbb{E}_{z} \left[ \max_{\alpha \in [0,1]} \left\{ Y(\alpha \mid \psi, h) + z \cdot A(\alpha) \right\} \right]}\end{equation}
+
+A key result from the literature is that this maximization problem has a
+convenient closed-form solution. The maximized expected surplus of the
+match is given by:
+
+\begin{equation}\phantomsection\label{eq-flow-value-solved-frechet}{\pi(h, \psi) = C(\mu) \cdot c_0^{1/\mu} \cdot \left( \int_0^1 \left( \frac{Y(\alpha \mid h, \psi)}{A(\alpha)} \right)^{-\mu} d\alpha \right)^{-1/\mu}}\end{equation}
+
+where \(C(\mu) = \Gamma(1 - 1/\mu)\) is a constant that depends on the
+shape parameter of the preference distribution. This inclusive value is
+the fundamental object that enters the equilibrium Bellman equations. We
+define the flow surplus of the match, \(s(h,\psi)\), as this value net
+of the unemployed worker full outside option, which is their value of
+home production value \(b(h)\):
+
+\begin{equation}\phantomsection\label{eq-flow-surplus-frechet}{ s(h, \psi) = \pi(h, \psi) - b(h)}\end{equation}
+
+We assume the value of home production is proportional to the average
+total flow value a worker of that skill type could generate in the
+market, \(b(h) = b \cdot \mathbb{E}_{\psi}[\pi(h, \psi)]\).
+
+A direct consequence of this framework is that the choice of \(\alpha\)
+becomes probabilistic from the perspective of the econometrician. The
+probability that a specific arrangement \(\alpha\) is chosen for a match
+\((h, \psi)\) follows a continuous logit-like formula:
+
+\begin{equation}\phantomsection\label{eq-prob-alpha-frechet}{ p(\alpha \mid h, \psi) = \frac{\left(Y(\alpha)/A(\alpha)\right)^{-\mu}}{\int_0^1 \left(Y(a)/A(a)\right)^{-\mu} da} }\end{equation}
+
+The parameter \(\mu\) governs how ``blurry'' or ``soft'' choices are,
+reflecting the degree of preference heterogeneity in the population. Our
+deterministic benchmark emerges as \(\mu \to \infty\).
+
+\subsection{Equilibrium}\label{equilibrium}
+
+A steady-state equilibrium is characterized by a set of value functions
+for workers and firms, optimal vacancy posting by firms, and worker
+flows that are balanced. These components are mutually consistent and
+determine the aggregate state of the labor market.
+
+\subsubsection{Value Functions and
+Surplus}\label{value-functions-and-surplus}
+
+The equilibrium is defined by the lifetime values for workers and firms
+in different states. We begin by defining the value of an ongoing match
+and the value of unemployment, and from these, we derive the Bellman
+equation for the match surplus, \(S(h,\psi)\), which will be shown to be
+the central object that characterizes the equilibrium.
+
+The joint value of a match, \(J(h, \psi)\), is the present discounted
+value of all future returns. It is composed of the current period's
+expected flow surplus, \(s(h,\psi)\), plus the discounted continuation
+value. With probability \((1-\delta)\), the match survives, and with
+probability \(\delta\), it is destroyed and the worker's value reverts
+to that of unemployment, \(U(h)\)\footnote{We assume that free entry
+  makes the value for a firm of a discontinued match equal to zero}.
+This gives the Bellman equation:
+
+\begin{equation}\phantomsection\label{eq-value-match}{ J(h, \psi) = s(h,\psi) + \beta \left[ (1-\delta)J(h,\psi) + \delta U(h) \right] }\end{equation}
+
+The value of unemployment for a worker of type \(h\), \(U(h)\), consists
+of the current flow benefit, \(b(h)\), plus the expected value from job
+search. With probability \(p(\theta)\), the worker contacts a firm, and
+with probability \((1-p(\theta))\), they remain unemployed. The value of
+a new match to a worker, \(W(h,\psi')\), is determined by our
+\textbf{Nash bargaining} assumption, which dictates that the worker
+receives their outside option, \(U(h)\), plus a share \(\xi\) of the
+total match surplus, \(S(h, \psi')\). A match is only formed if the
+surplus is positive. This gives the Bellman equation for unemployment:
+
+\begin{equation}\phantomsection\label{eq-value-unemployment}{ U(h) = b(h) + \beta \left[ p(\theta)\mathbb{E}_{\psi'}\left[\max\{W(h,\psi'), U(h)\}\right] + (1-p
+(\theta))U(h) \right] }\end{equation}
+
+Substituting \(W(h, \psi') = U(h) + \xi S(h, \psi')\) and simplifying
+yields:
+
+\begin{equation}\phantomsection\label{eq-value-unemployment-simplified}{ U(h) = b(h) + \beta U(h) + \beta p(\theta)\xi \int \max\{0, S(h,\psi')\} d\Gamma_v(\psi') }\end{equation}
+
+The total match surplus is the net value created by the match, defined
+as \(S(h, \psi) \equiv J(h, \psi) - U(h)\). We can derive its Bellman
+equation by subtracting the equation for \(U(h)\) from the one for
+\(J(h, \psi)\), which after rearranging highlights that the worker's
+expected gain from search acts as an effective opportunity cost for the
+match:
+\begin{equation}\phantomsection\label{eq-value-surplus}{ S(h, \psi) = s(h, \psi) + \beta(1-\delta)S(h,\psi) - \beta p(\theta)\xi \int \max\{0, S(h,\psi')\} d\Gamma_v(\psi') }\end{equation}
+Solving for \(S(h, \psi)\) gives the final expression:
+
+\begin{equation}\phantomsection\label{eq-value-surplus-solved}{ S(h, \psi) = \frac{s(h, \psi) - \beta p(\theta) \xi \int \max\{0, S(h,\psi')\} d\Gamma_{v}(\psi')}{1 - \beta(1 - \delta)} }\end{equation}
+
+This derivation highlights a key insight: the surplus equation is the
+only object needed to solve for the equilibrium. Because the term
+\(\max\{0, S(h,\psi')\}\) appears inside the integral, the sign of the
+surplus itself determines the set of viable matches in equilibrium. A
+negative surplus means the parties are better off separated, and no
+match is created. Therefore, \(S(h,\psi)\) is a sufficient statistic
+that fully encodes the equilibrium matching decisions.
+
+\subsubsection{Vacancy Creation and Market
+Tightness}\label{vacancy-creation-and-market-tightness}
+
+The number of vacancies is determined by firms' profit maximization.
+Firms post vacancies for a type-\(\psi\) job until the marginal cost of
+posting, \(\kappa’(v)\), equals the expected marginal benefit. The
+benefit of posting depends on the probability of filling the vacancy,
+\(q(\theta)\), and the firm's expected share of the surplus,
+\((1−\xi)S(h,\psi)\), averaged over the distribution of workers it might
+meet. This gives the vacancy creation condition:
+\begin{equation}\phantomsection\label{eq-free-entry}{c′(v(\psi))=q(\theta)(1−\xi)\int_{\mathcal{h}} \max\{0, S(h,\psi) \} \frac{u(h)​}{L}dh}\end{equation}
+This set of decisions, aggregated across all firm types, endogenously
+determines the total stock of vacancies \(V\) and thus the equilibrium
+market tightness \(\theta\).
+
+\subsubsection{Steady-State Flows}\label{steady-state-flows}
+
+In a steady-state equilibrium, the flows of workers between employment
+and unemployment are balanced. The total number of workers who lose
+their jobs \emph{(job destruction)} must equal the total number of
+unemployed workers who find new, acceptable jobs \emph{(job creation)}.
+This condition,
+\(\delta \cdot N_{\text{emp}}​=p(\theta)\cdot N_{\text{unemp}}​\cdot \mathbb{P}(\text{Accept})\),
+where \(N\) denotes the mass of workers, closes the model by determining
+the equilibrium distributions of employed and unemployed workers for
+each skill type, \(n(h,\psi)\) and \(u(h)\).
+
+\subsection{Wage Determination}\label{wage-determination}
+
+With the expected surplus of the match determined, the wage serves as
+the transfer that divides the realized proceeds. It is a
+\textbf{contingent contract} where the payment depends on the realized
+work arrangement, \(\alpha^*\), which is chosen after the worker's
+idiosyncratic preference, \(z\), is revealed.
+
+To derive the wage, we start with the worker's utility in an ongoing
+match, \(u(w, \alpha^*) = w + z \cdot A(\alpha^*)\). The Bellman
+equation for the worker's value, \(W(h, \psi)\), is:
+
+\begin{equation}\phantomsection\label{eq-value-employed-frechet}{ W(h, \psi) = \left( w + z \cdot A(\alpha^*) \right) + \beta(1-\delta)W(h,\psi) + \beta\delta U(h) }\end{equation}
+
+Rearranging this asset-pricing equation, we can solve for the wage that
+must be paid to deliver the lifetime value \(W(h, \psi)\):
+
+\begin{equation}\phantomsection\label{eq-wage-equation-frechet}{ w = (1 - \beta(1-\delta))W(h,\psi) - \beta\delta U(h) - z \cdot A(\alpha^*) }\end{equation}
+
+From our Nash bargaining assumption, we know the worker's equilibrium
+lifetime value is \(W(h, \psi) = U(h) + \xi S(h, \psi)\). Substituting
+this into the wage equation gives the final expression, which separates
+the wage into two distinct components:
+
+\begin{equation}\phantomsection\label{eq-wage-solution-frechet}{ w^*(h, \psi; \alpha^*) = \underbrace{\left( (1 - \beta(1-\delta))\left[ U(h) + \xi S(h, \psi) \right] - \beta\delta U(h) \right)}_{\text{Base Wage}} - \underbrace{z \cdot A(\alpha^*)}_{\text{Amenity Value Deduction}} }\end{equation}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Base Wage}: The monetary payment required to deliver the
+  worker their bargained share of the match's total expected surplus,
+  \(\pi(h,\psi)\). This term is determined at the start of the match and
+  is constant with respect to the realized \(\alpha\).
+\item
+  \textbf{Amenity Value Deduction}: A state-contingent deduction from
+  the base wage. Since the worker receives a non-pecuniary amenity value
+  of \(z \cdot A(\alpha^*)\), their monetary wage is lowered by exactly
+  this amount. This ensures the division of the total surplus remains
+  consistent with the parties' bargaining powers in every state of the
+  world. This term is zero for a fully in-person worker (\(\alpha=0\)).
+\end{enumerate}
+
+\section{Estimation Strategy}\label{estimation-strategy}
+
+\subsubsection{\texorpdfstring{\textbf{Calibration of Unemployment Value
+\(b(h)\): A
+Summary}}{Calibration of Unemployment Value b(h): A Summary}}\label{calibration-of-unemployment-value-bh-a-summary}
+
+This section outlines the calibration strategy for the flow value of
+unemployment, \(b(h)\). We depart from a simple constant replacement
+rate of wages and instead adopt a more theoretically consistent approach
+that accounts for the non-pecuniary amenities central to our model.
+
+\begin{itemize}
+\item
+  \textbf{Economic Rationale:} In a model where a job's value includes
+  both a wage and a significant amenity component (from the choice of
+  remote work), the worker's outside option should reflect the total
+  utility of employment, not just the wage. A worker's decision to
+  accept a job is based on the total surplus \(S(h,\psi)\), which
+  encapsulates both pecuniary and non-pecuniary gains. Therefore, the
+  value of non-market time (leisure, home production) should be
+  benchmarked against this total expected gain from employment.
+\item
+  \textbf{Functional Form (``Surplus Replacement Rate''):} We model the
+  flow value of unemployment for a worker of skill \(h\) as a fraction
+  of the expected utility gain they would receive from finding a job.
+  This gain is their share (\(\xi\)) of the expected total match surplus
+  (\(E[S|h]\)).
+  \[ b(h) = b \cdot \xi \cdot \mathbb{E}_{\psi}[S(h, \psi)] \]
+\item
+  \textbf{Parameter Interpretation:} The single parameter to be
+  calibrated, \(b\), now has a sharp economic interpretation: it is the
+  \textbf{value of non-market time as a fraction of the value of market
+  time.} It represents how valuable leisure and home production are
+  relative to the surplus generated in a formal job.
+\item
+  \textbf{Endogenous Calculation:} \(b(h)\) is not a fixed primitive. It
+  is an \textbf{endogenous object} calculated within the model's
+  equilibrium. In each iteration of the solver, the model uses the
+  current state of the economy (the surplus matrix \(S\) and the vacancy
+  distribution \(\Gamma\)) to compute the expected surplus for each
+  worker type, \(E[S|h]\), and then updates the \(b(h)\) vector
+  accordingly. This creates a realistic general equilibrium feedback
+  loop.
+\item
+  \textbf{Calibration Strategy for \(b\): } The parameter \(b\) is not
+  directly observable. We will calibrate it externally based on standard
+  values from the search and home production literature.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \textbf{Target Value:} A standard value for the ratio of the value
+    of non-market time to market time is approximately \textbf{0.5}.
+    This is a common benchmark in quantitative macroeconomics.
+  \item
+    \textbf{Justification:} This value is consistent with a wide range
+    of microeconomic estimates and is a standard choice in models that
+    require a calibration for the value of leisure (e.g., Hall and
+    Milgrom, 2008). We will set \textbf{\(b = 0.5\)} in our baseline
+    calibration.
+  \end{itemize}
+\end{itemize}
+
+\subsubsection{\texorpdfstring{\textbf{Why the Aggregate Approximation
+is Sufficient for Calibrating
+\(\gamma_1\)}}{Why the Aggregate Approximation is Sufficient for Calibrating \textbackslash gamma\_1}}\label{why-the-aggregate-approximation-is-sufficient-for-calibrating-gamma_1}
+
+Given that \(\gamma_1\) is part of your ``Group 1: Externally Calibrated
+Parameters,'' the aggregate approximation method is a great choice for
+the following reasons:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{It's Disciplined by Data:} You are not just picking a number
+  like \texttt{0.5} out of thin air. Your procedure uses high-quality,
+  aggregate data from JOLTS and published research on labor flows. This
+  makes your choice of \(\gamma_1\) transparent and grounded in
+  empirical evidence.
+\item
+  \textbf{It Captures the Right Magnitude:} While the approximation
+  might miss some of the subtle cyclical or cross-sectional variation,
+  it will get you into the correct \textbf{economic ballpark}. The
+  literature consistently finds that the matching elasticity is
+  somewhere between 0.3 and 0.7. Your method will almost certainly
+  produce a value in this range, which is the primary goal of a
+  calibration.
+\item
+  \textbf{It's a Common Practice:} Using this type of informed
+  approximation for calibrated parameters is a standard and
+  well-accepted practice in quantitative macroeconomics. You are on
+  solid methodological ground.
+\item
+  \textbf{The Burden of Proof is Lower:} Since you are not claiming to
+  have a new, superior estimate of the matching elasticity (it's not the
+  main contribution of your paper), you don't need to use the absolute
+  state-of-the-art, microdata-intensive method. You just need to
+  demonstrate that you have chosen a reasonable value based on a
+  transparent procedure.
+\end{enumerate}
+
+\subsubsection{\texorpdfstring{\textbf{How to Justify This in Your
+Paper}}{How to Justify This in Your Paper}}\label{how-to-justify-this-in-your-paper}
+
+This is the most important part. You need to be clear and upfront about
+your methodology in the calibration section of your paper.
+
+Here is a template for how you would write this up:
+
+\textbf{Parameter \(\gamma_1\) (Matching Elasticity):} The elasticity of
+the matching function, \(\gamma_1\), is a crucial parameter governing
+the efficiency of the search process. While a wide range of estimates
+exist in the literature, we calibrate this parameter using a procedure
+that reflects the aggregate dynamics of the U.S. labor market. We
+construct a state-level panel of monthly hires, vacancies, and
+unemployment from 2001 to 2024. State-level vacancy and unemployment
+data are taken directly from the JOLTS and LAUS programs, respectively.
+As state-level U-to-E flows are not directly published, we approximate
+them by multiplying the total state-level hires from JOLTS
+(\texttt{H\_it}) by the national, time-varying share of hires that come
+from unemployment, which we calculate from the aggregate CPS labor force
+flow data. This approach, while abstracting from state-level
+heterogeneity in flow shares, allows us to capture the crucial
+business-cycle variation in hiring sources. We then estimate the
+standard panel fixed-effects model of Hall and Schulhofer-Wohl (2018):
+\[ \ln(f_{it}) = \delta_i + \delta_t + (1-\gamma_1) \ln(\theta_{it}) + \varepsilon_{it} \]
+This procedure yields an estimate of
+\textbf{\texttt{γ̂₁\ =\ {[}Your\ Value{]}}}, which we use in our baseline
+calibration. This value is consistent with recent estimates in the
+literature.
+
+\textbf{Why this justification is strong:} * It is \textbf{transparent}
+about the approximation being made. * It \textbf{justifies} the
+approximation by highlighting that it still captures the important
+time-series variation. * It \textbf{cites} the state-of-the-art
+methodology (HSW) that it is based on. * It \textbf{benchmarks} the
+final result against the broader literature.
+
+\textbf{Conclusion:}
+
+Yes, for the purpose of \textbf{calibration}, your proposed aggregate
+method is not just sufficient; it is a good, pragmatic, and defensible
+choice. It provides a data-driven value for \(\gamma_1\) without
+requiring the massive overhead of a full microdata-based estimation for
+what is ultimately a background parameter in your study. You can proceed
+with this plan with confidence.
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{4.1. Overview:} Describe the SMM approach and the two-stage
+  estimation strategy.
+\item[$\square$]
+  \textbf{4.2. Identification:}
+
+  \begin{itemize}
+  \tightlist
+  \item[$\square$]
+    Insert the main identification table linking parameters to moments.
+  \item[$\square$]
+    Write a paragraph for each parameter (or group of parameters)
+    justifying the choice of moment, referencing the detailed analysis
+    in Appendix B.
+  \end{itemize}
+\end{itemize}
+
+\section{Results}\label{results}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{5.1. Parameter Estimates:}
+
+  \begin{itemize}
+  \tightlist
+  \item[$\square$]
+    Insert the main table of estimated parameters for 2019 and 2024.
+  \item[$\square$]
+    Discuss the statistical significance of the changes.
+  \end{itemize}
+\item[$\square$]
+  \textbf{5.2. The Anatomy of the ``Great Re-Valuation'':}
+
+  \begin{itemize}
+  \tightlist
+  \item[$\square$]
+    Interpret the large change in \(c_0\) in monetary terms.
+  \item[$\square$]
+    Contrast this with the smaller changes in technology parameters
+    (\(\nu\), \(\psi_0\)).
+  \item[$\square$]
+    Discuss the implications of the changes in \(\xi\) and \(\phi\).
+  \end{itemize}
+\item[$\square$]
+  \textbf{5.3. Model Fit:}
+
+  \begin{itemize}
+  \tightlist
+  \item[$\square$]
+    Insert the table comparing data moments to simulated moments.
+  \item[$\square$]
+    Discuss how well the model replicates the stylized facts from
+    Section 2.
+  \end{itemize}
+\item[$\square$]
+  \textbf{In the subsection where you present your new visualizations:}
+
+  \begin{itemize}
+  \tightlist
+  \item[$\square$]
+    \textbf{TODO:} When presenting the \textbf{``S-Curve'' plot of
+    \(E[\alpha]\)}, write: ``As shown in Figure X, the model generates a
+    smooth S-shaped relationship between firm efficiency and the
+    expected remote share. The `liftoff' and `saturation' points of
+    these curves correspond closely to the analytical thresholds derived
+    in our deterministic benchmark (Section 3.2), illustrating how
+    preference heterogeneity smooths the sharp predictions of the
+    simpler model.''
+  \item[$\square$]
+    \textbf{TODO:} When presenting the \textbf{``Heatmap of
+    \(\text{Var}(\alpha)\)''}, write: ``Figure Y visualizes the
+    heterogeneity of choice across the equilibrium. The bright diagonal
+    ridge, indicating high variance in work arrangements, is centered
+    precisely in the `hybrid' region defined by the deterministic
+    thresholds, \(\underline{\psi}(h)\) and \(\overline{\psi}(h)\).''
+  \end{itemize}
+\end{itemize}
+
+\section{Counterfactuals}\label{counterfactuals}
+
+\begin{itemize}
+\item[$\square$]
+  \textbf{Introduction:} Briefly state the purpose of this section: to
+  use the estimated structural model to perform experiments that are
+  impossible with reduced-form methods, allowing us to decompose the key
+  economic forces at play.
+\item[$\square$]
+  **6.1. Counte
+
+  \begin{itemize}
+  \tightlist
+  \item[$\square$]
+    \textbf{State the Question:} What were the relative contributions of
+    the preference shock versus the technology shock in shaping the 2024
+    labor market?
+  \item[$\square$]
+    \textbf{Experiment A (Preference Shock Only):}
+
+    \begin{itemize}
+    \tightlist
+    \item[$\square$]
+      \textbf{Method:} Re-solve the model using the estimated
+      \textbf{2024 preference parameters} (\(c_0\), \(\mu\), \(\chi\))
+      but holding all other parameters (especially technology:
+      \(\psi_0\), \(\nu\), \(\phi\)) at their estimated \textbf{2019
+      levels}.
+    \item[$\square$]
+      \textbf{Report Key Outcomes:} Report the model-predicted shares of
+      in-person/hybrid/remote work, average \(\alpha\), and aggregate
+      productivity.
+    \end{itemize}
+  \item[$\square$]
+    \textbf{Experiment B (Technology Shock Only):}
+
+    \begin{itemize}
+    \tightlist
+    \item[$\square$]
+      \textbf{Method:} Re-solve the model using the estimated
+      \textbf{2024 technology parameters} (\(\psi_0\), \(\nu\),
+      \(\phi\)) but holding all other parameters (especially
+      preferences: \(c_0\), \(\mu\), \(\chi\)) at their estimated
+      \textbf{2019 levels}.
+    \item[$\square$]
+      \textbf{Report Key Outcomes:} Report the same set of outcomes as
+      in Experiment A.
+    \end{itemize}
+  \item[$\square$]
+    \textbf{Present the Results:}
+
+    \begin{itemize}
+    \tightlist
+    \item[$\square$]
+      \textbf{Create a summary table or bar chart.} The columns should
+      be: ``Actual 2019'', ``Actual 2024'', ``CF A: Pref. Shock Only'',
+      ``CF B: Tech. Shock Only''. The rows should be the key outcomes.
+    \item[$\square$]
+      \textbf{Write the narrative:} Explain what the results show.
+      (e.g., ``As shown in Figure X, the preference shock alone can
+      explain approximately 85\% of the observed shift in the share of
+      remote work, while the technology shock accounts for only
+      15\%\ldots{}'').
+    \end{itemize}
+  \end{itemize}
+\item[$\square$]
+  \textbf{6.2. Counterfactual 2: Quantifying the Importance of Sorting}
+
+  \begin{itemize}
+  \tightlist
+  \item[$\square$]
+    \textbf{State the Question:} How important is the assortative
+    matching of high-skill workers to high-efficiency firms in
+    generating the observed outcomes?
+  \item[$\square$]
+    \textbf{Method:} Take the fully estimated \textbf{2024 model} and
+    re-solve it after ``turning off'' the skill-remote complementarity
+    by setting the sorting parameter \textbf{\(\phi = 0\)}.
+  \item[$\square$]
+    \textbf{Report Key Outcomes:}
+
+    \begin{itemize}
+    \tightlist
+    \item[$\square$]
+      How much does the average remote share (\textbf{mean\_alpha})
+      fall?
+    \item[$\square$]
+      What happens to the WFH wage premium? (Calculate the conditional
+      wage difference in the simulation).
+    \item[$\square$]
+      Does overall wage inequality (\textbf{var\_logwage}) change?
+    \end{itemize}
+  \item[$\square$]
+    \textbf{Write the narrative:} Explain the results. (e.g., ``We find
+    that eliminating the sorting channel reduces the share of remote
+    work by X percentage points and completely flattens the WFH wage
+    premium, highlighting that sorting is a crucial
+    mechanism\ldots{}'').
+  \end{itemize}
+\end{itemize}
+
+\section{\texorpdfstring{\textbf{Conclusion}}{Conclusion}}\label{conclusion}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{Restate the Core Question:} Briefly remind the reader of the
+  central puzzle: What drove the massive and persistent rise of remote
+  work post-pandemic?
+\item[$\square$]
+  \textbf{Summarize the Method:} Concisely describe the structural
+  search model with its key heterogeneity dimensions and the SMM
+  estimation strategy.
+\item[$\square$]
+  \textbf{State the Main Finding:} Deliver the punchline clearly and
+  confidently. The ``Great Re-Valuation'' in worker preferences was the
+  dominant force, dwarfing the impact of technological improvements.
+\item[$\square$]
+  \textbf{Discuss the Implications:}
+
+  \begin{itemize}
+  \tightlist
+  \item[$\square$]
+    \textbf{For the Future of Work:} The shift is likely permanent
+    because it is rooted in a fundamental change in preferences, not
+    just a temporary adaptation to a new technology.
+  \item[$\square$]
+    \textbf{For Firms:} Competition for talent now explicitly involves
+    offering flexibility as a key part of the compensation bundle.
+  \item[$\square$]
+    \textbf{For Urban Economics:} Discuss the potential long-run effects
+    on commercial real estate, residential location choices, and the
+    economic geography of cities.
+  \end{itemize}
+\item[$\square$]
+  \textbf{Acknowledge Limitations:} Briefly mention any simplifying
+  assumptions. (e.g., ``Our model abstracts from on-the-job search and
+  general equilibrium effects on the housing market\ldots{}'').
+\item[$\square$]
+  \textbf{Suggest Future Work:} Propose extensions based on the
+  limitations. (e.g., ``Future work could incorporate a dynamic model of
+  on-the-job search to study how flexibility affects career
+  ladders\ldots{}'').
+\end{itemize}
+
+\newpage
+
+\subsection*{References}\label{references}
+\addcontentsline{toc}{subsection}{References}
+
+\phantomsection\label{refs}
+
+\newpage
+
+\setcounter{section}{0}
+\renewcommand{\thesection}{\Alph{section}}
+\setcounter{table}{0}
+\renewcommand{\thetable}{A\arabic{table}}
+\setcounter{figure}{0}
+\renewcommand{\thefigure}{A\arabic{figure}}
+
+\section{Appendix}\label{appendix}
+
+\subsubsection{\texorpdfstring{\textbf{Model
+Derivations}}{Model Derivations}}\label{model-derivations}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{A.1. The Deterministic Benchmark Model (\(\mu \to 0\))}
+
+  \begin{itemize}
+  \tightlist
+  \item[$\square$]
+    State the joint surplus maximization problem.
+  \item[$\square$]
+    Derive the First-Order Condition for the interior \(\alpha^*\).
+  \item[$\square$]
+    Derive the analytical threshold functions \(\underline{\psi}(h)\)
+    and \(\overline{\psi}(h)\).
+  \item[$\square$]
+    Prove the properties of the optimal remote policy (monotonicity of
+    thresholds with respect to \(h\)).
+  \end{itemize}
+\item[$\square$]
+  \textbf{A.2. The Full Model with Gumbel Shocks}
+
+  \begin{itemize}
+  \tightlist
+  \item[$\square$]
+    State the choice problem with the Gumbel shock.
+  \item[$\square$]
+    Derive the expression for the expected flow surplus,
+    \(E[s(h,\psi)]\), showing the log-sum-exp (integral) form.
+  \end{itemize}
+\item[$\square$]
+  \textbf{A.3. Equilibrium Objects}
+
+  \begin{itemize}
+  \tightlist
+  \item[$\square$]
+    Derive the worker's Value of Unemployment \(U(h)\).
+  \item[$\square$]
+    Derive the recursive expression for the Match Surplus \(S(h,\psi)\).
+  \item[$\square$]
+    Derive the full Equilibrium Wage equation \(w(h,\psi)\).
+  \item[$\square$]
+    Derive the Free Entry Condition and the expression for Market
+    Tightness \(\theta\).
+  \end{itemize}
+\item[$\square$]
+  \textbf{A.X. Proof of Convergence to the Deterministic Limit}
+
+  \begin{itemize}
+  \tightlist
+  \item[$\square$]
+    \textbf{TODO:} Write out the formal mathematical proof.
+  \item[$\square$]
+    \textbf{TODO:} Start with the log-sum-exp formula for the expected
+    surplus.
+  \item[$\square$]
+    \textbf{TODO:} Use the logic of Laplace's Method to show that as
+    \(\mu \to 0\), the expected surplus converges to the maximized
+    surplus of the deterministic model.
+  \item[$\square$]
+    \textbf{TODO:} Show that the probability density \(P(\alpha)\)
+    converges to a Dirac delta function at the deterministic
+    \(\alpha^*\), and therefore \(E[\alpha]\) converges to \(\alpha^*\).
+  \end{itemize}
+\end{itemize}
+
+\subsubsection{\texorpdfstring{\textbf{Appendix C: Computation of
+Model-Generated
+Moments}}{Appendix C: Computation of Model-Generated Moments}}\label{appendix-c-computation-of-model-generated-moments}
+
+\section{Identification Strategy}\label{identification-strategy}
+
+The parameters are divided into two groups. The first group consists of
+parameters that are set externally, based on standard values in the
+literature or straightforward calculations from aggregate data. The
+second group contains the core parameters that are estimated jointly to
+match a set of key moments that characterize the labor market in each
+period.
+
+\subsection{\texorpdfstring{\textbf{Group 1: Externally Calibrated
+Parameters}}{Group 1: Externally Calibrated Parameters}}\label{group-1-externally-calibrated-parameters}
+
+These parameters are generally considered to be stable structural
+parameters or are easily pinned down from aggregate statistics. The
+following table summarizes these parameters along with their values for
+2019 and 2024.
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0613}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.1534}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.6626}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0613}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 8\tabcolsep) * \real{0.0613}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Parameter
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Description
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Source/Target
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+2019 Value
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+2024 Value
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\(\beta\) & Discount Factor & Matches a 5\% annual real interest rate.
+Standard in macro models (Lise and Robin, 2017; Bagga et al., 2024). &
+0.996 & 0.996 \\
+\(\gamma_0\) & Matching Efficiency & Set to 1 as a normalization. The
+level of matching is absorbed by other parameters, primarily vacancy
+costs. & 1.0 & 1.0 \\
+\(\gamma_1\) & Matching Elasticity & Common value in the search and
+matching literature (Petrongolo and Pissarides, 2001). & 0.5 & 0.5 \\
+\(\xi\) & Worker Bargaining Power & Standard value implying equal
+surplus sharing (Shimer, 2005). & 0.5 & 0.5 \\
+\(\delta\) & Exogenous Separation Rate & Matches the average monthly
+Layoffs and Discharges rate, calculated from JOLTS data for the target
+year. & 0.012 & 0.011 \\
+\(\kappa_1\) & Vacancy Cost Convexity & Imposes a standard quadratic
+cost function, \(c(v)=\frac{\kappa_0}{2}v^{2}\) & 1.0 & 1.0 \\
+\end{longtable}
+
+\subsection{\texorpdfstring{\textbf{Group 2: Internally Estimated
+Parameters}}{Group 2: Internally Estimated Parameters}}\label{group-2-internally-estimated-parameters}
+
+These parameters are estimated jointly for each period (2019 and 2024)
+using the Simulated Method of Moments (SMM). The goal is to choose the
+parameter values that minimize the distance between moments generated by
+the model and their counterparts in the data for each specific year.
+This allows us to see which parameters have changed following the
+pandemic.
+
+\subsubsection{\texorpdfstring{\textbf{Worker Skill \((h)\)
+Distribution}}{Worker Skill (h) Distribution}}\label{worker-skill-h-distribution}
+
+\begin{itemize}
+\item
+  \textbf{Functional Form Assumption:} Following Lise and Robin (2017),
+  we assume a flexible parametric form for the unobserved distribution
+  of worker skill. Specifically, worker skill \(h\) is assumed to be
+  drawn from a Beta distribution with shape parameters \(a_h > 0\) and
+  \(b_h > 0\): \[h \sim \text{Beta}(a_h, b_h)\]
+\item
+  \textbf{Identification Rationale:} The parameters (\(a_h, b_h\)) are
+  identified by matching the moments of the unconditional wage
+  distribution in the model to the data. The shape of the skill
+  distribution is the primary source of wage dispersion in the model. A
+  distribution of \(h\) with a higher mean will raise the average wage,
+  while a higher variance in \(h\) will, all else equal, increase wage
+  inequality.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \textbf{Moment 1: Average Wage Level:} This moment pins down the
+    central tendency of the skill distribution.
+
+    \begin{itemize}
+    \tightlist
+    \item
+      \textbf{Data Moment:} The sample mean of log hourly wages for all
+      employed workers in the target year.
+      \[\text{Moment}_1^{\text{Data}} = \frac{1}{N} \sum_{i=1}^{N} \log(w_i)\]
+    \item
+      \textbf{Model Counterpart:} The theoretical expectation of log
+      wages in the model's steady state. This is calculated by
+      integrating over the equilibrium distribution of employed workers,
+      \(n(h, \psi)\), and the conditional distribution of work
+      arrangements, \(p(\alpha \mid h, \psi)\).
+      \[\text{Moment}_1^{\text{Model}}(a_h, b_h, \dots) = \iint \mathbb{E}_{\alpha}[\log(w(h, \psi; \alpha))] n(h, \psi) \,dF_h \,dF_\psi\]
+    \end{itemize}
+  \item
+    \textbf{Moment 2: Wage Inequality:} This moment pins down the
+    dispersion of the skill distribution.
+
+    \begin{itemize}
+    \tightlist
+    \item
+      \textbf{Data Moment:} The sample variance of log hourly wages for
+      all employed workers in the target year.
+      \[\text{Moment}_2^{\text{Data}} = \frac{1}{N-1} \sum_{i=1}^{N} (\log(w_i) - \overline{\log(w)})^2\]
+    \item
+      \textbf{Model Counterpart:} The theoretical variance of log wages
+      in the model's steady state.
+      \[\text{Moment}_2^{\text{Model}}(a_h, b_h, \dots) = \mathbb{E}\left[ (\log(w^*) - \mathbb{E}[\log(w^*)])^2 \right]\]
+    \end{itemize}
+  \item
+    \textbf{Joint Identification:} The mean and variance of the Beta
+    distribution are known functions of its shape parameters:
+    \[\mathbb{E}[h] = \frac{a_h}{a_h + b_h} \quad \text{and} \quad \text{Var}(h) = \frac{a_h b_h}{(a_h + b_h)^2 (a_h + b_h + 1)}\]
+    While the mapping from these theoretical moments of \(h\) to the
+    moments of the log wage distribution is complex, the intuition is
+    direct. The SMM estimator will adjust \(a_h\) and \(b_h\) to find
+    the unique shape of the skill distribution that, when filtered
+    through the model's sorting, choice, and wage-setting mechanisms,
+    best replicates the observed mean and variance of wages. Even in the
+    continuous logit model, where wages depend on the chosen \(\alpha\),
+    the fundamental driver of a worker's productivity and
+    surplus-generating potential remains their skill \(h\), preserving
+    this identification channel. For example, to match a high level of
+    wage inequality (a high \(\text{Var}(\log(w))\)), the estimator will
+    need to choose \(a_h\) and \(b_h\) that imply a high
+    \(\text{Var}(h)\).
+  \end{itemize}
+\end{itemize}
+
+\subsubsection{\texorpdfstring{\textbf{In-Office Cost and Preference
+Heterogeneity (\(c_{0}\), \(\chi\),
+\(\mu\))}}{In-Office Cost and Preference Heterogeneity (c\_\{0\}, \textbackslash chi, \textbackslash mu)}}\label{in-office-cost-and-preference-heterogeneity-c_0-chi-mu}
+
+These three parameters jointly define worker preferences over work
+arrangements. The deterministic part of the in-office disutility is
+specified by the function
+\(c(1-\alpha) = c_{0} \frac{(1-\alpha)^{1+\chi}}{1+\chi}\), while
+\(\mu\) governs the scale of idiosyncratic taste shocks around this
+baseline. While they are estimated together, they are identified by
+distinct features of the data: - \(c_{0}\) governs the overall
+\textbf{scale} or average ``price'' of the remote work amenity. -
+\(\chi\) governs the \textbf{curvature} of the cost, which shapes the
+incentives for corner vs.~interior solutions. - \(\mu\) governs the
+\textbf{dispersion} of preferences, which determines how much choices
+deviate from the deterministic optimum.
+
+To separately identify these three parameters, we require three distinct
+moments that are uniquely sensitive to each one.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Identification of the Scale Parameter (\(c_{0}\))}: The scale
+  parameter \(c_{0}\) is primarily identified by the \textbf{average
+  compensating wage differential} between in-person and remote work. It
+  directly scales the monetary compensation a worker receives for the
+  disutility of their chosen work arrangement.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \textbf{Mechanism:} In the continuous logit model, the wage paid to
+    a worker in a match \((h, \psi)\) who has chosen arrangement
+    \(\alpha\) is:
+    \[w(h, \psi; \alpha) = \underbrace{\text{Base Wage}(h, \psi)}_{\text{From surplus split}} + \underbrace{c_{0} \frac{(1-\alpha)^{1+\chi}}{1+\chi}}_{\text{Compensation for in-office disutility}}\]
+    The ``Base Wage'' component depends on the total expected surplus.
+    The second term is the compensating differential. The average
+    observed wage gap between groups is therefore a direct reflection of
+    the average compensation paid, which is scaled by \(c_{0}\).
+  \item
+    \textbf{Identification Argument:} Holding the distribution of
+    choices constant, a larger observed wage premium for in-person work
+    requires a larger \(c_{0}\) for the model to generate the necessary
+    compensation. While the choice of \(\alpha\) is itself endogenous,
+    \(c_{0}\) remains the primary parameter governing the magnitude of
+    this wage-arrangement relationship.
+  \item
+    \textbf{Data Moment:} The estimated coefficient, \(\hat{\beta}_2\),
+    from a Mincer-style wage regression with dummy variables for work
+    arrangements, where ``Fully Remote'' is the omitted reference
+    category:
+    \[\log(w_i) = \beta_0 + \beta_1 \mathbf{I}(\text{Hybrid}_i) + \beta_2 \mathbf{I}(\text{In-Person}_i) + \mathbf{X}_i'\Gamma + \varepsilon_i\]
+  \item
+    \textbf{Model Counterpart:} The analogous regression coefficient,
+    \(\hat{\beta}_{2, \text{sim}}\), estimated from a large
+    cross-section of simulated data generated by the model.
+  \end{itemize}
+\item
+  \textbf{Identification of the Curvature Parameter (\(\chi\))}: The
+  curvature parameter \(\chi\) is primarily identified by the
+  \textbf{share of workers in corner solutions, specifically the share
+  that is fully remote (\(\alpha = 1\))}. It determines how quickly the
+  marginal disutility of in-office work changes, thereby shaping the
+  desirability of full vs.~partial remote work.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \textbf{Mechanism:} A high \(\chi\) makes the deterministic value
+    function \(V(h, \psi; \alpha)\) highly convex in \(\alpha\) (as a
+    function of in-office time \(1-\alpha\)). This creates a strong
+    incentive to ``snap'' to a corner solution. For matches where remote
+    work is productive (\(g(h, \psi) > 1\)), a high \(\chi\) makes the
+    final step from \(\alpha=0.99\) to \(\alpha = 1\) very attractive.
+  \item
+    \textbf{Identification Argument:} The model's predicted share of
+    workers who choose \(\alpha = 1\) is highly sensitive to \(\chi\).
+    While other parameters influence \emph{which} matches are candidates
+    for remote work, \(\chi\) has a disproportionate effect on whether
+    those candidates choose a full or partial arrangement. To match a
+    large observed share of fully remote workers, the estimation must
+    select a high value for \(\chi\).
+  \item
+    \textbf{Data Moment:} The share of the employed workforce in fully
+    remote work arrangements.
+  \item
+    \textbf{Model Counterpart:} The share of simulated workers in the
+    model's steady state for whom the drawn work arrangement \(\alpha\)
+    is equal to 1 (or within a small tolerance, e.g.,
+    \(\alpha > 0.95\)).
+  \end{itemize}
+\item
+  \textbf{Identification of the Taste Dispersion Parameter (\(\mu\))}:
+  The scale parameter \(\mu\) is primarily identified by the
+  \textbf{share of workers in hybrid arrangements}. It determines the
+  degree of randomness in choices, and therefore the prevalence of
+  interior solutions that deviate from the deterministic corners.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \textbf{Mechanism:} The deterministic value function
+    \(V(h, \psi; \alpha)\) is often bimodal (with peaks at
+    \(\alpha = 0\) and \(\alpha = 1\)). In the absence of taste shocks
+    (\(\mu=0\)), all choices would be at these corners. The parameter
+    \(\mu\) ``smears out'' these choices. A larger \(\mu\) implies more
+    significant taste shocks, making it more likely that a worker will
+    choose an interior ``hybrid'' \(\alpha\) even if the deterministic
+    optimum is at a corner.
+  \item
+    \textbf{Identification Argument:} The model's predicted share of
+    workers in hybrid arrangements is highly sensitive to \(\mu\). To
+    match a large observed share of hybrid workers in the data, the
+    estimation must select a high value for \(\mu\), indicating
+    significant preference heterogeneity.
+  \item
+    \textbf{Data Moment:} The share of the employed workforce in hybrid
+    work arrangements.
+  \item
+    \textbf{Model Counterpart:} The share of simulated workers in the
+    model's steady state for whom the drawn work arrangement \(\alpha\)
+    is an interior solution (e.g., \(0.05 < \alpha < 0.95\)).
+  \item
+    \textbf{TODO:} ``The Gumbel scale parameter \(\mu\) is strongly
+    identified by the variance of remote work (\(var_\alpha\)), as shown
+    in its sharp likelihood profile (Figure B.X). The estimated value of
+    \(\mu\) is an empirical measure of the importance of idiosyncratic
+    preferences. It quantifies how `blurry' the decision margins are in
+    the real world, telling us how far the true data generating process
+    is from the simplified, deterministic benchmark.''
+  \end{itemize}
+\end{itemize}
+
+\textbf{Joint Identification:} The parameters \(c_{0}\), \(\chi\), and
+\(\mu\) are disentangled by targeting three distinct moments: 1. The
+\textbf{wage gap} between remote and in-person workers identifies the
+scale of the amenity value, \(c_{0}\). 2. The \textbf{share of fully
+remote workers} identifies the preference curvature, \(\chi\), which
+drives corner solutions. 3. The \textbf{share of hybrid workers}
+identifies the taste dispersion, \(\mu\), which drives interior
+solutions. - By forcing the model to match the ``price'' (wage gap), the
+``corner quantity'' (full remote share), and the ``interior quantity''
+(hybrid share) simultaneously, the estimator can separately identify the
+scale \(c_{0}\), the curvature \(\chi\), and the dispersion \(\mu\).
+
+\subsubsection{\texorpdfstring{\textbf{Production Function
+(\(\psi_{0}\), \(\phi\),
+\(\nu\))}}{Production Function (\textbackslash psi\_\{0\}, \textbackslash phi, \textbackslash nu)}}\label{production-function-psi_0-phi-nu}
+
+These parameters jointly determine the output of a worker-firm match.
+Their identification relies on the wage distribution and the
+distribution of work arrangements, conditional on firm and worker types.
+
+\textbf{Remote Productivity Parameters (\(\psi_{0}\), \(\nu\))} These
+parameters govern the level and dispersion of remote work productivity.
+- \textbf{Mechanism:} These parameters enter the production function via
+the relative remote productivity term,
+\(g(h, \psi) = \psi_0 \exp(\nu\psi + \phi h)\). This term shapes the
+deterministic value function \(V(h, \psi; \alpha)\) and, consequently,
+the flow surplus \(s(h, \psi)\) and the total surplus \(S(h, \psi)\).
+Since the wage is an increasing function of the surplus, the properties
+of \(g(h, \psi)\) directly map to the properties of wages.
+
+\begin{itemize}
+\item
+  \textbf{Identification Argument:}
+
+  \begin{enumerate}
+  \def\labelenumi{\arabic{enumi}.}
+  \tightlist
+  \item
+    \textbf{Firm-Remote Complementarity (\(\nu\)):} This elasticity is
+    identified by the \textbf{slope of the wage-efficiency profile},
+    which we measure in the data by the \textbf{correlation between firm
+    efficiency \(\psi\) and wages}. Formally, the parameter \(\nu\)
+    directly scales the sensitivity of the flow surplus, \(s(h, \psi)\),
+    to changes in \(\psi\). A steeper observed wage profile in the data
+    therefore requires a higher \(\nu\) in the model to generate a
+    sufficiently strong surplus response. (A formal proof is provided in
+    Appendix
+    \textcolor{green}{Rigorous Justification for the Wage-Efficiency Profile}).
+
+    \begin{itemize}
+    \tightlist
+    \item
+      \textbf{Data Moment:} The estimated coefficient,
+      \(\hat{\beta}_1\), from a Mincer-style wage regression that
+      estimates the semi-elasticity of wages with respect to the firm's
+      remote work efficiency, \(\psi\), after controlling for observable
+      worker characteristics:
+      \[\log(w_i) = \beta_0 + \beta_1 \psi_{i} + \mathbf{X}_i'\Gamma + \varepsilon_i\]
+    \item
+      \textbf{Model Counterpart:} The analogous regression coefficient,
+      \(\hat{\beta}_{1, \text{sim}}\), estimated from a large
+      cross-section of simulated data generated by the model.
+    \end{itemize}
+  \item
+    \textbf{Remote Productivity Scale (\(\psi_{0}\)):} Given the slope
+    \(\nu\), the scale \(\psi_{0}\) is identified by the \textbf{average
+    wage premium} of high-\(\psi\) firms over low-\(\psi\) firms. This
+    moment pins down the overall level of the remote productivity
+    advantage.
+
+    \begin{itemize}
+    \tightlist
+    \item
+      \textbf{Mechanism:} The parameter \(\psi_{0}\) acts as a level
+      shifter on the relative productivity term \(g(h, \psi)\). This
+      directly scales the flow surplus \(s(h, \psi)\) and, consequently,
+      the average wage for any given \(\psi\). The parameter \(\nu\)
+      determines \emph{how much steeper} the wage-\(\psi\) profile is,
+      while \(\psi_{0}\) shifts the entire profile up or down.
+    \item
+      \textbf{Identification:} To match a large average wage premium in
+      the data for high-\(\psi\) firms, the estimator must choose a
+      sufficiently large \(\psi_{0}\) to scale up the productivity
+      advantage of these firms.
+    \item
+      \textbf{Data Moment:} The estimated \textbf{average wage premium}
+      for firms with high remote-work efficiency, controlling for worker
+      characteristics. This is captured by the coefficient on a dummy
+      variable in a Mincer-style wage regression:
+      \[\log(w_i) = \beta_0 + \beta_1 \mathbf{I}(\psi_i \in \text{High}) + \mathbf{X}_i'\Gamma + \varepsilon_i\]
+    \item
+      \textbf{Model Counterpart:} The analogous regression coefficient,
+      \(\hat{\beta}_{1, \text{sim}}\), estimated from a large
+      cross-section of simulated data generated by the model.
+    \end{itemize}
+  \end{enumerate}
+\end{itemize}
+
+\textbf{Skill-Remote Complementarity (\(\phi\))} This is a key parameter
+of interest, determining whether worker skill and firm remote technology
+are complements or substitutes. - \textbf{Mechanism:} The parameter
+\(\phi\) governs the \textbf{cross-partial derivative} of the
+deterministic value function, which determines the nature of sorting in
+the market.
+\[ \frac{\partial^2 V(h, \psi; \alpha)}{\partial h \partial \psi} \propto \phi \]
+- If \textbf{\(\phi > 0\) (Complements)}, high-skill workers are
+disproportionately more productive in high-\(\psi\) firms, creating
+gains from \textbf{positive assortative matching}. - If
+\textbf{\(\phi < 0\) (Substitutes)}, high-skill workers' advantage is
+diminished in high-\(\psi\) firms, creating gains from \textbf{negative
+assortative matching}. - \textbf{Identification Argument:} The parameter
+\(\phi\) is identified by the \textbf{sorting pattern between worker
+skill \(h\) and firm efficiency \(\psi\)}. We use the conditional
+distribution of work arrangements as the primary identifying moment. -
+\textbf{The Logic:} Sorting not only affects wages but also the
+\textbf{distribution of chosen work arrangements}. The probability of
+choosing a high \(\alpha\) is increasing in the deterministic value
+\(V(h, \psi; \alpha)\). - If \textbf{\(\phi > 0\) (Complements)},
+high-\(h\) workers sort into high-\(\psi\) firms. In these matches, the
+term \(g(h, \psi)\) is particularly large, making the deterministic
+value of remote work high. This pushes the entire probability
+distribution \(p(\alpha \mid h,\psi)\) to the right, increasing the
+average chosen \(\alpha\). - Therefore, \(\phi\) is identified by how
+the \textbf{average share of remote work, \(\mathbb{E}[\alpha]\),
+differs across firms with high and low \(\psi\)}. - \textbf{The Data
+Moment:} We compute the average share of remote work (e.g., average days
+worked from home) for workers in high-\(\psi\) firms and low-\(\psi\)
+firms and take the difference:
+\[\text{Moment}_{\text{Data}} = \mathbb{E}[\alpha \mid \psi \in \text{High Quantile}] - \mathbb{E}[\alpha \mid \psi \in \text{Low Quantile}]\]
+- \textbf{The Model Counterpart:} We simulate the model and compute the
+same conditional difference in the average drawn \(\alpha\).
+
+\subsubsection{\texorpdfstring{\textbf{Search \&
+Matching}}{Search \& Matching}}\label{search-matching}
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Vacancy Cost Scale (\(\kappa_0\)):} This parameter governs the
+  overall cost of posting vacancies and is the primary determinant of
+  the number of vacancies firms create in equilibrium.
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \textbf{Mechanism:} The parameter \(\kappa_0\) directly scales the
+    cost of vacancy creation. As shown in the model's derivation, the
+    equilibrium labor market tightness, \(\theta\), is a decreasing
+    function of \(\kappa_0\).
+  \item
+    \textbf{Identification Argument:} \(\kappa_0\) is identified by
+    matching the model's equilibrium market tightness to the data. The
+    estimator adjusts \(\kappa_0\) until the model's implied \(\theta\)
+    matches its empirical counterpart.
+  \item
+    \textbf{Data Moment:} The average \textbf{vacancy-to-unemployment
+    ratio (V/U)} for the target year, constructed from JOLTS and CPS
+    data.
+  \item
+    \textbf{Model Counterpart:} The value of \(\theta\) calculated from
+    the model's closed-form solution for a given set of parameters.
+  \end{itemize}
+\end{itemize}
+
+\subsubsection{\texorpdfstring{\textbf{Summary for
+Implementation}}{Summary for Implementation}}\label{summary-for-implementation}
+
+This section provides a quick reference guide for the mapping between
+the internally estimated parameters and their primary identifying
+moments.
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Parameters \(a_h\), \(b_h\) (Skill Distribution):}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \textbf{Data Moment 1:} Mean of log wages (unconditional).
+  \item
+    \textbf{Data Moment 2:} Variance of log wages (unconditional).
+  \item
+    \textbf{Model Counterpart:} Calculate the full steady-state
+    distribution of employed workers \(n(h,\psi)\) and the conditional
+    choice probabilities \(p(\alpha\mid h,\psi)\). Simulate a large
+    sample of \((h,\psi,\alpha)\) draws, compute the wage for each, and
+    then calculate the mean and variance of the log wages.
+  \end{itemize}
+\item
+  \textbf{Parameter \(c_{0}\) (Amenity Scale):}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \textbf{Data Moment:} Regression coefficient on an ``In-Person''
+    dummy in a Mincer regression
+    (\(\log(w) ~ \text{In-Person} + \text{Hybrid} + \text{Controls}\)),
+    with ``Fully Remote'' as the base group.
+  \item
+    \textbf{Model Counterpart:} Simulate a large sample of workers.
+    Classify each into ``In-Person'' (\(\alpha < 0.05\)), ``Hybrid''
+    (\(0.05 \leq \alpha \leq 0.95\)), and ``Fully Remote''
+    (\(\alpha > 0.95\)). Run the exact same Mincer regression on the
+    simulated data and target the coefficient on the ``In-Person''
+    dummy.
+  \end{itemize}
+\item
+  \textbf{Parameter \(\chi\) (Amenity Curvature):}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \textbf{Data Moment:} Share of the workforce that is ``Fully
+    Remote''.
+  \item
+    \textbf{Model Counterpart:} In the simulated sample, calculate the
+    fraction of workers for whom the drawn \(\alpha\) is greater than
+    0.95.
+  \end{itemize}
+\item
+  \textbf{Parameter \(\mu\) (Taste Dispersion):}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \textbf{Data Moment:} Share of the workforce that is ``Hybrid''.
+  \item
+    \textbf{Model Counterpart:} In the simulated sample, calculate the
+    fraction of workers for whom the drawn \(\alpha\) is between 0.05
+    and 0.95.
+  \end{itemize}
+\item
+  \textbf{Parameter \(\nu\) (Firm-Remote Complementarity):}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \textbf{Data Moment:} Regression coefficient on firm remote
+    efficiency \(\psi\) in a Mincer regression
+    (\(\log(w) ~ \psi + \text{Controls}\)).
+  \item
+    \textbf{Model Counterpart:} Simulate a large sample of workers. Run
+    the exact same Mincer regression on the simulated data and target
+    the coefficient on \(\psi\).
+  \end{itemize}
+\item
+  \textbf{Parameter \(\psi_{0}\) (Remote Productivity Scale):}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \textbf{Data Moment:} Regression coefficient on a ``High-\(\psi\)
+    Firm'' dummy in a Mincer regression
+    (\(\log(w) ~ I(\psi > \text{median}) + \text{Controls}\)).
+  \item
+    \textbf{Model Counterpart:} Simulate a large sample of workers.
+    Classify firms as ``High-\(\psi\)'' if their \(\psi\) is above the
+    median of the \(\psi\) distributi. on. Run the exact same Mincer
+    regression on the simulated data and target the coefficient on the
+    ``High-\(\psi\)'' dummy.
+  \end{itemize}
+\item
+  \textbf{Parameter \(\phi\) (Skill-Remote Complementarity):}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \textbf{Data Moment:} The difference in the average remote work
+    share between high-\(\psi\) and low-\(\psi\) firms:
+    \(\mathbb{E}[\alpha \mid \psi > \text{median}] - \mathbb{E}[\alpha \mid \psi < \text{median}]\).
+  \item
+    \textbf{Model Counterpart:} In the simulated sample, classify firms
+    as ``High-\(\psi\)'' or ``Low-\(\psi\)''. Calculate the average
+    drawn \(\alpha\) within each group and take the difference.
+  \end{itemize}
+\item
+  \textbf{Parameter \(\kappa_0\) (Vacancy Cost Scale):}
+
+  \begin{itemize}
+  \tightlist
+  \item
+    \textbf{Data Moment:} The average Vacancy-to-Unemployment (V/U)
+    ratio.
+  \item
+    \textbf{Model Counterpart:} The equilibrium market tightness
+    \(\theta\) that solves the model's fixed-point problem.
+  \end{itemize}
+\end{itemize}
+
+\subsubsection{\texorpdfstring{\textbf{Summary Table for the
+Paper}}{Summary Table for the Paper}}\label{summary-table-for-the-paper}
+
+This table provides a formal summary of the internally estimated
+parameters and their corresponding empirical targets, suitable for
+inclusion in the main body of the paper.
+
+\textbf{Table X: Summary of Moments for SMM Estimation}
+
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.1938}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.2946}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.5116}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Parameter(s)
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Description
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Empirical Target Moment
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+\textbf{Skill Distribution} & & \\
+\(a_h, b_h\) & Shape of the worker skill distribution & Mean of log
+wages (unconditional) \\
+& & Variance of log wages (unconditional) \\
+\textbf{Preferences} & & \\
+\(c_0\) & Scale of in-office disutility & Compensating Wage Differential
+(In-Person vs.~Remote) \\
+\(\chi\) & Curvature of in-office disutility & Share of Workforce in
+Fully Remote Arrangements \\
+\(\mu\) & Scale of idiosyncratic taste shocks & Share of Workforce in
+Hybrid Arrangements \\
+\textbf{Production Technology} & & \\
+\(\psi_0\) & Baseline remote productivity & Wage Premium for
+High-\(\psi\) Firms \\
+\(\nu\) & Return to firm remote efficiency & Slope of the
+Wage-Efficiency Profile \\
+\(\phi\) & Skill-remote complementarity & Difference in Avg. Remote
+Share (High-\(\psi\) vs.~Low-\(\psi\) Firms) \\
+\textbf{Search Frictions} & & \\
+\(\kappa_0\) & Scale of vacancy posting costs & Labor Market Tightness
+(V/U Ratio) \\
+\end{longtable}
+
+\subsubsection{Rigorous Justification for the Wage-Efficiency
+Profile}\label{rigorous-justification-for-the-wage-efficiency-profile}
+
+This appendix formally shows that the sensitivity of the expected wage
+with respect to firm remote efficiency \(\psi\) is directly and
+monotonically related to the parameter \(\nu\), justifying the use of
+the wage-\(\psi\) slope as the primary identifying moment for \(\nu\).
+
+\textbf{Step 1: The Effect of \(\psi\) on the Flow Surplus
+\(s(h, \psi)\)}
+
+The flow surplus is defined by the ``inclusive value'' or
+``log-sum-exp'' formula:
+\[ s(h, \psi) = \mu \ln \left( \int_0^1 \exp\left(\frac{V(h, \psi; \alpha)}{\mu}\right) d\alpha \right) - b(h) \]
+To find the sensitivity to \(\psi\), we differentiate with respect to
+\(\psi\). The derivative of the log-sum-exp term is a standard result in
+random utility theory, yielding the expectation of the derivative of the
+inner term:
+\[ \frac{\partial s(h, \psi)}{\partial \psi} = \int_0^1 p(\alpha \mid h, \psi) \frac{\partial V(h, \psi; \alpha)}{\partial \psi} d\alpha = \mathbb{E}_{\alpha} \left[ \frac{\partial V(h, \psi; \alpha)}{\partial \psi} \right] \]
+The derivative of the deterministic value
+\(V(\alpha) = Y(\alpha) - c(1-\alpha)\) with respect to \(\psi\) is:
+\[ \frac{\partial V(h, \psi; \alpha)}{\partial \psi} = \frac{\partial Y(\alpha)}{\partial \psi} = A_1 h \cdot \alpha \cdot \frac{\partial g(h, \psi)}{\partial \psi} \]
+Substituting the functional form
+\(g(h, \psi) = \psi_0 \exp(\nu\psi + \phi h)\), we have
+\(\frac{\partial g}{\partial \psi} = g(h, \psi) \cdot \nu\).
+\[ \frac{\partial V(h, \psi; \alpha)}{\partial \psi} = A_1 h \cdot \alpha \cdot g(h, \psi) \cdot \nu \]
+Plugging this back into the expression for the derivative of the flow
+surplus:
+\[ \frac{\partial s(h, \psi)}{\partial \psi} = \int_0^1 p(\alpha \mid h, \psi) \left( A_1 h \cdot \alpha \cdot g(h, \psi) \cdot \nu \right) d\alpha \]
+\[ \frac{\partial s(h, \psi)}{\partial \psi} = \underbrace{\left( A_1 h \cdot g(h, \psi) \cdot \nu \right)}_{>0} \cdot \underbrace{\mathbb{E}[\alpha \mid h, \psi]}_{>0} \]
+This shows that the sensitivity of the \emph{flow surplus} to firm
+efficiency \(\psi\) is directly and positively proportional to \(\nu\).
+
+\textbf{Step 2: The Effect on Total Surplus \(S(h, \psi)\) and the
+Expected Wage \(\mathbb{E}[w]\)}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{From Flow to Total Surplus:} The Bellman equation for the
+  total surplus is:
+  \[ S(h, \psi) = \frac{s(h, \psi) - \text{Continuation Value}}{1 - \beta(1 - \delta)} \]
+  Differentiating with respect to \(\psi\) (and holding the aggregate
+  continuation value term constant, as it depends on the expectation
+  over all \(\psi'\)):
+  \[ \frac{\partial S(h, \psi)}{\partial \psi} = \frac{1}{1 - \beta(1 - \delta)} \frac{\partial s(h, \psi)}{\partial \psi} \]
+  The sensitivity of the total surplus is a discounted amplification of
+  the sensitivity of the flow surplus. Therefore,
+  \(\frac{\partial S(h, \psi)}{\partial \psi} \propto \nu\).
+\item
+  \textbf{From Total Surplus to the Expected Wage:} The wage for a
+  chosen \(\alpha\) is \(w(\alpha) = \text{Base Wage} + c(1-\alpha)\).
+  The Base Wage component is an increasing function of the total surplus
+  \(S(h, \psi)\). The expected wage is:
+  \[ \mathbb{E}[w \mid h, \psi] = \text{Base Wage}(S(h, \psi)) + \mathbb{E}[c(1-\alpha) \mid h, \psi] \]
+  The dominant channel through which \(\psi\) affects the expected wage
+  is via its effect on the total surplus \(S(h, \psi)\). A higher
+  \(\nu\) leads to a much larger surplus \(S(h, \psi)\) in high-\(\psi\)
+  firms, and this larger surplus must be shared with the worker, leading
+  to a higher Base Wage. While the expected compensation term also
+  adjusts, the primary driver of the wage-\(\psi\) profile is the
+  surplus channel.
+\end{enumerate}
+
+\textbf{Conclusion:} The semi-elasticity of the expected wage with
+respect to \(\psi\) is a positive and monotonic function of \(\nu\).
+This provides a rigorous justification for using the slope of the
+wage-efficiency profile as the identifying moment for \(\nu\).
+
+\subsection{\texorpdfstring{\textbf{Data
+Appendix}}{Data Appendix}}\label{data-appendix}
+
+\begin{itemize}
+\tightlist
+\item[$\square$]
+  \textbf{C.1. Data Sources and Sample Construction}
+
+  \begin{itemize}
+  \tightlist
+  \item[$\square$]
+    List all datasets used with sources and links (IPUMS CPS, SWAA,
+    JOLTS, FRED, O*NET, etc.).
+  \item[$\square$]
+    Provide a detailed table of the sample selection criteria (age,
+    employment status, hours worked, wage floors, etc.) and the number
+    of observations dropped at each stage.
+  \end{itemize}
+\item[$\square$]
+  \textbf{C.2. Variable Construction}
+
+  \begin{itemize}
+  \tightlist
+  \item[$\square$]
+    Detail the construction of key variables like real hourly wage,
+    education categories, etc.
+  \end{itemize}
+\item[$\square$]
+  \textbf{C.3. Construction of the Teleworkability Index (\(\psi\))}
+
+  \begin{itemize}
+  \tightlist
+  \item[$\square$]
+    \textbf{This is a key methodological contribution and needs
+    significant detail.}
+  \item[$\square$]
+    \textbf{Feature Set:} List or summarize the O*NET variables used as
+    features.
+  \item[$\square$]
+    \textbf{Training Data:} Describe the Occupational Requirements
+    Survey (ORS) data used for labels.
+  \item[$\square$]
+    \textbf{Model Specification:} Detail the two-stage Random Forest
+    model (Stage 1: Classifier for zero vs.~non-zero; Stage 2: Regressor
+    for the intensive margin).
+  \item[$\square$]
+    \textbf{Validation:} Report the key performance metrics from your
+    validation set (e.g., Accuracy, F1-score for the classifier; MSE,
+    Correlation for the regressor).
+  \item[$\square$]
+    \textbf{Final Output:} Show the final distribution of the predicted
+    \(\psi\) index.
+  \end{itemize}
+\end{itemize}
+
+
+
+
+\end{document}

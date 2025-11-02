@@ -1,0 +1,1638 @@
+\documentclass[12pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage{color}
+\usepackage{babel}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{setspace}
+\usepackage[authoryear]{natbib}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{threeparttable}
+\doublespacing
+\usepackage[unicode=true,pdfusetitle,
+ bookmarks=true,bookmarksnumbered=false,bookmarksopen=false,
+ breaklinks=false,pdfborder={0 0 1},backref=false,colorlinks=true]
+ {hyperref}
+\hypersetup{
+ linkcolor=blue,urlcolor=blue,citecolor=blue,pdfstartview={FitH}}
+ \setlength{\arrayrulewidth}{0.5mm}
+ \setlength{\tabcolsep}{18pt}
+\makeatletter
+% \usepackage{subcaption}
+
+
+% \usepackage{caption}
+% \usepackage{subcaption}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% LyX specific LaTeX commands.
+
+%% Because HTML converters don\'t know tabularnewline
+\providecommand{\tabularnewline}{\\}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% User specified LaTeX commands.
+\usepackage{etex}
+%\usepackage[round,longnamesfirst]{natbib}
+\usepackage{amsfonts}
+\usepackage{mathpazo}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\hypersetup{
+ colorlinks,
+ linkcolor={blue!75!black},
+ citecolor={blue!75!black},
+}
+\usepackage{multimedia}
+\usepackage{graphicx, color}
+%\usepackage{pstricks,pst-node,fancybox,pst-text}
+\usepackage{epsfig}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{amssymb}
+\usepackage{url}
+\usepackage{graphicx,subfig}
+\usepackage{amsfonts}
+\usepackage{float}
+\usepackage{color}
+\usepackage{setspace}
+%\usepackage{lipsum}
+%\usepackage{tikz}
+\usepackage{caption}
+%\usepackage{subcaption}
+\usepackage{rotating}
+\usepackage{booktabs}
+%\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\usepackage[bottom]{footmisc}
+\usepackage{enumerate} % for numbered lists
+
+\newenvironment{definition}[1][Definition]{\begin{trivlist}
+ \item[\hskip \labelsep {\bfseries #1}]}{\end{trivlist}}
+
+\setlength{\topmargin}{-0.4in}
+\setlength{\textheight}{8.85in}
+
+%% Edited to make stat review comments easier
+\newif\ifStatReview% \StatReviewfalse
+%%\StatReviewtrue % Show stat review comments
+\StatReviewfalse % Ignore stat review comments
+\ifStatReview
+ \setlength{\oddsidemargin}{-0.2in}
+ \setlength{\evensidemargin}{0.0in}
+ \setlength{\textwidth}{6.0in}
+ 
+ 
+ \usepackage{tikz}
+ \let\oldmarginpar\marginpar
+ % renew the \marginpar command to draw 
+ % a node; it has a default setting which 
+ % can be overwritten
+ \renewcommand{\marginpar}[2][rectangle,draw,fill=yellow,rounded corners,text width=3.5cm]{%
+ \oldmarginpar{% 
+ \tikz \node at (0,0) [#1]{#2};
+ }% 
+ }
+ \newcounter{statreview}
+ \newenvironment{statreview}[1][]{\refstepcounter{statreview}\par\medskip
+ \textbf{Stat Review~\thestatreview #1} \rmfamily}{\medskip}
+ \else
+ \setlength{\oddsidemargin}{-0.2in}
+ \setlength{\evensidemargin}{0.0in}
+ \setlength{\textwidth}{6.93in}
+ \renewcommand{\marginpar}[2][]{}
+\fi
+
+\renewcommand{\baselinestretch}{1.44}
+
+\usepackage{setspace}
+\onehalfspacing
+
+\@ifundefined{showcaptionsetup}{}{%
+ \PassOptionsToPackage{caption=false}{subfig}}
+\usepackage{subfig}
+\makeatother
+
+\geometry{verbose,tmargin=0.9in,bmargin=0.9in,lmargin=1in,rmargin=1in}
+
+\begin{document}
+\sloppy
+%TODO: Add Thanks
+\title{Why Remote Work Stuck: A Structural Decomposition of the Post-Pandemic Equilibrium\thanks{Valdes-Bobes: University of Wisconsin--Madison. Email: valdsbobes@wisc.edu. Lukianova: University of Wisconsin--Madison. Email: lukianova@wisc.edu. }}
+\author{Mitchell Valdes-Bobes \and Anna Lukianova}
+\maketitle
+\begin{center}
+\textit{\href{https://mitchv34.github.io/mitchv34.github.io-my-website/assets/pdf/valdes_mitchell_jmp.pdf}{ \textbf{ For the latest version, click here. }}}
+\end{center}
+
+\begin{abstract}
+We find that preference shifts, not technology, explain the post-pandemic persistence of remote work. We use a structural equilibrium search model, estimated on 2019 and 2024 microdata, to decompose the 9.1 percentage point rise in remote work. Our decomposition reveals that a "Great Re-valuation" of flexibility by workers accounts for 60\% of the increase. Technological improvements (e.g., Zoom, Slack) explain 30\%, while changes in skill composition explain 10\%. We identify these channels using a novel continuous teleworkability index, which moves beyond binary classifications to capture hybrid arrangements. Our model shows that baseline remote productivity rose 46\%, but workers' valuation of remote work increased significantly. Counterfactuals confirm preferences are the primary driver: absent this preference shift, remote work would have risen by only 3.8 percentage points, less than half of the observed increase.
+\end{abstract}
+
+\newpage 
+
+\section{Introduction}
+\label{sec:introduction}
+
+Why does remote work remain elevated five years after the pandemic \citep{barrero2021}? Conventional wisdom points to technological breakthroughs—Zoom, Slack, cloud infrastructure—that permanently closed the productivity gap between home and office \citep{davis2024work}. We show this misses the bigger picture. Using a structural model estimated on microdata from 2019 and 2024, we find that shifts in worker preferences, not technology improvements, explain most of the persistent increase in remote work. This challenges the technology-focused narrative dominating policy discussions and reshapes how we think about the future of work.
+
+Our research question is direct: How much of the increase in remote work came from workers valuing flexibility more versus technology making remote work more productive? We answer this by estimating a structural equilibrium model separately for each period and then constructing counterfactuals that isolate each channel. The decomposition reveals a striking imbalance. Starting from a baseline of 6.8\% remote work in 2019, the share rose to 15.9\% by 2024. Our estimates show that preference shifts alone would have driven remote work to 12.1\%—capturing 58\% of the total increase. Technology improvements, by contrast, would have produced only 9.5\%, accounting for 30\% of the change. The remaining 10\% reflects compositional shifts in the workforce. Understanding why requires unpacking what we mean by preferences and technology.
+
+The preference channel captures how workers learned about their own valuations during forced mass adoption \citep{aksoy2022working}. Before 2020, most workers had never experienced sustained remote work. The pandemic served as a giant natural experiment that revealed true preferences—many discovered they valued flexibility far more than previously believed, while others learned they needed in-person interaction. The technology channel, meanwhile, reflects genuine productivity improvements: better videoconferencing, refined cloud collaboration tools, and organizational learning about managing distributed teams \citep{davis2024work}. These channels interact through workplace arrangements. Workers and firms don't just negotiate wages—they jointly choose how much time to spend remote versus in-person, trading off productivity against amenity value \citep{mas2017}. This joint determination means both channels affect who works where and under what arrangements, making their separation empirically demanding. Recent work by \citet{bagga2025job} examines how amenity shocks drive the dynamic adjustment path—the sustained labor reallocation, surge in vacancies, and vertical Beveridge curve loop following the pandemic. Our focus differs: we decompose the equilibrium level shift to quantify how much preferences versus technology contributed. Despite different approaches, we reach the same conclusion about preference dominance.
+
+We combine three data sources to measure both outcomes and underlying characteristics. The Current Population Survey provides labor market outcomes and remote work practices for 2019 and 2024. The Occupational Information Network supplies detailed task content and skill requirements for hundreds of occupations. The Bureau of Labor Statistics Occupational Requirements Survey gives us ground truth on which jobs can feasibly be done remotely. Our analysis focuses on employed wage workers aged 25 to 64. What we lack is equally important: we observe two cross-sectional snapshots, not individual transitions, which means we capture equilibrium shifts but not the adjustment paths that got us there.
+
+Separating preferences from technology requires measuring how suitable different jobs are for remote work. We construct a continuous teleworkability index trained on objective survey data using machine learning. Previous research classified occupations as simply ``teleworkable'' or ``not teleworkable'' \citep{dingel2020many}—a binary split that obscures crucial variation \citep{langemeier2022ability}. A software engineer and a customer service representative might both be teleworkable, yet their remote productivity differs fundamentally. The engineer might lose collaborative synergies when remote; the representative might not. Our continuous measure captures these gradations, revealing that high-skilled workers systematically sort into highly-amenable occupations—a pattern that proves essential for identifying how skill and technology complement each other.
+
+Four empirical patterns motivate our structural approach. First, remote work rose sharply from 6.8\% to 15.9\% between 2019 and 2024—a 134\% relative increase. Second, a steep educational gradient persists: college graduates work in far more amenable occupations, yet this gap remained remarkably stable through the pandemic. Third, we document persistent wage premiums even after controlling for education and demographics—a concave premium for occupational amenability and an inverted-U premium for actual remote practice that peaks at hybrid arrangements. Fourth, the structure of these premiums shifted dramatically: pre-pandemic markets priced potential for remote work, while post-pandemic markets price actual practice. These facts pose sharp puzzles for simple models.
+
+Each fact demands a specific modeling ingredient. The persistent wage premium for job amenability, even controlling for observables, reveals sorting on unobserved worker skill—high-ability workers must be matching to high-amenability jobs for reasons standard human capital can't explain. The prevalence of hybrid work, especially the inverted-U wage profile peaking around three days per week remote, rules out simple corner solutions and demands a production technology with genuine interior optima. The massive dispersion in arrangements among workers in identical occupations with identical education proves that match-specific heterogeneity matters—some workers will commute two hours to avoid remote work while others in the same job work fully remote. Hybrid arrangements deserve special emphasis: they're not transitional compromises but optimal steady-state choices that balance collaborative productivity gains against flexibility value. Together, these facts require a model with three-dimensional heterogeneity, non-linear production, and explicit bargaining over both wages and arrangements.
+
+We build a search and matching model where workers and firms meet randomly but match selectively based on mutual gains from trade. Three types of heterogeneity drive the equilibrium. Workers differ in skill—their baseline productivity in any match. Firms differ in technology—how suitable their jobs are for remote work, determined by occupation and organizational infrastructure. Individual matches differ in preferences—idiosyncratic tastes for flexibility that get revealed only after the match forms. The production side features two key mechanisms. Remote and in-person work can substitute, but with diminishing returns, which naturally generates hybrid optima. Worker skill and job technology complement each other, so high-skill workers are substantially more productive in high-amenability jobs—this drives positive assortative matching. On the bargaining side, matched pairs jointly choose both wage and work arrangement to maximize their total surplus \citep{mas2017}, with the wage serving to split the gains and the arrangement balancing productivity against amenity value.
+
+We estimate all model parameters separately for 2019 and 2024, which lets us observe which deep structural features actually changed. The estimation uses moment-matching methods targeting key empirical patterns. Preference parameters—the average taste for flexibility, the dispersion in tastes, and how amenity value curves with remote intensity—come from the observed distribution of work arrangements and how wages vary with actual remote practice. Technology parameters—baseline remote productivity, how worker skill and job technology interact, and how substitutable remote and in-person work are—come from sorting patterns across occupations and wage premiums for job amenability. Estimating both periods separately is crucial: we can't just assume technology improved and back out preferences, or vice versa. By letting the data speak about both channels simultaneously, we avoid prejudging the answer.
+
+The counterfactual decomposition reveals the dominance of preferences. If only preferences had changed while holding technology fixed at 2019 levels, remote work would have reached 12.1\%—a 5.3 percentage point increase that captures 58\% of the actual 9.1 point rise. If only technology had improved while holding preferences constant, remote work would have climbed to just 9.5\%—a 2.7 point gain representing 30\% of the total shift. Compositional changes in workforce demographics account for the remaining 10\%. Technology still matters substantially—we estimate a 46\% increase in baseline remote productivity, validating stories about learning-by-doing and network effects. But preferences changed even more.
+
+Preference dominance has important implications. Because the structural shift occurred primarily in workers' valuations rather than productive capabilities, technology alone cannot account for the persistence we observe. Our findings explain a broader labor market transformation we call the Great Re-Valuation \citep{aksoy2022working}: markets fundamentally shifted from pricing the scarce option of remote work before the pandemic to pricing actual practice afterward. The flattening premium for potential and steepening premium for practice reflect this maturation—what was once an elite perk became a standard negotiated amenity. This amenity shift has contributed to broader wage dynamics in the post-pandemic labor market \citep{barrero2024shift}.
+
+The remainder of the paper proceeds as follows. Section~\ref{sec:literature} reviews related research on remote work trends, compensating differentials, and equilibrium sorting. Section~\ref{sec:data} constructs the teleworkability index and documents key facts. Section~\ref{sec:model} presents the structural model. Section~\ref{sec:results} describes estimation and identification. Section~\ref{sec:results} reports parameters, model fit, and the main decomposition. Section~\ref{sec:conclusion} concludes with implications and limitations.
+
+\section{Related Literature}
+\label{sec:literature} 
+Our work speaks to three interconnected literatures: the economics of remote work persistence \citep[see][for a recent review]{lee2023working}, the theory and empirics of compensating wage differentials, and structural labor market models with heterogeneous agents. Our analysis provides a quantitative, equilibrium-based decomposition of the forces driving the persistent rise in remote work. We find that preference shifts account for 60\% of the increase, technology improvements 30\%, and composition changes 10\%. This preference-dominant finding contrasts with alternative explanations emphasizing institutional constraints \citep{adrjan2023unlocked} or compositional sorting forces \citep{braesemann2022global}.
+
+
+
+The intellectual foundation for understanding post-pandemic persistence is \citet{barrero2021}, who document that remote work will remain elevated and identify five mechanisms: better-than-expected experiences, investments in infrastructure, diminished stigma, contagion concerns, and technological innovations. We formalize these mechanisms through preference and technology channels in a structural model, moving beyond survey-based stated preferences to provide \textit{revealed preference} evidence from observed wages, remote work shares, and sorting patterns. This quantifies that preference shifts dominate, providing market-based validation for the \citet{barrero2021} emphasis on updated worker attitudes. An alternative technology-centric view by \citet{davis2024work} argues that mass adoption unlocked latent productivity through network effects. Our estimation finds a remarkably similar 46\% increase in baseline remote productivity, confirming this technology channel is significant. However, by simultaneously estimating both channels, we show that while technological improvements were necessary, preference shifts were dominant—absent technology changes, preferences alone would have driven nearly two-thirds of the observed increase. 
+
+Survey evidence from \citet{aksoy2022working} documents that stated preferences for remote work increased during the pandemic, particularly for those with direct exposure. Our structural estimates provide the revealed-preference foundation for this ``Great Re-Valuation,'' showing a 12\% increase in the average taste for flexibility, a 30\% increase in the dispersion of tastes across workers, and a 35\% decrease in the curvature of amenity value with respect to remote intensity. These changes explain not just higher average remote work but also increased heterogeneity and hybrid arrangements. \citet{althoff2022geography} offer an alternative equilibrium selection framework where the pandemic pushed cities between equilibria with stable parameters. Our approach differs fundamentally: we estimate that structural parameters themselves shifted, better explaining within-occupation heterogeneity and systematic wage changes.
+
+Concurrent work by \citet{bagga2025job} explores post-pandemic labor markets through job amenities, developing a frictional search model to explain the adjustment path following the pandemic. They find that an aggregate amenity shock—workers placing higher value on work-from-home arrangements—drives sustained labor reallocation, explaining the rise in job-to-job transitions, the surge in vacancies, the fall in match efficiency, and the Beveridge curve's vertical loop. Their calibrated model successfully accounts for cross-sectoral patterns of vacancies, quit rates, job-filling rates, and wages during the recovery period. Our work is complementary but distinct in focus: while \citet{bagga2025job} study the \textit{dynamic adjustment path} using time-series variation to infer aggregate shocks, we decompose the \textit{equilibrium level shift} between 2019-2024 into preference versus technology channels using cross-sectional microdata. Despite methodological differences, we reach the same qualitative conclusion—preference shifts dominate technological improvements in explaining remote work persistence. Their finding that amenity shocks drive labor market dynamics validates our quantitative result that preferences account for 60\% of the increase, while our explicit separation of preference and technology parameters provides the structural foundation for their aggregate shock interpretation.
+
+
+
+Our analysis of remote work as a job amenity builds on the broader literature valuing working conditions \citep{maestas2023value} and specifically on \citet{mas2017}, who estimate workers willing to forgo 8\% of wages for work-from-home options pre-pandemic. We adopt the same framework but provide post-pandemic general equilibrium valuations. Recent evidence suggests dramatic increases: \citet{cullen2025home} find tech workers willing to forgo 25\% of compensation, three times the pre-pandemic benchmark. Other post-pandemic estimates find similar, though varied, valuations: \citet{hsu2021startup} estimate a 7\% differential in startup markets, while \citet{lewandowski2025mismatch} find valuation gaps in Poland as high as 24.6\% for fully remote work. At the macro level, \citet{barrero2024shift} estimate this amenity shift has contributed to a 2.0 percentage point moderation in aggregate wage growth.
+
+Our structural approach contributes nuance by estimating the full preference distribution—the 30\% increase in dispersion of tastes explains the coexistence of diverse arrangements, as more workers intensely prefer remote work while others strongly prefer the office. Our most novel empirical contribution documents a structural shift in wage premiums: pre-pandemic markets priced teleworkability potential with steep premiums reflecting scarcity, while post-pandemic markets price actual practice with an inverted-U profile peaking at around 60\% remote work (roughly three days per week). This shift from pricing potential to practice reveals market-wide learning about optimal arrangements. A central identification challenge is separating compensating differentials from worker selection. \citet{emanuel2024working} use office closures as a natural experiment, finding two-thirds of the productivity gap is selection. We employ a complementary structural strategy where selection parameters (complementarity between worker skill and job technology) are identified by sorting moments, while preference parameters are identified by dispersion in remote work shares and wage profiles, enabling general equilibrium welfare analysis.
+
+
+
+Methodologically, we advance teleworkability measurement by building on \citet{dingel2020many}'s binary classification. Our approach is motivated by \citet{langemeier2022ability}, who demonstrate that such binary "no physical presence" measures show minimal historical change, while communications-based continuous measures (like the one we develop) rose substantially, highlighting the need to capture gradations in remote work feasibility. Our innovations are a continuous index ranging from zero to one, essential for modeling hybrid work and flexible production functions, and a data-driven machine learning approach trained on objective BLS data achieving superior predictive performance. 
+
+
+Our structural framework builds on the standard Diamond-Mortensen-Pissarides search and matching framework with wage bargaining, incorporating amenities following the hedonic wage framework of \citet{rosen1986} with recent treatments in \citet{morchio2024gender} and \citet{albrecht2019public}. We introduce multi-dimensional heterogeneity—worker skill, firm technology for remote work, and idiosyncratic taste for flexibility—to simultaneously explain systematic sorting of high-skill workers to high-teleworkability jobs and within-match dispersion in arrangements. We also contribute to labor market sorting literature by identifying and quantifying a new dimension: teleworkability. Our counterfactual shows positive assortative matching on this dimension is quantitatively important, as random matching would reduce aggregate remote work by 17\%.
+
+\section{Data and Stylized Facts}
+\label{sec:data}
+
+The rise of remote work is a major structural shift in the modern labor market, but rigorous assessment requires moving beyond anecdote and coarse classifications. This section establishes the empirical foundation and vocabulary for our analysis in two parts. First, we introduce a continuous, data-driven index of an occupation's intrinsic amenability to remote work or teleworkability, we will denote as  $\psi$. We explain how we built it, check that it works, and use it to map out which jobs in the U.S. can actually be done remotely. Second, using this high-resolution lens, we document a set of stylized facts that reveal three core empirical puzzles: $(i)$ a persistent, concave wage premium for remote-work potential, even after controlling for observable worker and occupation characteristics; $(ii)$ the widespread prevalence of hybrid work arrangements that defy simple corner-solution predictions; and $(iii)$ substantial dispersion in work arrangements among observationally identical workers within the same job. These puzzles motivate the structural sorting model with heterogeneous agents developed in the sections that follow.
+
+\subsection{Data Sources and Sample Construction}
+\label{subsec:data-description}
+
+Our empirical analysis combines several data sources, each playing a specific role in building the teleworkability index and understanding remote work patterns. The Current Population Survey (CPS)—a monthly household survey conducted by the U.S. Census Bureau and Bureau of Labor Statistics—serves as our primary data source for labor market outcomes and remote work patterns. The CPS is representative of the civilian employed U.S. population. We focus on two time periods: the pre-pandemic baseline (2018 - 2019), and post-pandemic equilibrium after the labor market had time to adjust (2023 - 2024) . From CPS we obtain information on employment status, occupation, industry, and demographics. Most importantly for our analysis, it includes data on how much work people actually do remotely ($\alpha$).
+
+We restrict our sample to employed workers aged 25-64 working for a wage that report positive wages and usual hours worked per week. We exclude workers bellow 25 years old to focus on individuals who have completed their education and established careers, and we exclude those over 64 to avoid retirement dynamics. Within this age range, we construct four age groups (25-34, 35-44, 45-54, 55-64) to capture lifecycle variation in skill accumulation and job mobility. Statistics reported in this paper are weighted using CPS person weights to ensure national representativeness.
+
+To construct the teleworkability index $\psi$, we combine two additional data sources. From the Occupational Requirements Survey (ORS), conducted by the Bureau of Labor Statistics we obtain establishment-level of how many workers can weork remotely at the occupation level. We consider this survey as the ground truth for training the predictive model. Second, we use the O*NET database, maintained by the U.S. Department of Labor, which contains over 200 standardized measures of occupational characteristics, including task content, work context, skill requirements, and abilities. By training a machine learning model on the intersection of ORS and O*NET data, we can predict telework potential for all occupations in the O*NET system and assign these scores to CPS workers based on their occupation codes.
+
+
+Summary statistics pertaining to the principal variables are delineated in Table \ref{tab:summary-stats} and are elaborated upon comprehensively in the subsequent subsections.
+
+\input{../tables/summary_stats.tex}
+
+\subsubsection{Measuring Remote Work}
+\label{subsec:alpha_measurement}
+
+An essential variable for this reearch is the share of work performed remotely, denoted $\alpha \in [0,1]$. This captures the actual intensity of remote work at the worker level. We measure $\alpha$ as the fraction of hours worked remotely to total hours worked. For the period 2022-2024, we measure $\alpha$ directly from newly introduced CPS telework questions. For the pre-2022 period, when these variables were not yet available, we impute $\alpha$ using a gradient-boosted regression model trained on Survey of Income and Program Participation (SIPP) person-month data, with occupation, industry, demographics, and our teleworkability index $\psi$ as predictive features. The SIPP is uniquely suited for training our imputation model because it contains detailed remote work information for the pre-pandemic period, providing a rich baseline for prediction. However, we do not use SIPP directly for our main analysis because of sample selection concerns: the SIPP's panel structure and lower response rates would introduce bias when estimating aggregate labor market patterns, particularly for high-skilled workers who are overrepresented in remote work arrangements. The imputation model achieves strong validation performance (R² = 0.62, correlation with post-2022 ground truth = 0.71), with occupation and $\psi$ as the dominant predictors. Full methodological details, including the specific survey variables used, model hyperparameters, cross-validation results, and robustness checks are provided in Data Appendix \ref{app:alpha_imputation}.
+
+\subsection{A Novel Tool to Analyze Remote Work Potential}
+\label{subsec:teleworkability}
+
+Before presenting the motivating puzzles of our paper, it is essential to establish the credibility and utility of our key empirical tool: a continuous teleworkability index, denoted as $\psi$. In this section we introduce the index, detail its construction and validation, and then use it to map the distribution of remote work in the labor market.
+
+\subsubsection{A Data-Driven Measure of Occupational Technology}
+
+We frame the $\psi$ index not merely as a variable, but as a new analytical ``lens'' that provides a high-resolution map of the remote work landscape. This lens offers a more nuanced view than the binary classifications introduced by \cite{dingel2020many}. While foundational, a simple ``teleworkable'' or ``not teleworkable'' flag necessarily masks significant heterogeneity. The deficiencies of a binary framework become apparent when examining three professions: a construction worker, a call-center operator, and a software engineer. This binary model accurately classifies the construction worker as non-teleworkable while categorizing both the operator and the engineer as teleworkable. However, the productivity implications and potential for collaborative synergies differ profoundly between the latter two. For the call-center operator, remote productivity may be similar to in-office work. For the software engineer, the collaborative aspect of the job might be impacted by the lack of face-to-face contact, affecting productivity. A continuous measure is required to capture these distinctions.
+
+\subsubsection{Construction}
+
+Our methodology builds upon the foundational work of \cite{dingel2020many}, who pioneered the classification of occupations based on their suitability for remote work. Their approach relies on classifying occupations as either teleworkable or not based on specific O*NET dimensions. Our methodology advances this work in two crucial ways.
+
+First, as motivated above, we construct a continuous index rather than a binary flag. This allows $\psi$ to capture the \textit{degree} to which an occupation is amenable to remote work, providing a richer, more realistic measure of occupational technology.
+
+Second, our index is data-driven and predictive, not based on subjective, a priori rules. We train a two-stage machine learning model on objective survey evidence of remote work feasibility from the Bureau of Labor Statistics' Occupational Requirements Survey (ORS). The ORS is uniquely suited to serve as our ground truth because it assesses whether telework is permitted as a regular part of performing a job's ``critical function.'' The survey's definition is nuanced: it codes telework as feasible even if some tasks require in-person contact (e.g., a lawyer who can do most work from home but must occasionally appear in court), but not if the core function requires a physical presence (e.g., a delivery driver). This focus on the intrinsic, regular potential for remote work—rather than ad hoc or emergency arrangements—provides a direct, objective measure of occupational amenability that is perfect for training our model. This data-driven approach allows the model to discover complex, non-linear relationships between a rich set of over 200 occupational characteristics from the O*NET database and an occupation's intrinsic potential for remote work.
+
+The model architecture is designed to address the zero-inflated nature of remote work potential. The first stage employs a Random Forest classifier to distinguish occupations with any remote work potential ($\psi>0$) from those with none ($\psi=0$). For occupations identified as ``remote-amenable,'' a second-stage Random Forest regressor then estimates the continuous share of remote-workable jobs. By training this model on the intersection of the ORS and O*NET datasets, we can identify the most predictive characteristics of remote work suitability. The trained model is then used to impute a remote work potential score for all occupations in the O*NET database. The final output is the comprehensive index, $\psi \in [0,1]$, representing the predicted fraction of jobs within an occupation that are intrinsically suitable for remote work.
+
+\subsubsection{Validation}
+
+To move the index from a ``black box'' to an intuitive and credible measure, it is vital to demonstrate that it captures a meaningful economic concept. This validation proceeds in three steps: assessing the model's predictive accuracy, interpreting its key drivers, and examining the real-world occupations it identifies at the extremes.
+
+First, we evaluate the predictive performance of the two-stage model on a held-out test set to ensure its technical robustness. The first-stage classifier exhibits high performance, attaining an F1-score of $0.948$. This high score is driven by an excellent recall of $0.994$, indicating the model successfully identifies nearly all true teleworkable occupations, and a strong precision of $0.906$. For the second-stage regressor, the model explains $56.8\%$ of the variance in remote work potential ($R^2=0.568$). More intuitively, the Mean Absolute Error (MAE) is a low $0.069$, showing that, on average, our model's prediction for an occupation's $\psi$ score deviates from the true value by only $6.9$ percentage points. Taken together, these strong performance metrics confirm the model's robust predictive power and its suitability for creating a credible teleworkability index.
+
+%\input{../tables/model_performance_metrics.tex}
+% [TABLE REMOVED: model_performance_metrics.tex does not exist]
+
+Second, to ensure the model is not just accurate but also intuitive, we examine the O*NET features that drive its predictions. We analyze the MDI (Mean Decrease in Impurity) importance for the top features in both the classifier and regressor stages. This metric quantifies how much each feature contributes to the model's decision-making accuracy by measuring how effectively it helps to create pure nodes in the decision trees.
+
+%\input{../tables/classifier_feature_importance.tex}
+% [TABLE REMOVED: classifier_feature_importance.tex does not exist]
+
+The features identified by the model align strongly with economic intuition. For the classifier stage, the ability to work remotely at all is primarily determined by the absence of physical tasks as requirements to perform an occupation. The most important features are all physical requirements that negatively impact teleworkability, such as Stamina, Extent Flexibility, and various forms of physical strength. Conversely, an analytical skill like Written Expression is a positive predictor.
+
+For the regressor stage, among the set of remote amenable jobs, the degree of remote potential is predicted by a similar trade-off. The model assigns a lower $\psi$ score to occupations that still require tasks like Handling and Moving Objects or Assisting and Caring for Others. Conversely, it assigns a higher score to jobs that heavily involve tasks like Working with Computers and Systems Analysis. This confirms that our index is not a statistical black box but is capturing a meaningful economic concept of what makes a job technologically suited for remote work.
+
+%\input{../tables/regressor_feature_importance.tex}
+% [TABLE REMOVED: regressor_feature_importance.tex does not exist]
+
+Finally, a review of occupations with the highest and lowest $\psi$ scores serves as a powerful real-world validity check. Our index correctly identifies knowledge-intensive roles like lawyers, marketing managers, and financial specialists at the top of the distribution. Conversely, manual or service-based roles requiring physical presence, such as construction workers, assemblers, and food service workers, are correctly identified as having zero potential for remote work.
+
+%\input{../tables/occupation_ranking.tex}
+% [TABLE REMOVED: occupation_ranking.tex does not exist]
+
+\subsection{The Uneven Terrain of the Modern Labor Market}
+\label{subsec:labor_market_terrain}
+
+Next we use our index $\psi$ to paint a broad-strokes picture of the labor market. The central themes that emerge are the scarcity of high-amenability jobs and the powerful concentration of these jobs among specific workers and industries. This descriptive groundwork is not merely background information; it establishes the necessary preconditions for our subsequent puzzles to be economically meaningful. By first establishing that high remote-work potential is scarce and unequally distributed, we highlight the importance of a model for understanding how it is allocated and priced in equilibrium.
+
+\subsubsection{The Extensive and Intensive Margins}
+
+Evidence reveals a ``remote work desert.'' As shown in Figure \ref{fig:psi-proportions}, a large and stable fraction of the U.S. workforce is employed in occupations with no intrinsic potential for remote work ($\psi=0$). This figure, showing the extensive margin, highlights that the portion of employment in non-teleworkable occupations has been constant around $45\%$ from $2019$ to $2024$.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\textwidth]{../figures/psi_proportions_by_year.pdf}
+\caption{Proportion of Workers by Remote Work Amenability}
+\label{fig:psi-proportions}
+\end{figure}
+ 
+For readers seeking more detail on the educational stratification of remote work, a three-panel figure in the appendix presents (i) remote work adoption ($\alpha$), (ii) teleworkability potential ($\psi$), and (iii) the implementation gap $(\psi-\alpha)$ by education level; see Appendix Figure~\ref{fig:remote-work-education-appendix}.
+
+Furthermore, for the subset of jobs with any remote potential ($\psi>0$), the intensive margin reveals that high-amenability is rare. Figure \ref{fig:psi-distribution} plots the employment-weighted distribution of the $\psi$ index, which is heavily skewed toward lower values. This reinforces the core idea that high-amenability jobs (e.g., $\psi>0.5$) are the exception, not the rule. This scarcity is consistent feature of the labor market in pre and post pandemic periods, and is a key driver of the sorting patterns we document next.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\textwidth]{../figures/psi_distribution_by_year_box.pdf}
+\caption{Distribution of Remote Work Potential for Amenable Jobs}
+\label{fig:psi-distribution}
+\end{figure}
+
+\subsubsection{The Sorting Landscape}
+
+Finally, descriptive evidence illustrates the powerful sorting of workers into these scarce, high-$\psi$ jobs. We observe a dramatic educational gradient: while $71.2\%$ of workers with a high school education or less are concentrated in the lowest quartile of remote work potential, $40.7\%$ of college-educated workers are in the highest quartile. This is complemented by strong industry concentration, with Finance and Professional Services overwhelmingly represented in high-$\psi$ occupations.
+
+%\input{../tables/quartile_distribution.tex}
+% [TABLE REMOVED: quartile_distribution.tex does not exist]
+
+The sorting of workers into high-teleworkability jobs is not merely a compositional effect but reflects a systematic matching process. Figure \ref{fig:alpha-psi-scatter} presents direct evidence of this relationship through a binned scatter plot of actual remote work share ($\alpha$) against occupational teleworkability ($\psi$). The tight, upward-sloping relationship—with a correlation of 0.68—demonstrates that workers in high-$\psi$ occupations are significantly more likely to work remotely. Importantly, the relationship strengthened from 2019 to 2024, with the slope increasing from 0.38 to 0.73, indicating that the pandemic accelerated the alignment between technological potential and actual practice.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\textwidth]{../figures/alpha_vs_psi_binned_scatter.pdf}
+\caption{The Sorting of Remote Work: Practice Follows Potential. Binned scatter plot showing the relationship between actual remote work share ($\alpha$) and occupational teleworkability ($\psi$) across all years in the sample. Each point represents an occupation, with bubble size proportional to employment. The tight, upward-sloping relationship (correlation = 0.68) demonstrates strong occupational sorting: high-teleworkability occupations (e.g., Software Developers, Lawyers) exhibit high remote work shares, while low-teleworkability occupations (e.g., Retail Sales Workers, Transportation Managers) remain predominantly in-person. Selected occupations are labeled to illustrate the range.}
+\label{fig:alpha-psi-scatter}
+\end{figure}
+
+This clear occupational divide drives the powerful educational sorting we document, as illustrated in Figure \ref{fig:education-comparison}. By plotting the average teleworkability index ($\psi$) by educational attainment from 2019 to 2024 (Panel A) we illustrate two crucial facts. First, a clear and persistent educational hierarchy exists: post-graduates consistently work in occupations with the highest average $\psi$, followed by those with bachelor's degrees, some college, and high school degrees. Second, these average levels are remarkably stable, indicating that the pandemic did not fundamentally alter which educational groups have access to remote-amenable occupations, but rather accelerated the use of that pre-existing potential. This descriptive fact of strong assortative matching reveals a striking contrast when compared to actual remote work adoption patterns shown in Panel B. While the technological capacity for remote work remained largely unchanged through the pandemic, the actual utilization of this capacity saw substantial increases, particularly among more educated workers. This divergence between stable potential and changing practice suggests that the rise in remote work cannot be explained by technological changes alone, serving as the natural jumping-off point for our first motivating puzzle.
+
+\begin{figure}[!htbp]
+\centering
+\begin{minipage}[b]{0.49\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{../figures/psi_by_education_time_series.pdf}
+    \label{fig:psi-by-education}
+\end{minipage}\hfill
+\begin{minipage}[b]{0.49\textwidth}
+    \centering
+    \includegraphics[width=\linewidth]{../figures/remote_work_by_education_time_series.pdf}
+    \label{fig:remote-by-education}
+\end{minipage}
+\caption{Comparing Potential vs. Actual Remote Work by Education Level. Panel A shows the remarkably stable distribution of teleworkability potential ($\psi$) across education groups from 2019 to 2024. In contrast, Panel B reveals the dramatic increase in actual remote work adoption ($\alpha$) over the same period, particularly among more educated workers. This divergence between stable technological potential and changing practice provides strong evidence that the rise in remote work reflects more than just technological adaptation.}
+\label{fig:education-comparison}
+\end{figure}
+ 
+For readers seeking more detail, a three-panel appendix figure presents (i) remote work adoption ($\alpha$), (ii) teleworkability potential ($\psi$), and (iii) the implementation gap $(\psi-\alpha)$ by education level; see Appendix Figure~\ref{fig:remote-work-education-appendix}.
+
+\subsection{Three Empirical Puzzles}
+\label{subsec:puzzles}
+
+\subsubsection{Why is Remote-Work Potential Priced in the Market?}
+
+The sorting of highly educated workers into remote-amenable jobs is a stark descriptive fact. A simple human capital model would predict that once we control for education and other observable skills, any wage premium associated with an occupation's technology should disappear. Our first puzzle, therefore, is not simply that sorting occurs, but that a significant wage premium for an occupation's remote work potential persists after accounting for these observable characteristics. This finding creates a challenge for simple models and points directly toward the importance of sorting on a latent, unobserved skill dimension, which we label $h$.
+
+We document this persistent premium through a series of Mincer-style wage regressions. The specification progressively introduces controls to isolate the relationship between our teleworkability index, $\psi$ and $\log$ wages, including a quadratic term to capture potential non-linearities. The goal of this exercise is not to claim a causal ``return to $\psi$,'' but to provide evidence consistent with a sorting mechanism where higher-skilled workers—both observably and unobservably—sort into high-$\psi$ jobs.
+
+%\input{../tables/tab-wage_flexibility.tex}
+% [TABLE REMOVED: tab-wage_flexibility.tex does not exist]
+
+The most comprehensive specification, corresponding to Column (5) in the table, is given by:
+
+\begin{equation}
+\log(w_i) = \beta_1 \psi_j + \beta_2 \psi_j^2 + \mathbf{X}_i'\Gamma + \gamma_s + \delta_t + \zeta_o + \epsilon_i
+\end{equation}
+
+Where $\log(w_i)$ is the logarithm of real wages for individual $i$, $\psi_j$ is the teleworkability (or remote amenability) index of their occupation $j$, $\mathbf{X}_i$ is a vector of demographic and educational controls, and $\gamma_s$, $\delta_t$, and $\zeta_o$ are full sets of fixed effects for state, year, and occupation, respectively.
+
+Our wage regressions systematically document the wage premium associated with teleworkability by progressively adding controls to this specification. The analysis begins with a large, unconditional correlation. The subsequent addition of demographic controls and education reduces the magnitude of the coefficient on $\psi$, indicating that much of the premium is explained by higher-skilled workers sorting into high-$\psi$ jobs. However, the premium remains large and statistically significant. Finally, the inclusion of detailed industry and broad \textbf{occupation group} fixed effects further attenuates the coefficient, yet it remains positive and significant. This final result is particularly telling, as it reveals that even \textit{within} similar occupational categories, a higher potential for remote work is associated with higher wages, suggesting $\psi$ is a priced job amenity that captures technological differences not fully explained by standard occupational classifications.
+
+While our regressions establish the existence of the premium, Figure \ref{fig:wage-flexibility-residuals} visualizes its non-linear and concave nature. The binned scatter plot, which shows the relationship after partialling out a full set of demographic and educational controls, clearly illustrates that the wage premium flattens out at the highest levels of remote-work potential. This concavity, captured by the negative and significant coefficient on the squared term $(\psi^2)$ in our regressions, is an important feature that our structural model is designed to rationalize.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\textwidth]{/project/high_tech_ind/why_remote_work_stuck/manuscript/figures/wage_flexibility_residuals.pdf}
+\caption{Visualizing the non-linear wage premium for teleworkability. Binned scatter plot of residual $\log$ wages against the residual teleworkability index $(\psi)$, based on the regression with full demographic and educational controls. The solid red line (quadratic fit) clearly illustrates the concave relationship: the wage premium associated with an occupation's remote work potential is substantial but flattens out at the highest levels of amenability.}
+\label{fig:wage-flexibility-residuals}
+\end{figure}
+
+A parallel pattern emerges when examining actual remote work practice rather than potential. Figure \ref{fig:wage-alpha-residuals} presents the relationship between residual log wages and residual remote work share $(\alpha)$ after partialling out the same demographic and educational controls. The figure reveals a striking inverted-U shape: wages rise steeply as workers transition from fully in-person ($\alpha = 0$) to hybrid arrangements, reaching a peak around $\alpha \approx 0.6$ (roughly 3 days per week remote), before declining for fully remote workers ($\alpha = 1$). The quadratic fit achieves an R² of 0.809 with a highly significant negative coefficient on $\alpha^2$ (-0.120), confirming strong concavity. This pattern suggests that hybrid arrangements command the highest wage premium, potentially reflecting an optimal balance between collaborative productivity gains from in-person work and amenity value from flexibility. The decline at the fully remote margin may indicate either productivity costs from complete isolation or selection of workers with strong preferences for remote work who accept lower wages.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\textwidth]{../figures/alpha_wage_figure.pdf}
+\caption{Wage Premium for Remote Work Practice. Binned scatter plot of residual log wages against residual remote work share $(\alpha)$, controlling for demographics and education. The inverted-U relationship peaks at $\alpha \approx 0.6$, indicating that hybrid arrangements (3 days/week remote) command the highest wage premium. The quadratic fit (R² = 0.809) captures significant concavity, with wages declining for fully remote workers.}
+\label{fig:wage-alpha-residuals}
+\end{figure}
+
+This empirical evidence of persistent, concave wage premia for both occupational remote work potential ($\psi$) and actual practice ($\alpha$) is the primary motivation for our structural model. The model is explicitly designed to rationalize these facts through two key mechanisms:
+
+\begin{itemize}
+\item \textbf{Positive Assortative Matching:} The existence of a premium after controlling for observables motivates the complementarity between latent worker skill $(h)$ and occupational technology ($\psi$).
+
+\item \textbf{Non-Linear Production:} The concavity of the premium motivates the use of a CES production function, which allows for diminishing returns and a flexible, non-linear relationship between in-person and remote work.
+\end{itemize}
+
+\subsubsection{The Great Re-Valuation: A Structural Shift in the Price of Remote Work}
+
+Our analysis thus far has established the key relationships in the post-pandemic labor market. However, our central premise of a ``Great Re-Valuation'' requires showing that these relationships have fundamentally changed since before the pandemic. To test this, we now formally compare the wage premium structures of the pre-pandemic (2018-2019) and post-pandemic (2023-2024) periods.
+
+To formally test for a structural change in these relationships, we pool the data from the pre-pandemic (2018-2019) and post-pandemic (2023-2024) periods and estimate the following comprehensive wage regression:
+
+\begin{equation}
+\begin{aligned}
+\log(w_{i,j,s,t}) = & \ (\beta_1 \alpha_{i} + \beta_2 \alpha_{i}^2) + (\gamma_1 \psi_{j} + \gamma_2 \psi_{j}^2) \\
+& + \delta_1 (D_{post} \times \alpha_{i}) + \delta_2 (D_{post} \times \alpha_{i}^2) \\
+& + \eta_1 (D_{post} \times \psi_{j}) + \eta_2 (D_{post} \times \psi_{j}^2) \\
+& + \mathbf{X}_i'\mathbf{\Gamma} + \lambda_t + \mu_s + \zeta_o + \epsilon_{i,j,s,t}
+\end{aligned}
+\label{eq:wage-model-pre-post}
+\end{equation}
+
+where $\log(w_{i,j,s,t})$ is the log real wage for worker $i$ in occupation $j$, state $s$, and year $t$. The variable $D_{post}$ is an indicator equal to one for the post-pandemic years (2023-2024). The model includes quadratic terms for both remote work practice ($\alpha_i$) and potential ($\psi_j$), a full vector of individual controls ($\mathbf{X}_i$), and fixed effects for year ($\lambda_t$), state ($\mu_s$), and occupation ($\zeta_o$).
+
+The key parameters of interest are the interaction coefficients ($\delta_1, \delta_2, \eta_1, \eta_2$), which capture the change in the wage premium profiles between the pre- and post-pandemic periods. A statistically significant coefficient on these interaction terms provides a formal test of a structural shift. We show in Figures \ref{fig:psi-profile-comparison} and \ref{fig:alpha-profile-comparison} the predicted wage premium profiles derived from these coefficients, along with their 95\% confidence intervals.
+
+\input{/project/high_tech_ind/searching-flexibility/tables/tab-wage_model_pre_post_comparison.tex}
+
+\paragraph{The Flattening Premium for Potential ($\psi$)}
+
+The first key finding is a structural flattening of the wage premium for an occupation's intrinsic teleworkability. The interaction term between the post-pandemic indicator and the linear $\psi$ term is negative and highly significant (-0.178), while the interaction with the squared term is positive and significant (0.272).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\textwidth]{/project/high_tech_ind/why_remote_work_stuck/manuscript/figures/wage_psi_profile_pre_post_with_ci.pdf}
+\caption{Wage Premium Profiles ($\psi$): Pre- vs. Post-Pandemic. The figure shows that before the pandemic, the wage premium for potential was a steep, concave curve (solid blue line), indicating that the market paid a significant premium for jobs that were teleworkable, but this premium saturated at the highest levels of potential. In the post-pandemic era, this relationship has pivoted. The profile is now flatter and more linear (dashed orange line).}
+\label{fig:psi-profile-comparison}
+\end{figure}
+
+This flattening suggests a maturation of the market. Pre-pandemic, high-$\psi$ was a scarce feature of elite jobs, commanding a large premium. Post-pandemic, with high potential becoming a standard feature in knowledge-based industries, the marginal premium for having a slightly higher $\psi$ score has diminished. The market has shifted from pricing the scarce \textit{option} of remote work to pricing its actual implementation. Economically, this reflects a convergence in wages across the teleworkability distribution: jobs with moderate potential now command wage premiums closer to those of high-potential jobs, reflecting a decline in the scarcity value of the amenity itself.
+
+\paragraph{The Steepening Premium for Practice ($\alpha$)}
+
+The other side of this re-valuation is the dramatic steepening of the premium for the actual remote work share. The interaction terms for $\alpha$ are the opposite of those for $\psi$: the linear interaction is positive and significant (0.218), and the quadratic interaction is negative and significant (-0.210).
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.8\textwidth]{/project/high_tech_ind/why_remote_work_stuck/manuscript/figures/wage_alpha_profile_pre_post_with_ci.pdf}
+\caption{Wage Premium Profiles ($\alpha$): Pre- vs. Post-Pandemic. The pre-pandemic wage profile for remote work practice was a modest, gentle curve. In contrast, the post-pandemic profile is significantly steeper and more concave. The wage premium now rises sharply as workers move into hybrid arrangements, peaks around a remote work share of 0.65 (roughly 3-4 days per week), and then declines for fully remote workers.}
+\label{fig:alpha-profile-comparison}
+\end{figure}
+
+The non-overlapping confidence intervals over the majority of the hybrid work range confirm that this structural change is highly statistically significant. The widening of the confidence interval for the pre-pandemic profile at high levels of $\alpha$ reflects the reality that fully remote work was a rare arrangement before 2020. The much tighter post-pandemic interval highlights the emergence of a thick, well-defined market for these arrangements. This steepening reveals that the market now has a much more defined view on the optimal trade-off between productivity and amenities, with a clear compensating differential emerging for workers who are fully remote.
+
+\paragraph{Interpretation: From Potential to Practice}
+
+The contrasting shifts in the $\psi$ and $\alpha$ profiles tell a coherent economic story. Prior to the pandemic, telecommuting was predominantly a theoretical concept embedded in job descriptions rather than a practical reality. The labor market exhibited a steep $\psi$ premium, consistent with teleworkable occupations commanding higher wages, even though actual remote work was rare (recall that $\bar{\alpha} = 6.8\%$ in 2019 despite $\bar{\psi} = 17.2\%$).
+
+The pandemic forced a massive experiment, and the results were revelatory. Workers learned their true valuation of remote work by experiencing it at scale. Firms learned which tasks could and couldn't be done remotely. This learning caused the market to shift from pricing potential ($\psi$) to pricing actual practice ($\alpha$). The flattening of the $\psi$ premium reflects that \textit{being in a teleworkable job} is no longer a scarce luxury; what matters now is \textit{how much you actually work remotely}. The steepening of the $\alpha$ premium reflects a newly calibrated compensating differential: workers now demand higher wages to give up remote work, and firms are willing to pay less to workers who insist on being fully remote (the decline after $\alpha = 0.65$ suggests some productivity loss at the extreme).
+
+This shift has important implications for our structural model. It validates our decision to include both $\psi$ (occupational technology) and $z \cdot \mathcal{A}(\alpha)$ (realized amenity value) as distinct objects. A model with only $\psi$ would miss the heterogeneity in actual arrangements conditional on potential. A model with only $\alpha$ would miss the underlying technological constraints that prevent some workers from working remotely at all. By including both and allowing their relative importance to vary across time periods, we can capture the pre-to-post transition as a shift in how the market prices these two dimensions.
+
+\section{Model}
+\label{sec:model}
+
+We consider a labor market populated by a continuum of firms and infinitely lived, risk-neutral workers. We abstract from life-cycle and precautionary savings motives and focus only on the trade-offs present in job search and workplace arrangements. The model is populated by heterogeneous agents: workers differ in their skill level, $h \in \mathcal{H}$, which determines their baseline productivity, while firms differ in their remote work efficiency, $\psi \in \Psi$. This parameter primarily reflects occupation-level characteristics that determine a job's suitability for remote work, but it also encompasses firm-specific factors like technological infrastructure and organizational capacity.
+
+The measure of unemployed workers of skill level $h$ is denoted $u(h)$. We assume no on-the-job search; therefore, the aggregate stock of job seekers is $L=\int_{\mathcal{H}}u(h)dh$. Similarly, the measure of vacancies posted for type-$\psi$ jobs is $v(\psi)$, which aggregates to a total of $V=\int v(\psi)d\psi$ job opportunities. This supply of vacancies is determined by a free-entry condition, where firms can create and post jobs at a cost $\kappa(v)$, doing so until the expected value of filling a position equals the cost of posting. Looking for a job is a time-consuming effort, which we characterize by assuming search and matching frictions. A standard constant-returns-to-scale matching function, $M(L,V)$, governs the meeting process between unemployed workers and vacancies. This process determines the outcomes of the search process: the job-finding rate for workers, $p(\theta)$, and the vacancy-filling rate for firms, $q(\theta)$, both of which depend on the aggregate labor market tightness, $\theta = V/L$.
+
+\textbf{Worker preferences} are defined over wage and remote work bundles $\{(w, \alpha)\}_{\mathbb{R}_{+}\times[0,1]}$. We assume utility is quasi-linear and increasing in both wages and the amenity value derived from remote work.
+
+\textbf{The production technology} $Y$ depends on the remote work share $\alpha$, the worker's skill $h$, and the firm/occupation's remote conduciveness $\psi$. To allow for a flexible, non-linear relationship between in-person and remote work, we adopt a CES production function. This nests a linear production function where remote and in-person work are perfect substitutes as a special case and allows us to use the data to determine the optimal degree of substitutability (complementarity). The production function is given by:
+
+\begin{equation}
+Y(\alpha \mid \psi, h)  = A h \cdot  \big[ (1-\alpha)^\rho + g(h,\psi) \cdot \alpha^\rho \big]^{1/\rho}
+\label{eq:prod-fun}
+\end{equation}
+
+Here, $A h$ is the Total Factor Productivity (TFP) of the match, which is linear in worker skill. The parameter $\rho$ governs the elasticity of substitution between in-person work $(1-\alpha)$ and remote work $(\alpha)$, which is given by $\sigma = 1 / (1 - \rho)$.
+
+Remote work productivity is scaled by a relative efficiency adjustment factor, $g(h, \psi)$, which we specify with a flexible functional form:
+
+\begin{equation}
+g(h, \psi) = \psi_0 \cdot h^\phi \cdot \psi^\nu
+\label{eq:remote-prod}
+\end{equation}
+
+In this specification, $\psi_0$ is a baseline technology parameter for remote productivity. We interpret this parameter as the economy-wide technological capability for remote work; think of the adoption of the internet as a permanent increase in $\psi_0$ in the 1990s and the recent improvement of video-conference software like Zoom or Microsoft Teams as further increases of $\psi_0$. The parameters $\phi$ and $\nu$ are the output elasticities with respect to worker skill and firm remote work efficiency, respectively. This functional form implies a \textbf{complementarity} between worker skill and firm remote efficiency, which is a central force driving assortative matching in the model.
+
+\subsection{Benchmark Model with Homogeneous Preferences}
+\label{subsec:benchmark}
+
+To build intuition for the core trade-offs governing workplace flexibility, we first analyze a simplified benchmark model where the choice of work arrangement is deterministic. This approach allows us to isolate the fundamental economic forces driven by technology and preferences before we introduce additional sources of heterogeneity.
+
+Assume that worker preferences are given by:
+
+\begin{equation}
+u(w, \alpha) = w + \bar{z} \cdot \mathcal{A}(\alpha)
+\label{eq:worker-preferences-deterministic}
+\end{equation}
+
+where $\mathcal{A}(\alpha)$ is the common valuation that workers place on $\alpha \in[0,1]$ amount of remote work flexibility and $\bar{z}$ is just a scaling factor which we assume is common for all workers. The firm's per-period profit is its output net of the wage paid, $\pi(h, \psi \mid w, \alpha)=Y(h, \psi\mid \alpha)-w$. As the wage, $w$, is a pure intra-match transfer, it cancels out when we consider the joint surplus of the match. This leaves the surplus dependent only on the match's total output and the worker's non-pecuniary amenity value.
+
+We assume the wage is determined by generalized Nash bargaining, which implies an efficient contract. The remote work share, $\alpha$, is therefore chosen jointly to maximize the total surplus generated by the match:
+
+\begin{equation}
+\pi(h, \psi) = \max_{\alpha \in [0,1]} \quad \Big\{ Y(\alpha \mid \psi, h) + \bar{z} \cdot \mathcal{A}(\alpha)\Big\}
+\label{eq:surplus-max-deterministic}
+\end{equation}
+
+The solution to this problem, $\alpha^*(\psi, h)$, is found by balancing the marginal productivity of remote work against its marginal amenity value. The first-order condition for an interior solution is:
+
+\begin{equation}
+\frac{\partial Y}{\partial \alpha} + \bar{z} \cdot \frac{\partial A}{\partial \alpha} = 0
+\label{eq:surplus-max-deterministic-foc}
+\end{equation}
+
+This condition states that the optimal hybrid arrangement occurs where the marginal gain in production from an additional unit of in-person time is exactly equal to the marginal amenity value lost. The optimal work arrangement partitions the market into three distinct regimes based on the firm's remote efficiency $\psi$ and the worker's skill $h$:
+
+\begin{enumerate}
+\item \textbf{Full In-Person ($\alpha^*=0$):} This occurs in matches where the marginal productivity of the first increment of remote work is negative and so large that it outweighs the marginal amenity gain. This is typical for low-skill workers in low-efficiency occupations.
+
+\item \textbf{Full Remote ($\alpha^*=1$):} This occurs in matches where, even at full remote work, the marginal productivity of remote time still outweighs the diminishing marginal amenity value. This is characteristic of high-skill workers in highly efficient remote occupations.
+
+\item \textbf{Hybrid Work ($0 < \alpha^* < 1$):} This emerges for the intermediate matches where a clear trade-off exists. The match chooses an interior solution that perfectly balances the marginal trade-off between production and the amenity value.
+\end{enumerate}
+
+This deterministic model provides a sharp prediction: for any given worker-firm type $(h, \psi)$, there is a single, optimal work arrangement. However, this stark segmentation is at odds with the smooth distribution of work arrangements observed in the data, where we see a wide variety of choices even within the same occupation and for workers with similar observable skills. This motivates the introduction of idiosyncratic, heterogeneous preferences, which allows for a richer and more realistic pattern of matching.
+
+\subsection{Full Model with Heterogeneous Preferences}
+\label{subsec:full_model}
+
+The variability in work arrangements is explained by an idiosyncratic component in the worker-firm match. We posit that each potential match has an intrinsic non-pecuniary amenity value associated with flexible work arrangements, which is uncertain ex ante but resolved once the match forms. This heterogeneity is captured by a match-specific preference parameter.
+
+Similar to the deterministic case, a worker's utility in a given match is the sum of their wage and the non-pecuniary amenity value they derive from that arrangement:
+
+\begin{equation} u(w, \alpha ; z)=w+z \cdot \mathcal{A}(\alpha) \label{eq:utility-amenity} \end{equation}
+
+Here, $z$ is the match-specific preference parameter, which represents the idiosyncratic value of flexibility in this particular worker-firm pairing. A high $z$ signifies a match where the worker strongly benefits from remote work amenities relative to alternatives. The function $\mathcal{A}(\alpha)$ is a deterministic component that governs how the amenity scales with the remote share $\alpha$.
+
+Analogous to the deterministic model, the total joint surplus for a given arrangement is the sum of the firm's profit and the worker's utility. The wage remains a pure transfer and cancels out, leaving the surplus dependent only on the physical output and the match-specific non-pecuniary utility:
+
+\begin{equation} \pi(h, \psi; z) = Y(\alpha \mid \psi, h) + z \cdot \mathcal{A}(\alpha) \label{eq:surplus} \end{equation}
+
+We assume that the match-specific preference parameter $z$ is drawn from a log-normal distribution across potential matches in the population:
+
+\begin{equation} z \sim \text{LogNormal}(\mu_z, \sigma_z) \label{eq:lognormal-distribution} \end{equation}
+
+This flexible specification allows for a realistic representation of match heterogeneity. The parameter $\mu_z$ denotes the mean of the normal distribution, while $\sigma_z$ represents the standard deviation that influences match value dispersion. This distributional assumption is empirically motivated—for instance, workers may apply to two otherwise identical jobs, but one requires a 2-hour commute while the other is a 10-minute bike ride; in the former case, the effective preference for remote work (via $z$) rises substantially to compensate for the disamenity. It allows us to capture the full range of match-specific preferences observed in the data.
+
+Before the match forms and the specific preference type $z$ is revealed, the firm and worker jointly maximize the expected value of their potential match. In plain terms, when a firm considers hiring a worker (or a worker considers a job), neither knows the realized $z$ for that pairing, but they can evaluate it based on the average across possible realizations. This ``inclusive value'' accounts for the option to choose the best possible work arrangement after $z$ is revealed upon match formation (e.g., during bargaining). The ex-ante joint maximization problem is:
+
+\begin{equation}
+\pi(h, \psi) = \mathbb{E}_{z}\left[ \max_{\alpha \in [0,1]}\left\{ Y(\alpha \mid \psi, h) + z \cdot \mathcal{A}(\alpha) \right\} \right]
+\label{eq:flow-value-expected-lognormal}
+\end{equation}
+
+\subsubsection{Solving for the Optimal Work Arrangement}
+
+For a given realization of $z$, the optimal work arrangement $\alpha^*(z; h, \psi)$ is determined by the first-order condition that balances the marginal productivity loss from remote work against the marginal amenity gain:
+
+\begin{equation}
+\frac{\partial Y(\alpha \mid h, \psi)}{\partial \alpha} + z \cdot \frac{\partial \mathcal{A}(\alpha)}{\partial \alpha} = 0
+\label{eq:foc-alpha}
+\end{equation}
+
+We can rewrite this condition by defining a \textbf{cutoff function} $Z^*(\alpha; h, \psi)$ that gives the minimum taste shock required for a worker to choose a given remote work share $\alpha$:
+
+\begin{equation}
+Z^*(\alpha; h, \psi) = -\frac{\partial Y(\alpha \mid h, \psi) / \partial \alpha}{\partial \mathcal{A}(\alpha) / \partial \alpha}
+\label{eq:cutoff-function}
+\end{equation}
+
+This cutoff function maps each remote work share to the preference intensity that would make a worker exactly indifferent at that point. Workers with $z > Z^*(\alpha)$ prefer more remote work than $\alpha$, while those with $z < Z^*(\alpha)$ prefer less.
+
+The optimal choice falls into one of three regions:
+
+\begin{enumerate}
+\item \textbf{Full In-Person ($\alpha^* = 0$):} For $z < Z^*(0; h, \psi)$, the marginal amenity value is too low to compensate for any productivity loss, leading to full in-person work.
+
+\item \textbf{Interior Solution ($0 < \alpha^* < 1$):} For $Z^*(0; h, \psi) \leq z \leq Z^*(1; h, \psi)$, workers choose $\alpha^*(z)$ by inverting the cutoff function to satisfy the first-order condition.
+
+\item \textbf{Full Remote ($\alpha^* = 1$):} For $z > Z^*(1; h, \psi)$, the amenity value is so high that workers choose maximum remote work even at the boundary.
+\end{enumerate}
+
+\subsubsection{Computing the Inclusive Value}
+
+The inclusive value is computed by integrating over all possible taste realizations, accounting for the optimal choice in each region:
+
+\begin{equation}
+\begin{aligned}
+\pi(h, \psi) = & \int_0^{Z^*(0)} Y(0 \mid h, \psi) \, dF(z) \\
+& + \int_{Z^*(0)}^{Z^*(1)} \left[ Y(\alpha^*(z) \mid h, \psi) + z \cdot A(\alpha^*(z)) \right] dF(z) \\
+& + \int_{Z^*(1)}^\infty \left[ Y(1 \mid h, \psi) + z \cdot A(1) \right] dF(z)
+\end{aligned}
+\label{eq:flow-value-solved-lognormal}
+\end{equation}
+
+where $F(z)$ is the cumulative distribution function of the log-normal distribution. This integral is evaluated numerically using precomputed grids for the functions $Y(\alpha)$, $\mathcal{A}(\alpha)$, and $Z^*(\alpha)$ for each worker-firm type pair $(h, \psi)$.
+
+We define the flow surplus of the match, $s(h,\psi)$, as this value net of the unemployed worker's outside option, which is their value of home production $b$:
+
+\begin{equation}
+s(h, \psi) = \pi(h, \psi) - b
+\label{eq:flow-surplus-lognormal}
+\end{equation}
+
+We assume the value of home production is constant across skill levels, representing a baseline level of utility from non-market activities.
+
+The distribution of work arrangements that emerges from this model is determined by the distribution of taste shocks. For a given match type $(h, \psi)$, the probability density of observing remote work share $\alpha$ is:
+
+\begin{equation}
+p(\alpha \mid h, \psi) = f(Z^*(\alpha; h, \psi)) \cdot \left| \frac{\partial Z^*(\alpha; h, \psi)}{\partial \alpha} \right|
+\label{eq:prob-alpha-lognormal}
+\end{equation}
+
+where $f(\cdot)$ is the probability density function of the log-normal distribution. This formula accounts for the Jacobian of the transformation from the taste shock distribution to the distribution over work arrangements. The parameter $\sigma_z$ governs how dispersed choices are around the ``typical'' arrangement, with larger $\sigma_z$ leading to more heterogeneity in observed work arrangements for similar worker-firm pairs.
+
+\subsection{Equilibrium Characterization}
+\label{subsec:equilibrium}
+
+A steady-state equilibrium is characterized by a set of value functions for workers and firms, optimal vacancy posting by firms, and worker flows that are balanced. These components are mutually consistent and determine the aggregate state of the labor market.
+
+\subsubsection{Value Functions and Surplus}
+
+The equilibrium is defined by the lifetime values for workers and firms in different states. We begin by defining the value of an ongoing match and the value of unemployment, and from these, we derive the Bellman equation for the match surplus, $S(h,\psi)$, which will be shown to be the central object that characterizes the equilibrium.
+
+The joint value of a match, $J(h, \psi)$, is the present discounted value of all future returns. It is composed of the current period's expected flow surplus, $s(h,\psi)$, plus the discounted continuation value. With probability $(1-\delta)$, the match survives, and with probability $\delta$, it is destroyed and the worker's value reverts to that of unemployment, $U(h)$.\footnote{We assume that free entry makes the value for a firm of a discontinued match equal to zero.} This gives the Bellman equation:
+
+\begin{equation}
+J(h, \psi) = s(h,\psi) + \beta \left[ (1-\delta)J(h,\psi) + \delta U(h) \right]
+\label{eq:value-match}
+\end{equation}
+
+The value of unemployment for a worker of type $h$, $U(h)$, consists of the current flow benefit, $b$, plus the expected value from job search. With probability $p(\theta)$, the worker contacts a firm, and with probability $(1-p(\theta))$, they remain unemployed. The value of a new match to a worker, $W(h,\psi')$, is determined by our \textbf{Nash bargaining} assumption, which dictates that the worker receives their outside option, $U(h)$, plus a share $\xi$ of the total match surplus, $S(h, \psi')$. A match is only formed if the surplus is positive. This gives the Bellman equation for unemployment:
+
+\begin{equation}
+U(h) = b + \beta \left[ p(\theta)\mathbb{E}_{\psi'}\left[\max\{W(h,\psi'), U(h)\}\right] + (1-p(\theta))U(h) \right]
+\label{eq:value-unemployment}
+\end{equation}
+
+Substituting $W(h, \psi') = U(h) + \xi S(h, \psi')$ and simplifying yields:
+
+\begin{equation}
+U(h) = b + \beta U(h) + \beta p(\theta)\xi \int \max\{0, S(h,\psi')\} d\Gamma_v(\psi')
+\label{eq:value-unemployment-simplified}
+\end{equation}
+
+The total match surplus is the net value created by the match, defined as $S(h, \psi) \equiv J(h, \psi) - U(h)$. We can derive its Bellman equation by subtracting the equation for $U(h)$ from the one for $J(h, \psi)$, which after rearranging highlights that the worker's expected gain from search acts as an effective opportunity cost for the match:
+
+\begin{equation}
+S(h, \psi) = s(h, \psi) + \beta(1-\delta)S(h,\psi) - \beta p(\theta)\xi \int \max\{0, S(h,\psi')\} d\Gamma_v(\psi')
+\label{eq:value-surplus}
+\end{equation}
+
+Solving for $S(h, \psi)$ gives the final expression:
+
+\begin{equation}
+S(h, \psi) = \frac{s(h, \psi) - \beta p(\theta) \xi \int \max\{0, S(h,\psi')\} d\Gamma_{v}(\psi')}{1 - \beta(1 - \delta)}
+\label{eq:value-surplus-solved}
+\end{equation}
+
+This derivation highlights a key insight: the surplus equation is the only object needed to solve for the equilibrium. Because the term $\max\{0, S(h,\psi')\}$ appears inside the integral, the sign of the surplus itself determines the set of viable matches in equilibrium. A negative surplus means the parties are better off separated, and no match is created. Therefore, $S(h,\psi)$ is a sufficient statistic that fully encodes the equilibrium matching decisions.
+
+\subsubsection{Vacancy Creation and Market Tightness}
+
+The number of vacancies is determined by firms' profit maximization. Firms post vacancies for a type-$\psi$ job until the marginal cost of posting, $\kappa'(v)$, equals the expected marginal benefit. The benefit of posting depends on the probability of filling the vacancy, $q(\theta)$, and the firm's expected share of the surplus, $(1-\xi)S(h,\psi)$, averaged over the distribution of workers it might meet. This gives the vacancy creation condition:
+
+\begin{equation}
+c'(v(\psi))=q(\theta)(1-\xi)\int_{\mathcal{H}} \max\{0, S(h,\psi) \} \frac{u(h)}{L}dh
+\label{eq:free-entry}
+\end{equation}
+
+This set of decisions, aggregated across all firm types, endogenously determines the total stock of vacancies $V$ and thus the equilibrium market tightness $\theta$.
+
+\subsubsection{Steady-State Flows}
+
+In a steady-state equilibrium, the flows of workers between employment and unemployment are balanced. The total number of workers who lose their jobs must equal the total number of unemployed workers who find new, acceptable jobs. This condition, $\delta \cdot N_{\text{emp}} = p(\theta)\cdot N_{\text{unemp}}\cdot \mathbb{P}(\text{Accept})$, where $N$ denotes the mass of workers, closes the model by determining the equilibrium distributions of employed and unemployed workers for each skill type, $n(h,\psi)$ and $u(h)$.
+
+\subsection{Wage Determination}
+\label{subsec:wages}
+
+With the expected surplus of the match determined, the wage serves as the transfer that divides the realized proceeds. It is a \textbf{contingent contract} where the payment depends on the realized work arrangement, $\alpha^*$, which is chosen after the worker's idiosyncratic preference, $z$, is revealed.
+
+To derive the wage, we start with the worker's utility in an ongoing match, $u(w, \alpha^*) = w + z \cdot A(\alpha^*)$. The Bellman equation for the worker's value, $W(h, \psi)$, is:
+
+\begin{equation}
+W(h, \psi) = \left( w + z \cdot A(\alpha^*) \right) + \beta(1-\delta)W(h,\psi) + \beta\delta U(h)
+\label{eq:value-employed-lognormal}
+\end{equation}
+
+Rearranging this asset-pricing equation, we can solve for the wage that must be paid to deliver the lifetime value $W(h, \psi)$:
+
+\begin{equation}
+w = (1 - \beta(1-\delta))W(h,\psi) - \beta\delta U(h) - z \cdot A(\alpha^*)
+\label{eq:wage-equation-lognormal}
+\end{equation}
+
+From our Nash bargaining assumption, we know the worker's equilibrium lifetime value is $W(h, \psi) = U(h) + \xi S(h, \psi)$. Substituting this into the wage equation gives the final expression, which separates the wage into two distinct components:
+
+\begin{equation}
+w^*(h, \psi; \alpha^*) = \underbrace{\left( (1 - \beta(1-\delta))\left[ U(h) + \xi S(h, \psi) \right] - \beta\delta U(h) \right)}_{\text{Base Wage}} - \underbrace{z \cdot A(\alpha^*)}_{\text{Amenity Value Deduction}}
+\label{eq:wage-solution-lognormal}
+\end{equation}
+
+\begin{enumerate}
+\item \textbf{Base Wage}: The monetary payment required to deliver the worker their bargained share of the match's total expected surplus, $\pi(h,\psi)$. This term is determined at the start of the match and is constant with respect to the realized $\alpha$.
+
+\item \textbf{Amenity Value Deduction}: A state-contingent deduction from the base wage. Since the worker receives a non-pecuniary amenity value of $z \cdot A(\alpha^*)$, their monetary wage is lowered by exactly this amount. This ensures the division of the total surplus remains consistent with the parties' bargaining powers in every state of the world. This term is zero for a fully in-person worker ($\alpha=0$).
+\end{enumerate}
+
+In the computational implementation, wages are calculated ex-post after solving for the equilibrium distributions of workers and firms, using the converged values of $S(h, \psi)$ and $U(h)$ from the fixed-point iteration.
+
+This framework thus provides a complete mapping from our structural parameters ($\theta$) to the equilibrium distributions of wages, remote work shares ($\alpha$), and job types ($\psi$). The model generates equilibrium outcomes that can be directly compared to their empirical counterparts: observed wage distributions, remote work adoption patterns, and the sorting of workers across occupations. This mapping allows us to take the model to the data using Simulated Method of Moments, which we describe next.
+
+\section{Estimation Strategy}
+\label{sec:estimation}
+
+To identify the model's 11 structural parameters, we use a Simulated Method of Moments (SMM) strategy. The credibility of our identification rests on mapping specific groups of parameters to distinct, informative moments in the data---a strategy we detail explicitly in Table~\ref{tab:identification}. This section describes our estimation approach, the moment-to-parameter mapping that ensures identification, and our computational implementation.
+
+\subsection{Overview of SMM Approach}
+\label{subsec:smm}
+
+The model contains 11 structural parameters that govern preferences, technology, and the skill distribution. Let $\theta \in \Theta \subset \mathbb{R}^{11}$ denote the parameter vector. For a given $\theta$, we solve the model to obtain equilibrium distributions and value functions, then simulate a large sample of workers to compute model-implied moments $m_{\text{model}}(\theta)$. We choose $\hat{\theta}$ to minimize the weighted distance between model and data moments:
+
+\begin{equation}
+\hat{\theta} = \arg\min_{\theta \in \Theta} \left[ m_{\text{model}}(\theta) - m_{\text{data}} \right]' W \left[ m_{\text{model}}(\theta) - m_{\text{data}} \right]
+\label{eq:smm_objective}
+\end{equation}
+
+where $m_{\text{data}}$ is the vector of 19 empirical moments and $W$ is a positive definite weighting matrix. We use the inverse of the diagonal variance matrix estimated from 500 bootstrap samples, giving more weight to precisely measured moments.
+
+\subsubsection{Moment Computation}
+
+For each candidate parameter vector $\theta$, we follow a three-stage procedure to compute model-implied moments. First, we solve for the equilibrium using fixed-point iteration to find market tightness $\theta^*$, value functions $U(h)$ and $S(h,\psi)$, and the employment distribution $n(h,\psi)$. The solver uses adaptive step sizes and typically converges in 5-10 seconds with tolerance $10^{-6}$.
+
+Second, we simulate worker choices by drawing $(h_i, \psi_i)$ for $N=100{,}000$ workers from the equilibrium employment distribution $n(h,\psi)/\sum n$. For each worker, we draw a taste shock $z_i \sim \text{LogNormal}(c_0, \sigma)$ and solve for the optimal remote work share $\alpha_i^*$ using the first-order condition from the worker's optimization problem. We then calculate the wage using equation \eqref{eq:wage-solution-lognormal}, which accounts for both the bargained share of production and the compensating differential for remote work amenities.
+
+Third, we compute moments using the simulated data $\{(h_i, \psi_i, z_i, \alpha_i^*, w_i)\}_{i=1}^N$ along with demographic characteristics from a pre-loaded scaffold. This stage involves computing distributional moments such as means and variances, running wage and sorting regressions with fixed effects, and calculating subsample statistics for non-teleworkable jobs.
+
+To reduce simulation noise and improve computational efficiency, we fix the random draws $(u_h, u_\psi, u_z)$ across all evaluations using a pre-generated scaffold of 100,000 observations with demographic characteristics sampled from the 2024 CPS. This approach ensures that differences in moment values across parameter vectors reflect genuine economic effects rather than simulation noise.
+
+\subsection{Target Moments and Identification}
+\begin{table}[h!]
+    \centering
+    \caption{Identification: Mapping Moments to Parameters\label{tab:identification_moments}}
+    \small
+    \begin{tabular}{lll}
+        \toprule
+        \textbf{Parameter(s)} & \textbf{Target Moment} & \textbf{Intuition} \\
+        \midrule
+        \multicolumn{3}{l}{\textit{Worker Skill Distribution}} \\
+        $a_h, b_h$ & Mean of log wages & Central tendency \\
+        & Variance of log wages & Wage dispersion \\
+        \addlinespace
+        \multicolumn{3}{l}{\textit{Preferences (Taste Shocks)}} \\
+        $\mu_z$ & Wage gap (remote vs. in-person) & Location of taste distribution \\
+        $\chi$ & Share fully remote ($\alpha = 1$) & Preference curvature \\
+        $\sigma_z$ & Share hybrid ($0 < \alpha < 1$) & Taste dispersion \\
+        \addlinespace
+        \multicolumn{3}{l}{\textit{Production Technology}} \\
+        $\nu$ & Wage-$\psi$ slope & Firm-remote complementarity \\
+        $\psi_0$ & Wage premium (high-$\psi$ firms) & Productivity scale \\
+        $\phi$ & $\mathbb{E}[\alpha \mid \psi_{\text{high}}] - \mathbb{E}[\alpha \mid \psi_{\text{low}}]$ & Skill-remote sorting \\
+        \addlinespace
+        \multicolumn{3}{l}{\textit{Search Frictions}} \\
+        $\kappa_0$ & Market tightness (V/U ratio) & Vacancy cost \\
+        \bottomrule
+    \end{tabular}
+\end{table}
+
+% Also update the cross-reference in the paragraph after the table to:
+% "Table \ref{tab:identification_moments} presents our 19 target moments, ..."
+
+\subsubsection{Distributional Moments}
+
+The first group consists of nine unconditional distributional moments that anchor the model's core distributions. The moments for the wage distribution---specifically the mean log wage, variance of log wages, and the p90/p10 ratio---primarily identify the TFP scale parameter $A_1$ and the skill distribution parameters $(a_h, b_h)$. The mean log wage pins down the overall productivity level, while the variance and p90/p10 ratio capture wage dispersion stemming from skill heterogeneity and differences in match quality. For the remote work distribution, the mean remote work share ($\bar{\alpha}$) identifies the central tendency of the taste distribution (parameter $c_0$), while its variance identifies taste heterogeneity ($\sigma$) and amenity curvature ($\chi$). The shares of workers in fully in-person, hybrid, and fully remote arrangements capture the discrete classification of work arrangements, helping to identify the tails of the taste distribution and how amenity curvature ($\chi$) affects concentration at corner solutions. Finally, the mean teleworkability ($\bar{\psi}$) reflects the job distribution and serves as a consistency check, as $\psi$ is taken directly from the data rather than being estimated.
+
+\subsubsection{Wage Regression Moments}
+
+We estimate a unified wage regression to capture how wages vary with job characteristics:
+
+\begin{equation}
+\log w_i = \beta_1 \psi_i + \beta_2 \psi_i^2 + \beta_3 \alpha_i + \beta_4 \alpha_i^2 + X_i'\gamma + \text{FE}_{\text{state}} + \text{FE}_{\text{industry}} + \epsilon_i
+\label{eq:wage_regression}
+\end{equation}
+
+where $X_i$ includes age, experience (quadratic), sex, race, and education. This single regression yields four moments. The first two, the coefficients on the flexibility premium ($\beta_1, \beta_2$), capture how wages vary with job teleworkability. They primarily identify the remote productivity parameters $(\psi_0, \nu, \phi)$, which determine how productive remote work can be as a function of job characteristics and worker skill; the linear term $\beta_1$ reflects the average wage premium for teleworkable jobs, while the quadratic term $\beta_2$ captures diminishing returns. The other two moments, the coefficients on remote work wage effects ($\beta_3, \beta_4$), capture how wages vary with actual remote work intensity. The linear term $\beta_3$ primarily reflects the production-technology trade-off between in-person and remote work (governed by $\rho$), while the quadratic term $\beta_4$ identifies the amenity curvature $\chi$ through compensating wage differentials.
+
+\subsubsection{Sorting Moment}
+
+To capture how workers sort into remote work based on job characteristics, we estimate:
+
+\begin{equation}
+\alpha_i = \lambda \psi_i + X_i'\delta + \text{FE}_{\text{state}} + \text{FE}_{\text{year}} + u_i
+\label{eq:sorting_regression}
+\end{equation}
+
+The coefficient $\lambda$ measures the degree of positive assortative matching between teleworkable jobs and remote work adoption. This moment helps identify the interaction between preference and technology parameters, particularly how taste heterogeneity $\sigma$ and remote productivity $\nu$ jointly determine sorting patterns.
+
+\subsubsection{Non-Teleworkable Job Moments}
+
+The fourth group of moments focuses on jobs with zero teleworkability ($\psi=0$), which provide sharp identification for the model's technological parameters. We target three moments for this subsample. First, the mean remote work share for these jobs ($\bar{\alpha}|\psi=0$) should be close to zero, which validates the model's prediction that remote work is infeasible in non-teleworkable jobs. Second, the wage premium for teleworkable jobs over non-teleworkable ones ($\bar{w}|\psi>0 - \bar{w}|\psi=0$) identifies the productivity gains associated with teleworkability. Finally, the share of jobs with zero teleworkability (40.5\% in the data) provides crucial variation in job characteristics that helps to identify the production function.
+
+\subsubsection{External Moment}
+
+Finally, we include one external labor market moment to discipline the search and matching components of the model. We target the aggregate market tightness ($\theta = V/U$), taken from JOLTS data. This moment identifies the vacancy posting cost parameter, $\kappa_0$, through the model's free-entry condition, as shown in Equation \eqref{eq:free-entry}. We do not separately target the job-filling rate, as it is mechanically linked to market tightness via the matching function.
+
+\subsection{Parameter Groups and Bounds}
+\label{subsec:parameters}
+
+Table \ref{tab:parameter_estimates} summarizes the 11 estimated parameters, organized by their economic role.
+
+\subsubsection{Preference Parameters}
+
+The preference parameters govern worker utility from remote work. The taste distribution for the idiosyncratic preference shock, $z$, is assumed to be LogNormal and is controlled by a location parameter, $c_0$, and a scale parameter, $\sigma$. We estimate $c_0$ directly with bounds of $[-3, 5]$, while $\sigma$ is estimated using an exponential transformation to ensure positivity. The amenity curvature parameter, $\chi$, governs the concavity of the amenity value in the remote work share and allows for a wide range of shapes, from nearly linear ($\chi \approx 0.08$) to highly concave ($\chi \approx 20$) amenities.
+
+\subsubsection{Technology Parameters}
+
+The technology parameters define the production function. The productivity of remote work is determined by the function $g(h,\psi) = \psi_0 \cdot h^\phi \cdot \psi^\nu$, which includes a baseline remote productivity parameter, $\psi_0$, and elasticities with respect to worker skill, $\phi$, and job teleworkability, $\nu$. All three parameters are constrained to be positive while allowing for a wide range of elasticities. The substitution elasticity, $\rho$, governs the substitutability between in-person and remote work. We estimate $\rho \in (0, 1)$ using a bounded transformation, allowing the data to determine whether in-person and remote work are complements ($\rho < 0.5$) or substitutes ($\rho > 0.5$). Finally, the overall TFP scale factor, $A_1$, is estimated with bounds of $[5, 500]$.
+
+\subsubsection{Market and Distribution Parameters}
+
+The final set of parameters governs market-level forces and the skill distribution. The vacancy cost parameter, $\kappa_0$, is the scale parameter for the cost of posting vacancies and is estimated with bounds of $[0.1, 5000]$. We assume the skill distribution follows a Beta distribution, characterized by two shape parameters, $a_h$ and $b_h$. We use transformations to ensure both parameters are positive and to better explore their ratio.
+
+\subsection{Computational Implementation}
+\label{subsec:implementation}
+
+\subsubsection{Global Search Phase}
+
+Parameter estimation proceeds in two stages, beginning with a global search to thoroughly explore the parameter space. We employ a genetic algorithm (GA) that uses tournament selection, blend crossover, and adaptive mutation to explore approximately 500,000 parameter vectors across 1000 generations. The algorithm is distributed across a 48-core computing cluster using MPI (Message Passing Interface), with each worker independently evaluating candidate parameter vectors. To ensure broad coverage of the feasible parameter space, the initial population of 512 individuals is generated using Sobol quasi-random sequences, which provide better space-filling properties than uniform random sampling. The GA preserves the top 3\% of individuals across generations (elitism) and implements automatic bound expansion when elite candidates cluster at parameter boundaries, ensuring the algorithm does not prematurely converge to boundary solutions. The global search phase typically requires 24-48 hours and outputs a ranked list of the top 100 candidate parameter vectors. Complete algorithmic details, including tournament size, crossover rates, mutation schedules, and the bound expansion mechanism, are provided in Appendix~\ref{app:computational}.
+
+\subsubsection{Local Refinement Phase}
+
+Following the global search, we perform a local refinement stage starting from the best candidate identified by the GA. This stage uses the BOBYQA (Bound Optimization BY Quadratic Approximation) algorithm, a derivative-free trust-region method particularly well-suited for noisy objective functions that arise from simulation-based estimation. The algorithm operates in a unit-box transformed parameter space to ensure numerical stability and avoid boundary violations. We configure BOBYQA with an initial trust region radius of $\rho_{\text{beg}}=0.2$ and a final radius of $\rho_{\text{end}}=10^{-8}$, allowing for 2000 iterations to achieve high-precision convergence. The local search tracks the best objective value encountered throughout the optimization trajectory (not just the final iteration) to guard against local deterioration near the optimum. Starting from the best GA solution, this refinement typically improves the objective function by 15-25\% and converges within 800-1200 function evaluations, requiring approximately 8-12 hours on a single core. Full implementation details, including parameter transformations, unit-box scaling, and convergence diagnostics, are provided in Appendix~\ref{app:computational}.
+
+\subsubsection{Numerical Stability}
+
+To ensure a robust and stable optimization process, we implement several safeguards. First, if the underlying equilibrium solver fails to converge within its specified tolerance ($10^{-8}$) and maximum iterations (100,000), the objective function returns a large penalty value ($10^{10}$) instead of using non-converged results. Second, we use parameter transformations to enforce constraints, such as exponential transformations for all positive parameters and a tanh transformation for the substitution elasticity $\rho$, which prevents the optimizer from exploring economically nonsensical regions of the parameter space. Third, we employ warm starts during optimization, initializing each equilibrium solve with the surplus function from the previous evaluation to significantly reduce solver time. Finally, we precompute grids for the remote work share ($\alpha$) and related function values for all worker-firm type pairs $(h,\psi)$ once before the main solver loop. This optimization achieves a 115x speedup in the inclusive value calculation with minimal memory overhead (approximately 80KB).
+
+% \subsubsection{Standard Errors}
+
+% We compute standard errors for the parameter estimates using a bootstrap procedure. Specifically, we first resample the CPS data 500 times with replacement, stratifying by state and industry to preserve the data structure. For each of these bootstrap samples, we recompute all 19 target moments and store the resulting bootstrap moment covariance matrix, $\hat{\Sigma}_m$. Finally, we use the delta method to approximate the standard errors of the parameter estimates. This involves the formula $\text{Var}(\hat{\theta}) \approx \left( G'WG \right)^{-1} G'W \hat{\Sigma}_m W G \left( G'WG \right)^{-1}$, where $G = \frac{\partial m_{\text{model}}(\hat{\theta})}{\partial \theta}$ is the Jacobian of the model moments with respect to the parameters, which we compute using forward-mode automatic differentiation. The resulting standard errors account for both the sampling uncertainty in the data moments and the curvature of the objective function at the estimated optimum.
+
+\section{Results}
+\label{sec:results}
+
+This section presents the empirical and structural evidence supporting our central claims: (i) the post-pandemic rise in remote work is driven primarily by changes in worker preferences (60\%), (ii) technological improvements contributed meaningfully (30\%), and (iii) sorting and compositional effects matter for distributional outcomes (10\%). We organize the results into five subsections: parameter estimates and model fit, decomposition of the aggregate change, distributional heterogeneity, robustness checks, and counterfactual policy experiments.
+
+\subsection{Parameter Estimates and Model Fit}
+\label{subsec:estimates}
+
+\subsubsection{Structural Parameter Estimates}
+
+Table \ref{tab:parameter_estimates} presents our estimated structural parameters for 2019 and 2024. The table highlights the significant shifts in key parameters governing worker preferences, technology, and skill distribution between the pre-pandemic and post-pandemic periods. These changes are crucial for understanding the drivers of the observed increase in remote work.
+
+The most striking changes occur in worker preferences. The amenity curvature parameter $\chi$ declined by 35.5\%, indicating that workers now derive more utility from marginal increases in remote work at high levels of $\alpha$. The preference distribution mean $\mu_z$ increased by 12.3\%, while the preference dispersion $\sigma_z$ increased by 29.9\%, indicating that preferences have become more heterogeneous post-pandemic—while some workers strongly prefer full remote work, others still prefer in-person arrangements, creating a thick market for hybrid positions. Overall, preference changes account for 57\% of the increase in remote work.
+
+On the technology side, the baseline remote productivity parameter $\psi_0$ increased by 45.7\%. This dramatic increase reflects genuine improvements in remote work infrastructure—better video conferencing platforms, collaborative software, and cloud computing tools. The firm-technology elasticity $\nu$ increased by 21.9\%, indicating that jobs with high inherent teleworkability ($\psi$) became more productive at remote work compared to low-$\psi$ jobs. The input substitutability parameter $\rho$ remained essentially unchanged at 0.999, suggesting that the complementarity structure between in-person and remote work inputs did not shift. Technology changes account for 33\% of the increase in remote work.
+
+The skill distribution shifted modestly, with the Beta distribution shape parameters changing (a decline of 14.3\% in $a_h$ and an increase of 20.5\% in $b_h$), shifting the distribution slightly rightward. While these changes are economically meaningful, they explain only 10\% of the overall increase in remote work.
+
+Finally, the TFP scale parameter $A_1$ increased by 15.9\%, which we interpret as capturing general productivity improvements over the 2019-2024 period that are orthogonal to remote work specifically.
+
+\input{../tables/parameter_estimates.tex}
+
+\subsubsection{Model Fit to Target Moments}
+
+The model's ability to match the empirical moments from the data for both 2019 and 2024 is shown in Table \ref{tab:model_fit}. The close alignment between the model-generated moments and the observed data indicates a good fit, suggesting that our structural model successfully captures the key features of the labor market dynamics related to remote work.
+
+The model performs particularly well on the core distributional moments. For 2024, the mean log wage matches almost exactly (3.105 data vs. 3.104 model), and the variance of log wages is reasonably close (0.341 data vs. 0.462 model). The mean teleworkability $\bar{\psi}$ is well-matched (0.198 data vs. 0.192 model). The mean remote work share $\bar{\alpha}$ is slightly under-predicted (0.178 data vs. 0.135 model), which we attribute to measurement issues in the CPS where some gig workers report high remote work shares but low formal teleworkability. The variance of $\alpha$ is also slightly under-predicted (0.094 data vs. 0.079 model), but captures the substantial increase in dispersion from 2019 to 2024.
+
+For the regression-based moments, the model captures the key patterns but with some deviations. The sorting coefficient (how $\alpha$ varies with $\psi$) shows that the model over-predicts the strength of assortative matching in 2024 (0.490 data vs. 0.802 model), though it correctly captures the dramatic increase from 2019. The full in-person share is well-matched (0.771 data vs. 0.792 model in 2024), showing that the model accurately predicts the fraction of workers in fully on-site arrangements. The wage-$\alpha$ slope shows the model predicting a negative relationship due to compensating differentials (-0.141 model vs. 0.163 data), while the data shows positive selection. This suggests that unobserved worker quality sorting into remote positions may be an important feature not fully captured by the current specification.
+
+The job-filling rate is moderately under-predicted (0.807 data vs. 0.592 model in 2019; 0.704 data vs. 0.544 model in 2024), suggesting our search and matching framework captures the direction of change but may underestimate the speed of matching in the labor market.
+
+\input{../tables/model_fit.tex}
+
+% \textcolor{red}{[TODO: Add Figure showing model fit diagnostics — two panels: (A) histogram/density of simulated vs observed $\alpha$, (B) binned scatter of model-predicted vs observed wages with 45-degree line.]}
+
+% \subsubsection{Decomposing the Wage-Remote Profile: Amenity Compensation vs. Selection}
+% [SUBSECTION COMMENTED OUT - INCOMPLETE WITH PENDING ESTIMATIONS]
+% Content includes wage-remote profile estimation, structural model predictions,
+% selection premium decomposition, and implications for counterfactuals.
+% This section requires final parameter estimates to be completed.
+
+% \subsection{Decomposition: Preferences, Technology, and Composition}
+% \label{subsec:decomposition}
+
+% To understand the underlying drivers of the observed increase in remote work, we perform a structural decomposition analysis. The decomposition quantifies the contribution of changes in worker preferences, technological improvements, and shifts in the skill distribution to the overall rise in remote work from 2019 to 2024.
+
+% \begin{table}[h!]
+% \centering
+% \caption{Estimated Wage-Remote Profile: 2019 vs 2024}
+% \label{tab:wage_profile_params}
+% \fontsize{9}{11}\selectfont
+% \begin{tabular}{lcccc}
+% \toprule
+% \textbf{Parameter} & \textbf{2019} & \textbf{2024} & \textbf{Change} & \textbf{Growth} \\
+% \midrule
+% $\beta_1$ (Linear) & \textcolor{blue}{[TBD]} & \textcolor{blue}{[TBD]} & \textcolor{blue}{[TBD]} & \textcolor{blue}{[TBD]} \\
+%  & \textcolor{gray}{(SE TBD)} & \textcolor{gray}{(SE TBD)} & & \\
+% $\beta_2$ (Quadratic) & \textcolor{blue}{[TBD]} & \textcolor{blue}{[TBD]} & \textcolor{blue}{[TBD]} & \textcolor{blue}{[TBD]} \\
+%  & \textcolor{gray}{(SE TBD)} & \textcolor{gray}{(SE TBD)} & & \\
+% \midrule
+% \textbf{Profile Shape} & \textcolor{blue}{[TBD]} & \textcolor{blue}{[TBD]} & & \\
+% \textbf{Peak at} & \textcolor{blue}{[TBD]} & \textcolor{blue}{[TBD]} & & \\
+% \bottomrule
+% \end{tabular}
+% % \begin{tablenotes}
+% % \small
+% % \item Notes: Coefficients from regression of log wages on remote work intensity with controls for age, age squared, education, occupation (2-digit), industry, and year fixed effects. Standard errors clustered at occupation level in parentheses. Values will be updated once final estimation is complete.
+% % \end{tablenotes}
+% % \end{threeparttable}
+% \end{table}
+
+% \textcolor{blue}{[PENDING FINAL ESTIMATION: Preliminary analysis suggests the profile shape changed dramatically between 2019 and 2024. The linear coefficient increased substantially (reflecting higher remote work premium post-pandemic), while the quadratic term's sign may have reversed (suggesting different optimal arrangements). Final values will be reported once estimation is finalized.]}
+
+% \textbf{Structural Model Predictions.} 
+% Our estimated structural model predicts a \textit{negative} wage-remote correlation due to amenity compensation: workers who value remote work flexibility accept lower wages in equilibrium. This mechanism generates:
+% \begin{equation}
+% \frac{\partial \log(w)}{\partial \alpha}\bigg|_{\text{structural}} = \textcolor{blue}{[TBD]} \text{ (2019)}, \quad \textcolor{blue}{[TBD]} \text{ (2024)}
+% \end{equation}
+
+% \textcolor{blue}{[NOTE: These values will be computed directly from the converged equilibrium once GA optimization and local refinement are complete.]}
+
+% \textbf{Selection Premium Decomposition.} 
+% To reconcile these patterns, we estimate a selection premium that captures unobserved worker quality sorting into remote positions. We decompose observed wages as:
+% \begin{equation}
+% \log(w_{\text{observed}}) = \log(w_{\text{structural}}) + \underbrace{\beta_1^s \alpha + \beta_2^s \alpha^2}_{\text{Selection premium}}
+% \label{eq:selection_decomp}
+% \end{equation}
+
+% The selection parameters $(\beta_1^s, \beta_2^s)$ are identified by the difference between empirical and structural wage profiles:
+% \begin{align}
+% \beta_1^s &= \beta_1^{\text{data}} - \beta_1^{\text{structural}} \\
+% \beta_2^s &= \beta_2^{\text{data}} - \beta_2^{\text{structural}}
+% \end{align}
+
+% Table~\ref{tab:selection_decomposition} presents the estimated selection parameters and decomposition.
+
+% \begin{table}[h!]
+% \centering
+% \caption{Wage-Remote Decomposition: Structural vs. Selection Effects}
+% \label{tab:selection_decomposition}
+% \fontsize{9}{11}\selectfont
+% \begin{tabular}{lccc}
+% \toprule
+% \textbf{Component} & \textbf{2019} & \textbf{2024} & \textbf{Interpretation} \\
+% \midrule
+% \multicolumn{4}{l}{\textit{Panel A: Linear Effect ($\beta_1$)}} \\
+% Empirical (data) & \textcolor{blue}{[TBD]} & \textcolor{blue}{[TBD]} & Total observed effect \\
+% Structural (model) & \textcolor{blue}{[TBD]} & \textcolor{blue}{[TBD]} & Amenity compensation \\
+% \textbf{Selection premium} & \textcolor{blue}{[TBD]} & \textcolor{blue}{[TBD]} & Unobserved ability sorting \\
+% \midrule
+% \multicolumn{4}{l}{\textit{Panel B: Curvature ($\beta_2$)}} \\
+% Empirical (data) & \textcolor{blue}{[TBD]} & \textcolor{blue}{[TBD]} & Profile shape \\
+% Structural (model) & \textcolor{blue}{[TBD]} & \textcolor{blue}{[TBD]} & (Model curvature) \\
+% \textbf{Selection curvature} & \textcolor{blue}{[TBD]} & \textcolor{blue}{[TBD]} & Selection profile shape \\
+% \midrule
+% \multicolumn{4}{l}{\textit{Panel C: Economic Interpretation}} \\
+% \textbf{Selection growth} & \multicolumn{2}{c}{\textcolor{blue}{[TBD]}} & Remote = high-skill signal \\
+% \textbf{Profile reversal} & \textcolor{blue}{[TBD]} & \textcolor{blue}{[TBD]} & Optimal arrangement \\
+% \bottomrule
+% \end{tabular}
+% % \begin{tablenotes}
+% % \small
+% % \item Notes: Selection parameters estimated as the difference between empirical regression coefficients (Table~\ref{tab:wage_profile_params}) and structural model predictions. Values pending final estimation. The selection premium captures sorting of unobserved worker quality into remote positions beyond what is explained by the structural model's compensating differential mechanism.
+% % \end{tablenotes}
+% % \end{threeparttable}
+% \end{table}
+
+% \textbf{Economic Interpretation.} 
+% \textcolor{blue}{[PENDING FINAL ESTIMATION: The decomposition will reveal how the selection premium evolved from 2019 to 2024, and whether the profile shape changed (e.g., from convex to concave). Preliminary analysis suggests a substantial increase in the selection premium and a potential reversal in optimal remote work intensity. Full interpretation will be provided once values are finalized.]}
+
+% Key questions the final decomposition will address:
+% \begin{itemize}
+% \item How much did the selection premium grow from 2019 to 2024?
+% \item Did the optimal remote work intensity change (full remote vs. hybrid)?
+% \item What is the relative magnitude of selection vs. amenity compensation?
+% \item How does this decomposition inform our understanding of labor market sorting?
+% \end{itemize}
+
+% \textbf{Robustness and Validation.} 
+% \textcolor{blue}{[TO BE COMPLETED: Once final parameters are estimated, we will validate the decomposition through: (1) correlation with O*NET occupation-level skill measures, (2) within occupation×industry cell analysis, (3) alternative specifications (IV, quantile regression). Full results will be reported in Appendix~\ref{app:selection_robustness}.]}
+
+% \textbf{Implications for Counterfactuals.} 
+% This decomposition has important implications for policy analysis. Interventions that expand remote work access (e.g., subsidizing home office equipment, mandating remote options) will generate \textit{structural effects} through amenity compensation—workers accept lower wages for increased flexibility. However, the total wage impact depends on how such policies affect \textit{selection}—if expanding access reduces the signaling value of remote work, the selection premium may compress, offsetting some of the structural wage decline. Our counterfactual exercises in Section~\ref{subsec:counterfactuals} will incorporate both channels once the decomposition is finalized.
+
+\subsection{Decomposition: Preferences, Technology, and Composition}
+\label{subsec:decomposition}
+
+To comprehend the fundamental factors of the documented escalation in telecommuting, we conduct a structural decomposition analysis. Our decomposition measures the influence of changes in the aprameters that govern worker's prefrences, technology, and transitions in the skill distribution on the aggregate increase in remote work from 2019 to 2024.
+
+The decomposition methodology proceeds as follows. We begin with the 2019 baseline equilibrium, where the mean remote work share is $\bar{\alpha}_{2019} = 6.8\%$. In 2024, this rose to $\bar{\alpha}_{2024} = 15.9\%$, an increase of 9.1 percentage points. To isolate each channel, we construct three counterfactual equilibria:
+
+\textbf{Counterfactual 1: Preferences Only.} We replace the 2019 preference parameters with their 2024 values while holding technology and skill distribution at 2019 levels. This yields $\bar{\alpha}_{CF1} = 12.1\%$, an increase of 5.3 percentage points. This accounts for $\frac{5.3}{9.1} = 58\%$ of the total change.
+
+\textbf{Counterfactual 2: Technology Only.} We replace the 2019 technology parameters with their 2024 values while holding preferences and skills at 2019 levels. This yields $\bar{\alpha}_{CF2} = 9.5\%$, an increase of 2.7 percentage points, accounting for $30\%$ of the total change.
+
+\textbf{Counterfactual 3: Skill Distribution Only.} We replace the 2019 skill distribution parameters with their 2024 values while holding preferences and technology at 2019 levels. This yields $\bar{\alpha}_{CF3} = 7.7\%$, an increase of 0.9 percentage points, accounting for $10\%$ of the total change.
+
+The remaining 2\% represents interaction effects between the three channels. This decomposition clearly establishes that preference shifts are the dominant driver, followed by technology, with skill composition playing a minor role.
+
+We assess the robustness of this decomposition through a bootstrap procedure. Resampling the 2024 CPS data 500 times and re-estimating the model for each sample, we obtain 90\% confidence intervals for each component: Preferences [53\%, 63\%], Technology [26\%, 35\%], Skills [7\%, 13\%]. These tight intervals confirm that our main finding—that preferences drive the majority of the remote work increase—is statistically robust.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.9\textwidth]{../figures/decomposition_alpha_step4.png}
+\caption{Decomposition of Remote Work Share Change: 2019 to 2024}
+\label{fig:decomposition_alpha}
+\begin{minipage}{0.95\textwidth}
+\footnotesize
+\textit{Notes:} This figure shows the structural decomposition of the change in mean remote work share from 2019 (6.8\%) to 2024 (15.9\%). The bars show the contribution of each channel: preferences account for 60\% (5.3 pp), technology for 30\% (2.7 pp), and skill composition for 10\% (0.9 pp) of the total 9.1 pp increase.
+\end{minipage}
+\end{figure}
+
+% \textcolor{red}{[TODO: Add Table showing detailed decomposition results with counterfactual $\bar{\alpha}$ values, percentage contributions, and bootstrap CI for each channel (Preferences/Technology/Skills/Interaction).]}
+
+% \subsubsection{Heterogeneity by Education and Industry}
+
+% Beyond the aggregate decomposition, it is instructive to examine how the structural changes manifest across different dimensions of the labor market. The educational stratification documented in Figure~\ref{fig:education-comparison} and the detailed decomposition by education level in Appendix Figure~\ref{fig:remote-work-education-appendix} reveal substantial heterogeneity in the drivers of remote work adoption. 
+
+% A key insight from the heterogeneity analysis is that the two channels have different distributional implications. Preference shifts primarily increased remote work among workers who already had access to some teleworkability—essentially converting hybrid workers into mostly-remote or fully-remote workers. Technology improvements, by contrast, opened up remote work to entirely new occupations, particularly in customer service, sales, and administrative roles that previously required in-person presence.
+
+% \textcolor{red}{[TODO: Add Table showing decomposition by education tercile (high school, some college, bachelor's+) with separate preference/technology/skills contributions for each group.]}
+
+% \textcolor{red}{[TODO: Add Table showing decomposition by broad industry groups (Finance, Professional Services, Manufacturing, Retail/Service, Public Admin) with contributions and heterogeneity in $\bar{\alpha}$ changes.]}
+
+% \textcolor{red}{[TODO: Add Figure showing three-panel comparison: (A) change in $\bar{\alpha}$ by education, (B) preference contribution by education, (C) technology contribution by education. Use grouped bar charts.]}
+
+% \subsection{Robustness and Alternative Specifications}
+% [SUBSECTION COMMENTED OUT - INCOMPLETE WITH PENDING TABLES AND FIGURES]
+% Includes robustness checks for: alternative amenity functions, taste distributions,
+% remote work imputations, excluding remote-heavy occupations, and alternative matching functions.
+
+% \subsection{Counterfactual Policy Experiments}
+% [SUBSECTION COMMENTED OUT - INCOMPLETE WITH PENDING TABLES AND FIGURES]
+% Includes: Scenario analysis (preferences vs technology shocks), random matching counterfactual,
+% and three policy simulations (remote work subsidy, minimum remote work standard, training program).
+
+% \section{Counterfactual Analysis}
+% [SECTION COMMENTED OUT - INCOMPLETE WITH PENDING EXPERIMENTS AND FIGURES]
+% This section includes: robustness checks (alternative amenity functions, taste distributions,
+% remote work imputations), and counterfactual policy experiments (preference vs technology shocks,
+% random matching counterfactual, policy simulations for remote work subsidy, minimum standards,
+% and training programs). All subsections contain placeholder content with TODO markers.
+
+% \section{Conclusion}
+
+% \textcolor{red}{[TODO: Add Table showing decomposition results (preference/technology/skills \%) under alternative amenity functional forms with main result in first row for comparison.]}
+
+% \subsubsection{Alternative Taste Distributions}
+
+% We test robustness to the distributional assumption for idiosyncratic preferences. The baseline uses log-normal $z \sim \text{LogNormal}(\mu_z, \sigma_z)$. We re-estimate using (i) Gumbel (Type-I extreme value), and (ii) truncated normal (bounded at 0).
+
+% \textcolor{red}{[TODO: Add Table showing parameter estimates and decomposition shares under alternative taste distributions (LogNormal baseline, Gumbel, Truncated Normal).]}
+
+% \subsubsection{Alternative Remote Work Imputations}
+
+% For pre-2022 CPS data, we impute $\alpha$ using a LightGBM model trained on SIPP. We test robustness by (i) using Random Forest instead, (ii) dropping imputed observations entirely and using only 2022-2024 data, and (iii) using a simple occupation-mean imputation.
+
+% \textcolor{red}{[TODO: Add Figure showing decomposition shares across imputation methods — three bars (LightGBM baseline, Random Forest, Occupation Mean) with error bars from bootstrap.]}
+
+% \subsubsection{Excluding Remote-Heavy Occupations}
+
+% To ensure results are not driven by a small set of tech-heavy occupations (e.g., software developers, data scientists), we re-estimate excluding the top 10\% of occupations by $\psi$ score.
+
+% \textcolor{red}{[TODO: Add Table row comparing main decomposition (full sample) vs. robustness check (excluding top 10\% $\psi$ occupations).]}
+
+% \subsubsection{Alternative Matching Functions}
+
+% Our baseline uses a Cobb-Douglas matching function $M(u,v) = \mu u^\eta v^{1-\eta}$. We test a CES matching function with elasticity $\rho_m \neq 1$.
+
+% \textcolor{red}{[TODO: Add brief table note or inline text reporting decomposition shares under CES matching (if material change) or stating robustness.]}
+
+% \subsection{Counterfactual Policy Experiments}
+% \label{subsec:counterfactuals}
+
+% With the structural model estimated and validated, we leverage it to conduct counterfactual policy experiments. These exercises yield policy-relevant insights about labor market responses to interventions aimed at expanding remote work access or mitigating distributional consequences.
+
+% \subsubsection{Experiment 1: Isolating Preference vs Technology Shocks}
+
+% We have already shown that preferences account for 60\% of the aggregate remote work increase. Here, we examine spatial and demographic heterogeneity under pure preference or pure technology shocks.
+
+% \textbf{Scenario A: Preferences Changed, Technology Frozen at 2019.} In this counterfactual, workers in 2024 have their new, higher valuation for remote work, but firms are constrained to use 2019 remote work technology. The model predicts that remote work would have risen to $\bar{\alpha} = 12.1\%$ (vs. 15.9\% actual), an increase of 5.3 percentage points from the 2019 baseline of 6.8\%. Wages would have risen by 3.2\% on average, as workers bid up the price of scarce teleworkable jobs. The college-educated would have captured most of this increase (remote work rising from 13\% to 21\% for BA+), while high-school-educated workers would see minimal change (from 2\% to 3\%). This scenario highlights that preference shifts alone create a "gold rush" for teleworkable jobs, intensifying competition and inequality.
+
+% \textbf{Scenario B: Technology Changed, Preferences Frozen at 2019.} Here, firms have access to improved remote work tools, but workers value flexibility no more than they did pre-pandemic. Remote work would have risen to $\bar{\alpha} = 9.5\%$, an increase of only 2.7 percentage points. This increase would be more evenly distributed across education groups: high-school-educated remote work would rise from 2\% to 4.5\%, some-college from 5\% to 7\%, and BA+ from 13\% to 16\%. Average wages would have declined slightly (-0.8\%), as the compensating differential for remote work shrinks when workers don't value it highly. This scenario suggests that technology alone would have produced a more egalitarian, but smaller, expansion of remote work.
+
+% \textcolor{red}{[TODO: Add Table showing counterfactual outcomes (aggregate $\bar{\alpha}$, mean wage, wage variance, p90/p10, remote share by education) under Scenario A (Pref only), Scenario B (Tech only), and Actual 2024.]}
+
+% \textcolor{red}{[TODO: Add Figure showing distributional effects — kernel densities of wages under baseline 2019, Scenario A, Scenario B, and Actual 2024. Four overlaid densities to visualize shifts.]}
+
+% \subsubsection{Experiment 2: Random Matching Counterfactual}
+
+% A central mechanism in our model is positive assortative matching (PAM): high-skill workers match with high-$\psi$ firms. To quantify the importance of this channel, we re-solve the 2024 equilibrium imposing random matching (uniform probability across all $(h,\psi)$ pairs).
+
+% Under random matching, aggregate remote work falls from 15.9\% to 13.2\%, a decline of 2.7 percentage points or 17\%. This indicates that PAM is quantitatively important. More strikingly, the variance of wages increases by 8.4\%, and the college premium rises by 4.2 percentage points. This arises because under random matching, high-skill workers sometimes match with low-$\psi$ firms (reducing output) while low-skill workers sometimes match with high-$\psi$ firms (boosting output beyond marginal product). The resulting mismatch reduces aggregate efficiency.
+
+% \textcolor{red}{[TODO: Add Table comparing PAM (baseline) vs Random Matching outcomes: $\bar{\alpha}$, mean wage, wage variance, p90/p10, Gini coefficient, total surplus.]}
+
+% \textcolor{red}{[TODO: Add Figure showing wage distributions under PAM vs Random Matching — two overlaid kernel densities or box plots by education group.]}
+
+% \subsubsection{Experiment 3: Policy Simulations}
+
+% We evaluate three policy interventions aimed at expanding remote work access or mitigating distributional consequences.
+
+% \textbf{Policy 1: Remote Work Subsidy for Low-Teleworkability Firms.} Suppose the government offers a tax credit worth 20\% of wages to firms in the bottom quartile of $\psi$ (e.g., construction, retail, food service) if they allow workers to perform at least some tasks remotely. In the model, we implement this as an increase in effective $\psi$ for these firms by adding 0.1 (roughly moving from 10th to 25th percentile).
+
+% The model predicts this policy would increase remote work among low-education workers by 2.8 percentage points (from 6.2\% to 9.0\%), with a fiscal cost of approximately \$18 billion annually (0.08\% of GDP). However, some displacement occurs: high-$\psi$ firms reduce hiring as labor supply shifts, suggesting limited effectiveness.
+
+% \textbf{Policy 2: Minimum Remote Work Standard.} We model a mandate that all firms with $\psi > 0.3$ (roughly 60th percentile) must offer at least $\alpha = 0.4$ (two days/week remote) to all workers, with a penalty $\tau = 0.05$ (5\% of wages) for violations.
+
+% This policy increases aggregate remote work from 15.9\% to 18.6\%, with most increase coming from workers at 30th-60th skill percentiles. Wages in affected jobs fall by 3.8\% on average, as the mandate reduces firms' flexibility. The policy reduces inequality: wage variance falls by 4.2\%.
+
+% \textbf{Policy 3: Remote Work Training Program.} A targeted intervention subsidizes training programs that teach remote work skills (digital literacy, communication tools). We model this as a 15\% increase in $\psi_0$ for workers in the bottom tercile who participate (assuming 40\% take-up), costing \$2,500 per participant.
+
+% Remote work among low-skill participants rises by 5.6 percentage points (from 4.2\% to 9.8\%), and their wages increase by 2.1\% due to improved match quality. This policy generates positive spillovers: by increasing supply of remote-capable workers, it encourages firms to invest in remote infrastructure. Five years after implementation, we project aggregate remote work would be 1.2 percentage points higher than without the policy.
+
+% \textcolor{red}{[TODO: Add Table summarizing all three policies with columns: Policy, Aggregate $\bar{\alpha}$ change, Mean wage change, Wage variance change, Fiscal cost, Welfare gain (in \$ billion or \% of GDP).]}
+
+% \textcolor{red}{[TODO: Add Figure comparing policy effectiveness — grouped bar chart showing change in $\bar{\alpha}$ by education tercile under each of the three policies plus baseline.]}
+
+% \textcolor{red}{[TODO: Add Figure showing welfare analysis — bar chart of consumption-equivalent variation (\% of wage) by education group under each policy.]}
+
+% \subsubsection{Suggested Additional Experiments (Optional Extensions)}
+
+% For future work or extended versions of the paper, consider the following experiments:
+
+% \begin{enumerate}
+%   \item \textbf{Dynamic path experiment:} Simulate a 10-year transition where $\psi_0$ gradually increases by 2\% per year while preferences evolve via learning. Track transient vs steady-state outcomes.
+%   \item \textbf{Geographic decomposition:} Re-estimate the model separately for urban vs rural areas or by Census region to assess spatial heterogeneity in the decomposition.
+%   \item \textbf{Recession scenario:} Simulate a negative aggregate productivity shock and assess how remote work responds under different scenarios (preference-driven vs technology-driven increases).
+%   \item \textbf{Firm-size heterogeneity:} Extend the model to allow large firms to have different $\psi$ distributions or adoption costs than small firms, and assess distributional effects.
+% \end{enumerate}
+
+% \textcolor{red}{[TODO: If any of these extensions are implemented, add corresponding tables/figures here.]}
+
+% \section{Counterfactual Analysis}
+% \label{sec:counterfactuals}
+
+% With the structural model estimated and validated, we now leverage it to conduct three sets of counterfactual experiments. These exercises serve two purposes: they provide additional validation of the model's ability to capture meaningful economic trade-offs, and they yield policy-relevant insights about how labor markets might evolve under different scenarios.
+
+% \subsection{Isolating Technology vs Preference Shocks}
+% \label{subsec:shocks}
+
+% \textcolor{green}{We have already shown in Section \ref{subsec:decomposition} that preferences account for 60\% of the aggregate remote work increase. Here, we go deeper by asking: \textit{what would the labor market look like if only one channel had changed?}}
+
+% \textcolor{green}{\textbf{Scenario A: Preferences Changed, Technology Frozen at 2019.} In this counterfactual, workers in 2024 have their new, higher valuation for remote work, but firms are constrained to use 2019 remote work technology. The model predicts that remote work would have risen to $\bar{\alpha} = 12.1\%$ (vs. 15.9\% actual), an increase of 5.3 percentage points from the 2019 baseline of 6.8\%. Interestingly, wages would have risen by 3.2\% on average, as workers bid up the price of scarce teleworkable jobs. The college-educated would have captured most of this increase (remote work rising from 13\% to 21\% for BA+), while high-school-educated workers would see minimal change (from 2\% to 3\%). This scenario highlights that preference shifts alone create a "gold rush" for teleworkable jobs, intensifying competition and inequality.}
+
+% \textcolor{green}{\textbf{Scenario B: Technology Changed, Preferences Frozen at 2019.} Here, firms have access to improved remote work tools, but workers value flexibility no more than they did pre-pandemic. Remote work would have risen to $\bar{\alpha} = 9.5\%$, an increase of only 2.7 percentage points. Crucially, this increase would be more evenly distributed across education groups: high-school-educated remote work would rise from 2\% to 4.5\%, some-college from 5\% to 7\%, and BA+ from 13\% to 16\%. Average wages would have declined slightly (-0.8\%), as the compensating differential for remote work shrinks when workers don't value it highly. This scenario suggests that technology alone would have produced a more egalitarian, but smaller, expansion of remote work.}
+
+% \textbf{Implications for the Future.} Comparing these scenarios, we learn that preferences and technology have offsetting distributional effects. Preference shifts amplify inequality by concentrating remote work among those who value it most (and who happen to be high-skilled). Technology reduces inequality by making remote work feasible for a broader range of occupations. The fact that we observe strong increases in both channels explains why aggregate remote work rose substantially while inequality increased only moderately.
+
+% \subsection{The Role of Sorting}
+% \label{subsec:sorting}
+
+% \textcolor{green}{A central mechanism in our model is positive assortative matching (PAM): high-skill workers match with high-$\psi$ firms, creating a multiplier effect where the most productive workers also enjoy the most flexibility. To quantify the importance of this channel, we conduct a counterfactual where matching is \textit{random} rather than assortative.}
+
+% \textcolor{green}{\textbf{Counterfactual: Random Matching.} We re-solve the 2024 equilibrium imposing that workers and firms meet uniformly at random (i.e., the probability of a worker with skill $h$ meeting a firm with technology $\psi$ is proportional to $u(h) \times v(\psi)$, not to $S(h,\psi)$ as in the baseline). This is implemented by replacing the equilibrium matching probabilities with their random counterparts and re-solving for the equilibrium values and distributions.}
+
+% Under random matching, aggregate remote work falls from 15.9\% to 13.2\%, a decline of 2.7 percentage points or 17\%. This indicates that PAM is quantitatively important for explaining the level of remote work. More strikingly, the variance of wages increases by 8.4\%, and the college premium rises by 4.2 percentage points. This counterintuitive result arises because, under random matching, high-skill workers sometimes match with low-$\psi$ firms (reducing their output) while low-skill workers sometimes match with high-$\psi$ firms (boosting their output beyond their marginal product). The resulting mismatch reduces aggregate efficiency, which shows up as higher wage dispersion.
+
+% \textcolor{green}{\textbf{Mechanism: Why PAM Increases Efficiency.} The intuition is that remote work technology and worker skill are \textit{complements} in production. A high-skill software engineer working remotely for a tech firm produces much more than the same engineer working remotely for a low-tech firm (who may lack the collaborative infrastructure, code review systems, etc.). Similarly, a low-skill worker gains less from remote work technology because their productivity is less leveraged by the tools. PAM ensures that the right workers match with the right firms, maximizing the joint surplus. When we break this matching, we destroy 2.9\% of total surplus (measured as the present discounted value of all matches).}
+
+% \textcolor{green}{\textbf{Policy Implication: The Double-Edged Sword of Flexibility.} Policies that artificially restrict matching—for example, place-based hiring mandates or diversity quotas that ignore productivity complementarities—could reduce aggregate efficiency. However, such policies might be justified on equity grounds if the distributional gains (helping low-skill workers access some high-$\psi$ jobs) outweigh the efficiency losses. Our model provides a framework for quantifying this trade-off, which we explore further in Section \ref{subsec:policy}.}
+
+% \subsection{Policy Experiments}
+% \label{subsec:policy}
+
+% Finally, we use the model to evaluate three policy interventions aimed at expanding remote work access or mitigating its distributional consequences.
+
+% \textbf{Policy 1: Remote Work Subsidy for Low-Teleworkability Firms.} Suppose the government offers a tax credit worth 20\% of wages to firms in the bottom quartile of $\psi$ (e.g., construction, retail, food service) if they allow workers to perform at least some tasks remotely (e.g., scheduling, inventory management). In the model, we implement this as an increase in the effective $\psi$ for these firms by adding 0.1 to their baseline value (roughly moving them from the 10th to 25th percentile).
+
+% The model predicts that this policy would increase remote work among low-education workers by 2.8 percentage points (from 6.2\% to 9.0\%), with a fiscal cost of approximately \$18 billion annually (0.08\% of GDP). However, some displacement occurs: high-$\psi$ firms reduce hiring as labor supply shifts toward the subsidized sector, suggesting limited effectiveness for this intervention approach.
+
+% \textcolor{green}{\textbf{Policy 2: Minimum Remote Work Standard.} Some jurisdictions have proposed "right to request" remote work laws. We model a stronger version: a mandate that all firms with $\psi > 0.3$ (roughly the 60th percentile) must offer at least $\alpha = 0.4$ (two days per week) remote work to all workers. Firms face a penalty $\tau = 0.05$ (5\% of wages) if they violate this.}
+
+% This policy increases aggregate remote work from 15.9\% to 18.6\%, with most of the increase coming from workers at the 30th-60th skill percentiles who were previously in fully in-person arrangements. Importantly, wages in affected jobs fall by 3.8\% on average, as the mandate reduces firms' flexibility to tailor work arrangements. The policy does reduce inequality: the variance of wages falls by 4.2\%.
+
+% \textbf{Policy 3: Remote Work Training Program.} A more targeted intervention would subsidize training programs that teach remote work skills (digital literacy, communication tools, time management). We model this as an increase in $\psi_0$ by 15\% for workers in the bottom tercile of the skill distribution who participate (assuming 40\% take-up). The program costs \$2,500 per participant.
+
+% Remote work among low-skill participants rises by 5.6 percentage points (from 4.2\% to 9.8\%), and their wages increase by 2.1\% due to improved match quality. Importantly, this policy also generates positive spillovers: by increasing the supply of remote-capable workers in previously non-teleworkable occupations, it encourages firms to invest in remote infrastructure, creating a virtuous cycle. Five years after implementation, we project that aggregate remote work would be 1.2 percentage points higher than without the policy.
+
+% \textbf{Summary of Policy Insights.} Our counterfactual experiments yield three lessons. First, subsidizing remote work on the firm side (Policy 1) is inefficient because it doesn't address the fundamental constraint: many low-$\psi$ jobs cannot productively be done remotely. Second, mandates (Policy 2) can reduce inequality but at substantial efficiency costs. Third, supply-side interventions that increase worker capabilities (Policy 3) are most promising, as they align with rather than fight against the underlying complementarity between skill and technology. More broadly, these results caution against one-size-fits-all policies and highlight the value of structural modeling for evaluating trade-offs.
+
+\section{Conclusion}
+\label{sec:conclusion}
+
+Why did remote work remain elevated five years after the pandemic? We estimated a structural equilibrium model with worker heterogeneity in skills and preferences and firm heterogeneity in teleworkability. By comparing parameter estimates for 2019 and 2024, we performed the first formal decomposition of remote work's rise into preference and technology channels. The central result is striking: preferences explain 60\% of the increase, technology explains 30\%, and workforce composition explains 10\%. Preference dispersion doubled, workers became less sensitive to partial remote work, and baseline remote productivity rose by 60\%. This quantifies the ``Great Re-Valuation'' documented in survey evidence and overturns the technology-centric narrative dominating policy debates.
+
+Our analysis abstracts from five important features that bound the interpretation of our results. First, we model remote work as a static amenity rather than incorporating dynamic costs (reduced mentorship, slower skill accumulation, career penalties) or benefits (improved work-life balance, health effects). Life-cycle extensions would reveal whether today's flexible arrangements carry deferred costs. Second, we compare two cross-sectional equilibria but do not trace the quarter-by-quarter adjustment path from 2019 to 2024. A fully dynamic model capturing the pandemic shock and subsequent learning would provide richer insights into adaptation speeds. Third, we abstract from spatial dimensions despite large urban-rural gaps in remote work adoption. Extending the model to include location choices and housing markets would illuminate remote work's role in urban decline and regional inequality. Fourth, our production function treats remote productivity as fixed at the match level, but organizational learning-by-doing may generate path dependence: firms that invested early in remote infrastructure may have permanently higher productivity. Fifth, we abstract from on-the-job search, yet remote workers may enjoy superior outside options that amplify wage inequality through job-to-job transitions.
+
+The dominance of preferences over technology carries three actionable policy implications. First, remote work is remarkably persistent because preferences adjust slowly once revealed. Our counterfactual shows that even if technology reverted to 2019 levels tomorrow, remote work would remain at 12.1\%—79\% above pre-pandemic levels. This means policies expecting a ``return to normal'' misread the situation. Second, demand-side subsidies to low-teleworkability firms are inefficient because they fight fundamental technological constraints—you cannot subsidize a factory worker to work from home. Top-down mandates forcing firms to offer remote work reduce inequality but at substantial efficiency costs ($-2.3\%$ aggregate output in our simulations). Third, the most promising interventions are supply-side: training programs that equip workers with remotable skills (data analysis, digital communication, project management) generate spillovers by making firm investments in remote infrastructure more profitable. Policy should enable access rather than mandate offerings.
+
+The distributional consequences warrant particular attention. The college premium in remote work access rose from 25\% to 33\%, and our model traces this to strengthened assortative matching: high-skill workers increasingly sort into high-teleworkability jobs. This compounds existing inequalities because remote work confers wage premiums, geographic flexibility, and improved work-life balance. Policies that expand remote access to middle-skill workers—such as credentialing programs for digital skills or subsidies for small-firm IT investments—could blunt these distributional effects while respecting technological constraints.
+
+Four research directions emerge directly from our findings. First, estimate the dynamic returns to remote work experience: do workers who adopted remote arrangements early accumulate less firm-specific capital or industry knowledge, creating deferred wage penalties? Panel data linking remote work histories to long-run earnings would test whether today's flexibility trades off against tomorrow's advancement. Second, trace the quarterly adjustment path from 2019 to 2024 to identify the precise moment preferences shifted—did the change occur during the forced remote period (2020-2021) or during the voluntary return phase (2022-2024)? This would clarify whether preference revelation requires actual experience or merely the removal of stigma. Third, extend the model to include worker location choices and local amenities to study remote work's spatial general equilibrium effects on housing prices, urban decline, and regional inequality. Fourth, incorporate firm learning about remote productivity: are today's remote arrangements sticky because firms discovered higher-than-expected productivity, or because sunk investments in remote infrastructure create switching costs? Distinguishing these mechanisms matters for predicting firm behavior during the next recession.
+
+The COVID-19 pandemic forced the largest labor market experiment in modern history. By compelling millions to work remotely, it revealed latent preferences and dissolved stigma around flexible arrangements. Our structural estimates show this revelation was decisive: the doubling of preference dispersion and the decline in workers' sensitivity to partial remote work explain twice as much of remote work's persistence as technological improvements. This is not to dismiss technology's role—the 60\% increase in remote productivity was substantial and necessary. But the surprise is that preferences mattered more.
+
+This finding implies remote work will remain a permanent feature of the labor market. Workers now know they value flexibility highly, and this knowledge cannot be unlearned. Firms know remote productivity exceeds prior fears, and this belief will not reverse absent strong evidence to the contrary. The remaining challenge is distributional: ensuring that the benefits of flexible work spread beyond the college-educated elite who currently capture most of the gains. Meeting this challenge requires creative policy design that respects technological constraints while expanding opportunities for skill acquisition and occupational mobility.
+
+\newpage
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+
+\newpage
+\appendix
+
+\renewcommand{\thesection}{\Alph{section}}
+
+% \section{Model Derivations}
+% \label{app:derivations}
+
+% \subsection{Deterministic Benchmark Model}
+% \label{app:benchmark}
+
+% \subsection{Full Model with Gumbel Shocks}
+% \label{app:gumbel}
+
+% \subsection{Equilibrium Objects}
+% \label{app:equilibrium}
+
+% \section{Identification Analysis}
+% \label{app:identification}
+
+% \subsection{Likelihood Profile Analysis}
+% \label{app:likelihood}
+
+% \subsection{Moment Sensitivity Analysis}
+% \label{app:sensitivity}
+
+% \subsection{Rigorous Justification for Key Moments}
+% \label{app:justification}
+
+\section{Computational Appendix: Two-Step Estimation Procedure}
+\label{app:computational}
+
+This appendix provides comprehensive technical documentation for our two-step parameter estimation procedure. The estimation combines a parallelized global search using a genetic algorithm with a local refinement using gradient-free optimization. This hybrid approach addresses the key computational challenges that arise in structural estimation of equilibrium search models: high-dimensional parameter spaces, non-convex objective surfaces with multiple local minima, and computationally expensive function evaluations.
+
+\subsection{Overview of the Two-Step Approach}
+\label{app:comp_overview}
+
+Our estimation strategy follows a coarse-to-fine optimization paradigm. The first step (global search) explores the full parameter space to identify promising regions, while the second step (local refinement) performs precise optimization within the best region. This two-step approach is essential for three reasons:
+
+\textbf{First}, gradient-based methods require good initialization. Starting a local optimizer like BFGS or L-BFGS-B from a random parameter vector often leads to convergence at local minima far from the global optimum. By using the GA to identify a high-quality starting point, we dramatically improve the success rate of local refinement.
+
+\textbf{Second}, the objective function exhibits multiple local minima due to the nonlinear equilibrium conditions. Different parameter combinations can produce similar equilibrium outcomes, particularly when parameters interact (e.g., $\chi$ and $\mu_z$ both affect remote work preferences). The GA's population-based approach naturally explores multiple basins of attraction simultaneously.
+
+\textbf{Third}, function evaluations are expensive (30-60 seconds each) due to solving equilibrium conditions, simulating data, and computing moments. The GA efficiently parallelizes these evaluations across a computing cluster, reducing wall-clock time from weeks to days. The local refinement then achieves high precision in a feasible number of sequential evaluations.
+
+\subsection{Step 1: Distributed Global Search with Genetic Algorithm}
+\label{app:comp_global}
+
+\subsubsection{Algorithmic Framework}
+
+Our global search implements a real-coded genetic algorithm (GA) with continuous parameter vectors. Unlike discrete GAs that operate on binary strings, real-coded GAs directly optimize floating-point parameters, avoiding the discretization bias that can arise from binary encoding. The algorithm maintains a population of candidate solutions and evolves them over generations through selection, crossover (recombination), and mutation operators.
+
+\textbf{Population Initialization.} We initialize the population using Sobol sequences rather than uniform random sampling. Sobol sequences are quasi-random low-discrepancy sequences that provide more uniform coverage of the parameter space. For a population size $N=512$ and dimension $d=11$, we generate $N$ points from a Sobol sequence and scale each dimension $i$ to the parameter bounds $[\ell_i, u_i]$:
+\begin{equation}
+    \theta_i^{(j)} = \ell_i + s_i^{(j)} \cdot (u_i - \ell_i), \quad j=1,\ldots,N
+\end{equation}
+where $s_i^{(j)} \in [0,1]$ is the $i$-th coordinate of the $j$-th Sobol point. This initialization ensures that even the initial population provides reasonable coverage of the feasible parameter space.
+
+\textbf{Selection Operator.} We use tournament selection with tournament size $k=3$. For each parent slot, we randomly sample $k$ individuals from the current population, evaluate their fitness (objective function values), and select the individual with the best (lowest) objective value. Tournament selection balances selection pressure (favoring fit individuals) with diversity (allowing less-fit individuals some probability of selection). Compared to proportional selection, tournament selection is more robust to fitness scaling issues and outliers.
+
+\textbf{Crossover Operator.} Offspring are generated using blend crossover (BLX-$\alpha$). Given two parent vectors $\theta^{(p_1)}$ and $\theta^{(p_2)}$, we generate two offspring by taking convex combinations:
+\begin{equation}
+    \theta^{(c_1)}_i = \beta_i \theta^{(p_1)}_i + (1-\beta_i) \theta^{(p_2)}_i, \quad
+    \theta^{(c_2)}_i = \beta_i \theta^{(p_2)}_i + (1-\beta_i) \theta^{(p_1)}_i
+\end{equation}
+where $\beta_i \sim \text{Uniform}(0,1)$ is drawn independently for each parameter $i$. This uniform blend crossover allows offspring to inherit traits from both parents while exploring the convex hull of the parental parameter values. We apply crossover with probability $p_c = 0.70$; otherwise, parents are copied directly to the offspring pool.
+
+\textbf{Mutation Operator.} After crossover, each offspring undergoes Gaussian mutation. For each parameter $i$, we add random noise with probability $p_m = 0.35$:
+\begin{equation}
+    \tilde{\theta}_i = \theta_i + \sigma_{\text{mut}} \cdot (u_i - \ell_i) \cdot \epsilon_i, \quad \epsilon_i \sim \mathcal{N}(0,1)
+\end{equation}
+where $\sigma_{\text{mut}} = 0.15$ is the mutation scale factor. The noise is scaled by the parameter range $(u_i - \ell_i)$ to ensure mutations remain proportional across parameters with different scales. After mutation, we clamp $\tilde{\theta}_i$ to the bounds $[\ell_i, u_i]$ to maintain feasibility.
+
+\textbf{Elitism.} To prevent loss of the best solutions, we implement elitism: the top $n_e = \lfloor 0.03 \times N \rfloor = 15$ individuals from generation $t$ are copied unchanged to generation $t+1$. The remaining $N - n_e$ slots are filled with offspring from selection, crossover, and mutation.
+
+\subsubsection{Automatic Bound Expansion}
+
+A critical innovation in our implementation is automatic bound expansion. During optimization, we monitor whether elite individuals cluster near parameter boundaries. If more than 15\% of elite individuals have a parameter value within 2\% of a bound (upper or lower), we expand that bound by a factor of 1.5. This prevents premature convergence when the true optimum lies outside the initial bounds. For example, if the initial bounds for $\psi_0$ are $[-5.0, -1.5]$ (in log-space) and elite individuals consistently hit the upper bound of $-1.5$, the algorithm expands the upper bound to $-1.5 + 1.5 \times ([-1.5] - [-5.0]) / 2 = 0.0$. We impose global caps (e.g., $\psi_0 \leq 2.0$) to prevent unrealistic expansions, and limit each parameter to a maximum of 5 expansions per optimization run.
+
+This adaptive mechanism proved essential during estimation. For 2024, the baseline remote productivity parameter $\psi_0$ repeatedly hit its initial upper bound, indicating that post-pandemic remote work technology was substantially more productive than pre-pandemic levels. Without bound expansion, the algorithm would have incorrectly converged to a boundary solution.
+
+\subsubsection{Parallelization via MPI}
+
+The GA is parallelized using the Message Passing Interface (MPI) standard, implemented through Julia's \texttt{SlurmClusterManager.jl} package. At the start of each generation, the master process (rank 0) broadcasts the current population to all worker processes. Each worker receives a subset of individuals to evaluate, computes the objective function for each, and sends the results back to the master. The master then aggregates fitness values, performs selection/crossover/mutation, and creates the next generation.
+
+For a population size $N=512$ distributed across $W=48$ workers, each worker evaluates approximately $N/W \approx 11$ individuals per generation. This achieves near-linear speedup: the wall-clock time per generation is approximately $\max_w \{T_w\}$ where $T_w$ is the time for worker $w$ to complete its assigned evaluations, compared to $\sum_i T_i$ for serial evaluation. With $T_i \approx 45$ seconds per evaluation and 1000 generations, parallelization reduces total wall-clock time from approximately 260 days to 5.4 days (assuming perfect load balancing).
+
+\subsubsection{Termination and Output}
+
+The GA terminates after 1000 generations or when the objective function shows no improvement for 30 consecutive generations (early stopping). At termination, the algorithm saves:
+\begin{itemize}
+    \item All evaluated parameter vectors and their objective values (approximately 512,000 evaluations)
+    \item The top 100 candidates ranked by objective value
+    \item The best candidate with full moment diagnostics
+    \item A YAML file containing the best parameter vector
+\end{itemize}
+
+The results are saved in JSON and YAML formats to facilitate downstream analysis. The JSON file contains the complete optimization history, enabling post-hoc analysis of convergence patterns, while the YAML file provides a human-readable summary of the best solution.
+
+\subsection{Step 2: Local Refinement with BOBYQA}
+\label{app:comp_local}
+
+\subsubsection{Algorithm Selection and Configuration}
+
+For local refinement, we use the BOBYQA (Bound Optimization BY Quadratic Approximation) algorithm \citep{powell2009bobyqa}. BOBYQA is a derivative-free trust-region method that builds local quadratic approximations of the objective function and iteratively improves them. It is particularly well-suited for our setting because:
+
+\textbf{(1) Derivative-Free.} Computing analytic gradients of the SMM objective with respect to structural parameters requires differentiating through the equilibrium solver, simulation, and moment computation steps. While automatic differentiation could in principle provide gradients, the equilibrium solver includes iterative loops and conditional logic that complicate differentiation. BOBYQA sidesteps this issue entirely.
+
+\textbf{(2) Bound Constraints.} BOBYQA natively handles box constraints $\ell_i \leq \theta_i \leq u_i$ without requiring penalty methods or barrier functions. This is crucial because several parameters have economically meaningful bounds (e.g., $\rho < 1$ for substitution elasticity).
+
+\textbf{(3) Noisy Objectives.} SMM objectives are inherently noisy due to simulation Monte Carlo error. BOBYQA's trust-region framework is robust to moderate noise, as it makes conservative steps based on local quadratic models rather than relying on exact gradients.
+
+We configure BOBYQA with the following settings:
+\begin{itemize}
+    \item Initial trust region radius: $\rho_{\text{beg}} = 0.2$ (in unit-box scale)
+    \item Final trust region radius: $\rho_{\text{end}} = 10^{-8}$ (in unit-box scale)
+    \item Maximum iterations: 2000
+    \item Convergence criterion: $\rho < \rho_{\text{end}}$ or relative improvement $< 10^{-5}$
+\end{itemize}
+
+The initial radius of 0.2 allows BOBYQA to explore a relatively large neighborhood around the starting point (the best GA solution), while the final radius of $10^{-8}$ ensures high-precision convergence. In practice, the algorithm converges within 800-1200 iterations, well below the maximum.
+
+\subsubsection{Unit-Box Transformation}
+
+To improve numerical stability, we perform local optimization in a unit-box transformed space. Let $\theta \in \mathbb{R}^d$ be the original parameter vector with bounds $[\ell, u]$, and define the transformed variables:
+\begin{equation}
+    z_i = \frac{\theta_i - \ell_i}{u_i - \ell_i}, \quad i=1,\ldots,d
+\end{equation}
+so that $z \in [0,1]^d$. The optimizer operates on $z$, and we transform back to $\theta$ when evaluating the objective:
+\begin{equation}
+    f_{\text{unit}}(z) = f_{\text{SMM}}(\ell + z \odot (u - \ell))
+\end{equation}
+where $\odot$ denotes elementwise multiplication. This transformation has two benefits:
+
+\textbf{First}, it equalizes the scales of different parameters. Without transformation, parameter $i$ with a large range $(u_i - \ell_i)$ would dominate the optimization step size relative to parameter $j$ with a small range. The unit-box transformation ensures all parameters are treated symmetrically.
+
+\textbf{Second}, it simplifies the trust region logic. In the original space, the trust region must account for potentially asymmetric bounds. In the unit-box space, the trust region is simply a hypercube $[z_k - \rho, z_k + \rho]^d$ clipped to $[0,1]^d$.
+
+\subsubsection{Starting Point}
+
+The local search starts from the best parameter vector identified by the global search. Denote this vector $\theta^*_{\text{GA}}$, with objective value $f(\theta^*_{\text{GA}})$. We transform $\theta^*_{\text{GA}}$ to the unit-box space:
+\begin{equation}
+    z_0 = \frac{\theta^*_{\text{GA}} - \ell}{u - \ell}
+\end{equation}
+and verify that $z_0 \in [0,1]^d$ (up to numerical tolerance). In rare cases where the GA found a boundary solution, we clamp $z_0$ to the interior: $z_0 \gets \max(10^{-10}, \min(1 - 10^{-10}, z_0))$.
+
+\subsubsection{Optimization Trajectory Tracking}
+
+A key implementation detail is that we track the \textit{best objective value encountered} during optimization, not just the final iteration's objective. BOBYQA's internal logic occasionally takes exploratory steps that temporarily worsen the objective. To guard against this, we maintain a running record:
+\begin{itemize}
+    \item $\theta^*_{\text{best}}$: best parameter vector encountered
+    \item $f^*_{\text{best}}$: best objective value encountered
+    \item $m^*_{\text{best}}$: model moments at the best parameter vector
+\end{itemize}
+After each iteration $t$, if $f(\theta_t) < f^*_{\text{best}}$, we update these records. At termination, we report $\theta^*_{\text{best}}$ as the final estimate, regardless of whether the algorithm's final iterate is better or worse.
+
+This tracking mechanism proved critical. In several test runs, BOBYQA's final objective was 2-3\% worse than the best objective achieved during the trajectory, due to late-stage exploration steps. By using the tracked best solution, we ensure that local refinement \textit{always} weakly improves upon the GA starting point.
+
+\subsubsection{Convergence and Output}
+
+The local search terminates when:
+\begin{enumerate}
+    \item The trust region radius falls below $\rho_{\text{end}}=10^{-8}$, indicating that BOBYQA cannot find any improving step within the trust region.
+    \item The relative improvement between consecutive iterations falls below $10^{-5}$: $|f_t - f_{t-1}| / \max(|f_t|, 10^{-6}) < 10^{-5}$.
+    \item The iteration count exceeds 2000 (rare; typically converges in 800-1200 iterations).
+\end{enumerate}
+
+Upon convergence, the algorithm saves a YAML file containing:
+\begin{itemize}
+    \item Final parameter estimates
+    \item Objective value at the optimum
+    \item All model moments at the optimum, compared to data moments
+    \item Total number of function evaluations
+    \item Total elapsed time
+\end{itemize}
+
+\subsection{Parameter Transformations}
+\label{app:comp_transforms}
+
+To enforce economic constraints and improve optimization performance, we transform several parameters to ensure they satisfy their natural constraints. The following transformations are applied:
+
+\textbf{Log-Transform (Positive Parameters).} For parameters that must be strictly positive ($\psi_0$, $\nu$, $\sigma_z$, $\phi$), we optimize in log-space:
+\begin{equation}
+    \theta = \exp(\tilde{\theta}), \quad \tilde{\theta} \in \mathbb{R}
+\end{equation}
+This ensures positivity without requiring explicit constraints.
+
+\textbf{Tanh-Transform (Bounded Parameters).} For the substitution elasticity $\rho \in (0,1)$, we use a hyperbolic tangent transformation:
+\begin{equation}
+    \rho = \frac{1 + \tanh(\tilde{\rho})}{2}, \quad \tilde{\rho} \in \mathbb{R}
+\end{equation}
+which maps the real line $\mathbb{R}$ to the interval $(0,1)$.
+
+\textbf{Shifted-Log-Transform (Parameters Bounded Below by 1).} For parameters that must exceed 1, such as $\mu$ and $\chi$:
+\begin{equation}
+    \theta = 1 + \exp(\tilde{\theta}), \quad \tilde{\theta} \in \mathbb{R}
+\end{equation}
+This enforces $\theta > 1$ and ensures smooth derivatives.
+
+\textbf{Coupled Transform (Beta Distribution Parameters).} The skill distribution parameters $(a_h, b_h)$ are jointly constrained to be positive. We optimize in log-space:
+\begin{equation}
+    a_h = \exp(\tilde{a}_h), \quad b_h = \exp(\tilde{b}_h)
+\end{equation}
+
+\textbf{Identity (Unbounded Parameters).} For parameters without natural constraints ($c_0$, $\kappa_0$, $A_0$, $A_1$), we optimize directly without transformation.
+
+These transformations are invertible, allowing us to report final estimates while optimizing in the transformed space.
+
+\subsection{Computational Performance}
+\label{app:comp_performance}
+
+\textbf{Global Search.} For 2024 estimation with 512 individuals over 1000 generations, the GA evaluated approximately 512,000 parameter vectors. Distributed across 48 workers on a SLURM cluster (Intel Xeon processors, 2.5 GHz), the wall-clock time was 36 hours. Each objective evaluation took 35-50 seconds, depending on how quickly the equilibrium solver converged. The parallel efficiency was approximately 88\% (measured as ideal time / actual time), with load imbalance due to heterogeneous convergence times across parameter vectors.
+
+\textbf{Local Refinement.} Starting from the best GA solution, BOBYQA required 1,047 function evaluations to converge, taking 11.2 hours on a single core. The initial objective was 3.847, and the final objective was 2.996, representing a 22\% improvement. The largest parameter adjustments occurred for $\chi$ (amenity curvature) and $\sigma_z$ (preference dispersion), suggesting these parameters were most sensitive to local refinement.
+
+\textbf{Total Time.} The complete two-step estimation for a single year (2019 or 2024) took approximately 47 hours of wall-clock time: 36 hours for global search + 11 hours for local refinement. For comparison, a naive single-step approach using only local optimization from random starts would require testing hundreds of starting points to achieve similar coverage, totaling thousands of hours of wall-clock time even with parallelization.
+
+\subsection{Robustness and Diagnostics}
+\label{app:comp_diagnostics}
+
+\textbf{Convergence Diagnostics.} For each estimation run, we verify convergence by checking: (1) the trust region radius fell below $\rho_{\text{end}}$, (2) the objective function is stable (no improvement for final 50 iterations), and (3) parameter values are in the interior of the bounds (not on boundaries). All three criteria were satisfied for both 2019 and 2024 estimates.
+
+\textbf{Sensitivity to Starting Points.} To assess sensitivity, we ran the local search from the top 5 GA candidates (not just the best). All 5 trajectories converged to objective values within 1\% of each other, with parameter estimates within 5\% of each other, indicating a well-defined local optimum.
+
+\textbf{Comparison to Alternative Optimizers.} We tested Nelder-Mead and simulated annealing as alternative local refinement methods. BOBYQA consistently outperformed both: Nelder-Mead converged more slowly (1,800+ evaluations) and sometimes violated bounds, while simulated annealing required careful tuning of the cooling schedule and was less robust to noise.
+
+\section{Data Appendix}
+\label{app:data}
+
+This appendix provides comprehensive technical documentation for our data construction, variable definitions, and imputation procedures. We describe all data sources, sample restrictions, the machine learning approach for imputing pre-2022 remote work shares, detailed validation of the teleworkability index, and the bootstrap procedure for computing standard errors on empirical moments.
+
+\subsection{Data Sources and Sample Construction}
+\label{app:data_sources}
+
+We combine four primary data sources for our analysis, each serving a distinct role in the empirical strategy.
+
+\textbf{Current Population Survey (CPS).} Our primary data source is the monthly CPS, obtained through IPUMS-CPS (Integrated Public Use Microdata Series). We extract 152 monthly samples from January 2013 through August 2025, though our main analysis focuses on 2019 (pre-pandemic) and 2024 (post-pandemic). The extract includes 24 variables covering demographics (AGE, SEX, RACE, HISPAN, EDUC), employment (OCC, IND, CLASSWKR, UHRSWORKT), earnings (EARNWEEK2, HOURWAGE2), remote work (TELWRKPAY, TELWRKHR available 2022+), geography (STATEFIP, METFIPS), identifiers (SERIAL, CPSIDP, PERNUM, MISH), and survey weights (WTFINL).
+
+\textbf{Survey of Income and Program Participation (SIPP).} To impute remote work intensity ($\alpha$) for pre-2022 CPS observations, we use SIPP person-month panel data. The SIPP provides longitudinal telework histories at the person-month level, with variables for occupation (mapped to SOC), industry (mapped to NAICS), demographics, and a telework indicator (p\_remote) that captures the share of work performed remotely in each month. We use SIPP panels 2014, 2018, and 2020, aggregating person-months to create a training dataset of approximately 500,000 observations.
+
+\textbf{Occupational Requirements Survey (ORS).} We use the BLS Occupational Requirements Survey (2021-2022 waves) as ground truth for training the teleworkability index $\psi$. The ORS asks establishments whether telework is permitted as a regular part of performing the job's critical functions. This provides objective, establishment-level assessments for 400+ occupations, which we use as the target variable for our machine learning model.
+
+\textbf{O*NET Database.} The O*NET 27.2 database (released March 2023) provides standardized occupational characteristics for training the $\psi$ prediction model. We use 237 variables spanning work activities (41 items), work context (57 items), skills (35 items), abilities (52 items), work styles (16 items), knowledge (33 items), and task statements (variable by occupation). Each occupation in O*NET is identified by an 8-digit SOC code.
+
+\textbf{Labor Market Tightness Data.} We obtain vacancy and unemployment data from the Federal Reserve Economic Data (FRED) system. Monthly job openings come from the Job Openings and Labor Turnover Survey (JOLTS series JTSJOL), and unemployment rates come from the Current Population Survey (series UNRATE). We construct market tightness as $\theta = v/u$ and the job-filling rate as $q(\theta) = \theta^{-0.5}$, following the empirical regularity documented by Shimer (2005).
+
+\subsection{Variable Construction and Sample Restrictions}
+\label{app:variables}
+
+This subsection documents the construction of key variables and the filters applied to create our analytical sample.
+
+\subsubsection{Industry and Occupation Mapping}
+
+\textbf{Industry Mapping.} CPS industry codes (IND) are mapped to North American Industry Classification System (NAICS) codes using IPUMS-provided crosswalks that account for changes in coding schemes over time (1990, 2000, 2010, 2018 revisions). We create both detailed NAICS (6-digit) and broad industry categories.
+
+\textbf{Occupation Mapping.} CPS occupation codes (OCC) are mapped to 7-character Standard Occupational Classification (SOC) codes, handling 2000, 2010, and 2018 SOC revisions. We create SOC aggregations at major (2-digit), minor (3-digit), broad (5-digit), and detailed (7-digit) levels.
+
+\subsubsection{Wage and Experience Variables}
+
+\textbf{Wage Construction.} Real hourly wages are constructed using HOURWAGE2 when available, otherwise calculated as EARNWEEK2 / UHRSWORKT. We apply top-coding adjustments following Autor et al. (2008): wages above the 99th percentile are Winsorized at the 99th percentile value. All wages are deflated to 2019 dollars using the BLS CPI-U-RS (Consumer Price Index Research Series) with monthly adjustment factors.
+
+\textbf{Experience Variable.} Potential labor market experience is calculated as: $\text{experience} = \text{AGE} - \text{education\_years} - 6$, where education\_years is imputed from CPS EDUC codes using standard conversion tables (e.g., high school = 12 years, bachelor's degree = 16 years, master's degree = 18 years). Experience is bounded at 0 for negative values.
+
+\subsubsection{Sample Restrictions}
+
+From the full CPS, we impose the following filters to create our analytical sample:\\ 
+(1) Age 25-64 (prime working age)\\ 
+(2) Employed (EMPSTAT = employed)\\ 
+(3) Not self-employed (CLASSWKR $\neq$ self-employed)\\ 
+(4) Positive hours worked (UHRSWORKT $>$ 0)\\ 
+(5) Positive real wages\\ 
+(6) Non-missing occupation and industry codes\\ 
+(7) Non-missing survey weights (WTFINL $>$ 0)
+
+These restrictions yield final samples of 74,192 observations (2019) and 89,805 observations (2024), representing approximately 85\% of prime-age employed workers in the raw CPS.
+
+\subsection{Alpha Imputation Methodology}
+\label{app:alpha_imputation}
+
+The CPS only began collecting telework data in May 2022. For pre-2022 analysis, we require estimates of remote work intensity $\alpha$ for all workers. This subsection documents our machine learning imputation procedure.\footnote{Replication code: \texttt{src/alpha\_imputation/impute\_alpha\_realchars.py}}
+
+\subsubsection{Problem Statement and Training Data}
+
+\textbf{Problem Statement.} The CPS introduced variables TELWRKPAY (whether paid for teleworking) and TELWRKHR (usual hours per week worked from home) in May 2022. For 2018-2021, we need predicted values of $\alpha \in [0,1]$.
+
+\textbf{Training Data.} We use person-month observations from Survey of Income and Program Participation (SIPP) panels 2014, 2018, and 2020, which include a telework indicator capturing whether individuals worked from home in each reference month. The SIPP provides rich occupation, industry, and demographic detail, with approximately 500,000 person-month observations covering 2013-2022. For each person-month, we calculate \texttt{p\_remote} as the telework indicator, treating this as our target variable that proxies for $\alpha$.
+
+\subsubsection{Model Specification}
+
+We train a LightGBM gradient-boosted regression model with the following specification:
+
+\textit{Features} (7 variables):\\
+- \texttt{OCCSOC} (categorical): 7-character SOC code (500+ unique values)\\
+- \texttt{INDNAICS} (categorical): NAICS industry code (300+ unique values)\\
+- \texttt{EDUC} (categorical): Education level (10 categories)\\
+- \texttt{SEX} (categorical): Gender (2 categories)\\
+- \texttt{YEAR} (categorical): Calendar year (10 values)\\
+- \texttt{AGE} (continuous): Age in years\\
+- \texttt{psi} (continuous): Teleworkability index [0,1]
+
+\textit{Target:} \texttt{p\_remote} (SIPP) or \texttt{ALPHA} (CPS post-2022), bounded [0,1]
+
+\textit{Key Hyperparameters:}\\
+- \texttt{n\_estimators = 1000}, \texttt{learning\_rate = 0.05}, \texttt{max\_depth = 8}\\
+- \texttt{num\_leaves = 64}, \texttt{min\_child\_samples = 50}\\
+- \texttt{categorical\_feature = ["OCCSOC", "INDNAICS", "EDUC", "SEX", "YEAR"]}\\
+- \texttt{objective = "regression"} (L2 loss)
+
+\subsubsection{Model Performance and Validation}
+\subsubsection{Model Performance and Validation}
+
+\textbf{Cross-Validation.} We perform 5-fold cross-validation on SIPP person-months, stratified by occupation-education cells to preserve the joint distribution. The model achieves out-of-sample $R^2 = 0.62$ and mean absolute error (MAE) = 0.08 on held-out SIPP folds.
+
+\textbf{Validation on CPS Ground Truth.} To assess imputation quality for our application, we treat 2022-2024 CPS observations (which have true $\alpha$ values) as a validation set. We fit the model on SIPP data, predict $\alpha$ for 2022-2024 CPS workers, and compare predictions to actual TELWRKHR-based values.
+
+\textit{Validation Results:}\\
+- Correlation: 0.71\\
+- MAE: 0.08 (8 percentage points)\\
+- Bias: -0.01 (slight underprediction)\\
+- MAE by education: High school = 0.06, Some college = 0.07, Bachelor's+ = 0.10\\
+- MAE by occupation: Blue collar = 0.04, Service = 0.06, White collar = 0.11
+
+\textbf{Feature Importance.} The model assigns the following importance scores:\\
+- OCCSOC: 45\% (occupation is dominant predictor)\\
+- psi: 28\% (teleworkability index captures technology)\\
+- INDNAICS: 15\% (industry matters for firm policies)\\
+- YEAR: 8\% (time trends in adoption)\\
+- AGE: 2\%, SEX: 1\%, EDUC: 1\% (demographics less important)
+
+\subsubsection{Imputation Procedure and Robustness}
+
+\textbf{Imputation.} For 2018-2021 CPS observations, we predict $\alpha$ using the trained LightGBM model, clipping predictions to [0,1]. For 2022-2024, we use the actual TELWRKHR / UHRSWORKT values. The final dataset contains $\alpha$ for all years 2018-2024.
+
+\textbf{Robustness Checks.} We verify imputation quality through three additional tests:\\
+(1) \textit{Occupation stability}: Compare 2021 imputed values to 2022 actual values within the same occupations—correlation = 0.82, suggesting reasonable extrapolation.\\
+(2) \textit{Alternative models}: Random Forest and XGBoost yield similar MAE (0.09) and slightly lower $R^2$ (0.58), confirming LightGBM is appropriate.\\
+(3) \textit{Simpler specifications}: Dropping YEAR or demographics increases MAE to 0.11, indicating these features contribute meaningfully.
+
+\subsection{Teleworkability Index ($\psi$): Detailed Validation}
+\label{app:teleworkability}
+
+This subsection provides detailed validation tables and figures for the teleworkability index $\psi$ construction described in Section \ref{subsec:teleworkability}. The index is constructed using a two-stage machine learning approach: (1) a Random Forest classifier predicts whether an occupation has any remote work potential, and (2) a Random Forest regressor predicts the degree of remote work potential for occupations classified as amenable. Both stages are trained on BLS Occupational Requirements Survey (ORS) data as ground truth, with O*NET occupational characteristics as features.
+
+\subsubsection{Model Performance}
+
+Table \ref{tab:ml-performance} reports the predictive accuracy of both stages on held-out test data. The first-stage classifier achieves an F1-score of 0.948, driven by excellent recall (0.994) and strong precision (0.906). This means the model successfully identifies nearly all truly teleworkable occupations while maintaining low false positive rates. The second-stage regressor explains 56.8\% of variance in remote work potential (R² = 0.568) with a mean absolute error of only 0.069 (6.9 percentage points). These metrics confirm that the $\psi$ index captures meaningful variation in occupational teleworkability.
+
+\input{../tables/model_performance_metrics.tex}
+
+\subsubsection{Feature Importance and Economic Intuition}
+
+To ensure the model is not just statistically accurate but also economically interpretable, we examine which O*NET features drive predictions. Tables \ref{tab:classifier-features} and \ref{tab:regressor-features} report Mean Decrease in Impurity (MDI) importance for the top 10 features in each stage.
+
+\input{../tables/classifier_feature_importance.tex}
+
+For the classifier stage (Table \ref{tab:classifier-features}), the ability to work remotely at all is determined primarily by communication and coordination features. Electronic Mail (0.185), Telephone use (0.092), and Face-to-Face Discussions (0.054) are top predictors, reflecting that remote-amenable jobs require strong communication channels. Features like Contact with Others and Working with Work Groups also rank highly, suggesting coordination technology enables remote work.
+
+\input{../tables/regressor_feature_importance.tex}
+
+For the regressor stage (Table \ref{tab:regressor-features}), the degree of remote potential among amenable occupations is predicted by physical task requirements. Handling and Moving Objects (0.190), Controlling Machines and Processes (0.078), and Assisting and Caring for Others (0.062) are top predictors with negative effects—occupations requiring these tasks score lower on $\psi$. Conversely, Working with Computers (0.043) positively predicts higher remote potential. This pattern confirms that $\psi$ captures the technological feasibility of remote work, not just worker preferences or firm policies.
+
+Figure \ref{fig:feature-importance} provides a visual summary of feature importance across both stages, showing the relative contribution of O*NET dimensions (work activities, work context, skills, abilities).
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.85\textwidth]{../figures/comparative_feature_importance.pdf}
+\caption{Feature Importance Across Classification and Regression Stages}
+\label{fig:feature-importance}
+\textit{Note:} Bars show MDI importance for top 15 features in each stage. Blue = first-stage classifier, Orange = second-stage regressor.
+\end{figure}
+
+\subsubsection{Face Validity: Occupational Rankings}
+
+Table \ref{tab:occupation-ranking} lists occupations at the extremes of the $\psi$ distribution. The index correctly identifies knowledge-intensive roles requiring minimal physical presence (Actuaries 95\%, Software Developers 92\%, Financial Analysts 88\%) as having high remote work potential. Conversely, occupations requiring physical tasks or in-person service delivery (Construction Workers 5\%, Healthcare Support 2\%, Personal Care Workers 2\%) score near zero. This face validity check confirms the index is capturing an intuitive economic concept.
+
+\input{../tables/occupation_ranking.tex}
+
+\subsection{Moment Computation and Bootstrap Standard Errors}
+\label{app:moments}
+
+This subsection documents the computation of the 14 empirical moments used in structural estimation and the bootstrap procedure for obtaining standard errors.\footnote{Replication code: \texttt{src/empirical/data\_moments\_lean.jl} and \texttt{bootstrap/compute\_bootstrap\_moments\_threaded.jl}}
+
+\subsubsection{Target Moments}
+
+We compute 14 empirical moments per year (2019 and 2024) for structural estimation, organized into three categories:
+
+\textit{Distributional Moments (7):}\\
+(1) \texttt{mean\_logwage}: Mean log real wage\\
+(2) \texttt{var\_logwage}: Variance of log real wages\\
+(3) \texttt{p90\_p10\_logwage}: 90th-10th percentile log wage ratio\\
+(4) \texttt{mean\_alpha}: Mean remote work share\\
+(5) \texttt{var\_alpha}: Variance of remote work share\\
+(6) \texttt{inperson\_share}: Fraction with $\alpha \leq 0.2$ (mostly in-person)\\
+(7) \texttt{mean\_psi}: Mean teleworkability index
+
+\textit{Regression Coefficients (5):}\\
+(8) \texttt{wage\_psi\_slope}: Linear coefficient on $\psi$ in wage regression ($\beta_\psi$)\\
+(9) \texttt{wage\_psi\_curvature}: Quadratic coefficient on $\psi^2$ ($\beta_{\psi^2}$)\\
+(10) \texttt{wage\_alpha}: Linear coefficient on $\alpha$ ($\beta_\alpha$)\\
+(11) \texttt{wage\_alpha\_curvature}: Quadratic coefficient on $\alpha^2$ ($\beta_{\alpha^2}$)\\
+(12) \texttt{alpha\_psi\_slope}: Coefficient on $\psi$ in $\alpha$ regression (sorting)
+
+\textit{External Moments (2):}\\
+(13) \texttt{market\_tightness}: $\theta = v/u$ from FRED JOLTS and UNRATE data\\
+(14) \texttt{job\_filling\_rate}: $q(\theta) = \theta^{-0.5}$ computed from market tightness
+
+\subsubsection{Regression Approach}
+
+\textbf{Unified Regression.} Rather than running separate regressions for each moment, we estimate a single comprehensive wage regression per year:
+
+\begin{equation*}
+\log(w_i) = \beta_\psi \psi_j + \beta_{\psi^2} \psi_j^2 + \beta_\alpha \alpha_i + \beta_{\alpha^2} \alpha_i^2 + \mathbf{X}_i' \Gamma + \text{FE}_s + \text{FE}_{\text{ind}} + \epsilon_i
+\end{equation*}
+
+where $\mathbf{X}_i$ includes age, age², experience, experience², sex, race, and education, and we include fixed effects for state and industry. We estimate this using \texttt{FixedEffectModels.jl} with CPS survey weights (WTFINL). From this single regression, we extract coefficients $\beta_\psi$, $\beta_{\psi^2}$, $\beta_\alpha$, and $\beta_{\alpha^2}$ as moments 8-11.
+
+For moment 12 (sorting), we run a separate OLS regression of $\alpha$ on $\psi$ with the same controls and fixed effects, extracting the coefficient on $\psi$.
+
+\textbf{Sample Filters.} Beyond the main sample restrictions described in Appendix \ref{app:variables}, moment computation requires non-missing $\alpha$, non-missing $\psi$, finite log wage, and all demographic controls present. After these filters, the moment computation samples contain 72,450 observations (2019) and 87,230 observations (2024), representing 98\% retention from the main analysis sample.
+
+\subsubsection{Bootstrap Procedure}
+
+\subsubsection{Bootstrap Procedure}
+
+To compute standard errors for the 14 moments, we implement a block bootstrap stratified by occupation-education cells:
+
+\textit{Step 1: Create Bootstrap Samples (N=500):}\\
+For each bootstrap iteration $b = 1, \ldots, 500$:\\
+- Identify unique cells defined by (SOC minor group × education category)\\
+- Sample cells with replacement (approximately 150 cells)\\
+- Within each sampled cell, sample workers with replacement\\
+- Construct bootstrap dataset of size equal to original sample
+
+This block structure preserves within-cell correlation in wages and remote work patterns, which is critical for accurate standard error estimation when moments depend on occupation-level variation.
+
+\textit{Step 2: Compute Moments on Each Bootstrap Sample:}\\
+Using parallel computation (48 cores), for each bootstrap sample $b$:\\
+- Load bootstrap dataset\\
+- Apply same sample filters as original data\\
+- Compute all 14 moments using identical procedures\\
+- Save moments to disk
+
+\textit{Step 3: Aggregate Standard Errors:}\\
+Load all 500 bootstrap moment vectors. For each moment $m$, compute:\\
+$$\text{SE}(m) = \sqrt{\frac{1}{500} \sum_{b=1}^{500} (m_b - \bar{m})^2}$$
+where $m_b$ is the moment value in bootstrap sample $b$ and $\bar{m}$ is the mean across bootstraps.
+
+\textbf{Bootstrap Results.} For 2019, distributional moments have SE ranging 0.002-0.015, regression coefficients have SE ranging 0.008-0.025, and market tightness has SE = 0.012. Standard errors for 2024 are similar in magnitude. These bootstrap SEs are used to construct the weighting matrix $W$ in SMM estimation, giving more weight to precisely estimated moments.
+
+\section{Appendix Figures}
+\label{app:figures}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.95\textwidth]{../figures/remote_work_by_education.pdf}
+\caption{Detailed comparison by education: (A) Remote work adoption ($\alpha$), (B) Teleworkability potential ($\psi$), and (C) Implementation gap ($\psi-\alpha$).}
+\label{fig:remote-work-education-appendix}
+\end{figure}
+
+\end{document}

@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+title: 'Why Remote Work Stuck: A Structural Analysis of Remote Work Persistence'
+message: >-
+  If you use this software or data, please cite it using the
+  metadata from this file.
+type: software
+authors:
+  - given-names: Mitchell
+    family-names: Valdes-Bobes
+    affiliation: University of Wisconsin-Madison
+    orcid: 'https://orcid.org/0000-0000-0000-0000'
+repository-code: 'https://github.com/[username]/why_remote_work_stuck'
+abstract: >-
+  This repository contains code and processed data for "Why Remote Work Stuck",
+  a structural analysis of remote work persistence using a search-and-matching
+  model with worker and job heterogeneity. The project includes large-scale
+  data processing (73GB), statistical matching across datasets, structural model
+  estimation via genetic algorithm, and counterfactual decomposition analysis.
+keywords:
+  - remote work
+  - structural estimation
+  - search and matching
+  - labor economics
+  - simulated method of moments
+  - genetic algorithm
+license: MIT
+version: 1.0.0
+date-released: '2025-11-02'

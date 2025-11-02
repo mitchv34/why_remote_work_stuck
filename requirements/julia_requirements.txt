@@ -1,0 +1,35 @@
+# Julia Requirements for Empirical Analysis
+# Install packages in Julia REPL with:
+# using Pkg
+# Pkg.add("PackageName")
+
+# Core data handling
+DataFrames
+CSV
+Arrow        # For feather format
+Tables
+
+# Statistics
+Statistics
+StatsBase
+Distributions
+LinearAlgebra
+
+# Regression analysis
+FixedEffectModels
+GLM
+
+# Utilities
+YAML
+Printf
+Dates
+Random
+
+# Data manipulation
+CategoricalArrays
+Chain
+DataFramesMeta
+
+# Optional: Plotting
+Plots
+StatsPlots

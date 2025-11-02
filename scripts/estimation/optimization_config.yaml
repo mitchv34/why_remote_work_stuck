@@ -1,0 +1,235 @@
+GlobalSearchConfig:
+  n_samples: 48000
+  output:
+    results_dir: "results"
+    detailed_logging: true
+    save_all_results: true
+    checkpoint_frequency: 1000
+  algorithm: "genetic_algorithm"
+  search_options:
+    # Increased mutation rate for renewed 2019 exploration (was 0.1)
+    mutation_rate: 0.2
+    tournament_size: 5
+    # Slightly larger mutation step (was 0.05)
+    mutation_scale: 0.08
+    auto_bound_expansion:
+      global_lower_caps:
+        # OLD μ removed (Fréchet)
+        μ_z: -5.0  # LogNormal location (can be negative)
+        σ_z: 0.01  # LogNormal scale (must be positive)
+        bₕ: 0.01
+        κ₀: 0.1
+        ϕ: 1.0e-6
+        ψ₀: 1.0e-6
+        ν: 1.0e-6
+        χ: -1.0
+        ρ: -5.0
+        A₁: -100.0
+        aₕ: 0.01
+      population_edge_share: 0.15
+      min_generations: 15
+      max_expansions_per_param: 5
+      enabled: false
+      expansion_factor: 1.5
+      global_upper_caps:
+        # OLD μ removed (Fréchet)
+        A₀: 100.0
+        μ_z: 5.0  # LogNormal location
+        σ_z: 3.0  # LogNormal scale
+        bₕ: 20.0
+        κ₀: 7000.0
+        ϕ: 10.0
+        ψ₀: 50.0
+        ν: 10.0
+        χ: 0.0
+        ρ: 0.99999
+        A₁: 100.0
+        aₕ: 20.0
+      edge_fraction: 0.02
+    early_stopping:
+      patience: 30
+      mode: "relative"
+      min_improvement: 1.0e-5
+      enabled: true
+      warmup_generations: 25
+    n_generations: 100  # Test run: 100 generations
+    population_size: 512
+    crossover_rate: 0.85
+    elite_fraction: 0.05
+  performance:
+    memory_monitoring: true
+    timing_diagnostics: true
+    convergence_tracking: true
+  valid_objectives_csv_template: "results/ga_2024_{job_id}_valid_objectives.csv"
+target_year: 2019
+OptimizationParameters:
+  names:
+    - "aₕ"
+    - "bₕ"
+    - "κ₀"
+    - "A₁"  # ENABLED: Production sensitivity to skill (for wage dispersion)
+    - "μ_z"  # NEW: LogNormal location parameter (replaces c₀)
+    - "σ_z"  # NEW: LogNormal scale parameter
+    - "χ"
+    - "ν"
+    - "ψ₀"
+    - "ϕ"
+    - "ρ"
+  bounds:
+    μ_z:  # No transformation (raw = economic scale) - EXPANDED to allow positive preferences
+      - -2.0  # Moderate dislike for remote work
+      - 5.0   # Strong preference for remote work
+    σ_z:  # exp(raw), LogNormal dispersion parameter - EXPANDED for more heterogeneity
+      - -2.0  # exp(-2) ≈ 0.135 (low dispersion)
+      - 1.5   # exp(1.5) ≈ 4.48 (high dispersion)
+
+    aₕ:   # exp(raw), so raw in [-3, 3] => aₕ ∈ (0.05, ~20)
+      - 0.0
+      - 2.0
+
+    bₕ:   # exp(raw + aₕ_raw), so depends on aₕ. Raw in [-3, 3] lets it scale with aₕ
+      - 0.0
+      - 0.5
+
+    κ₀:   # stays in econ scale, give wide range
+      - 0.1
+      - 3000.0
+
+    ϕ:    # exp(raw), raw in [-6, 4] => ϕ ∈ (0.002, ~55)
+      - -2.3
+      - 1.0
+
+    ψ₀:   # exp(raw) - EXPANDED to allow higher baseline teleworkability
+      - -2.3  # exp(-2.3) ≈ 0.10 (very low teleworkability)
+      -  1.5  # exp(1.5) ≈ 4.48 (high teleworkability)
+
+    ν:   # exp(raw), raw in [-2, 0.5] => ν ∈ (0.135, ~1.65) - RESTRICTED lower bound for moment fit
+      - -2.0
+      - 0.5
+
+    χ:    # econ scale, negative for concavity, bounded to keep exponent (1+h·χ) positive
+      - -1.0
+      - 0.0
+
+    ρ:    # 1 - exp(raw)
+      - -5.1
+      - 2.0
+
+    A₁:   # econ scale, production sensitivity to skill - CONSTRAINED for wage_alpha fit
+      - 0.1    # Minimum productivity sensitivity
+      - 15.0   # Reduced from 50.0 to force α to matter more for wages
+
+LocalSearchConfig:
+  parameters:
+    names:
+      - "aₕ"
+      - "bₕ"
+      - "μ_z"  # LogNormal location
+      - "σ_z"  # LogNormal scale
+      - "χ"
+      - "ν"
+      - "ψ₀"
+      - "ϕ"
+      - "κ₀"
+      - "A₁"
+      - "ρ"
+  NelderMead:
+    max_iterations: 10
+    progress_report_frequency: 1
+    tolerance: 1.0e-12
+  ensemble:
+    n_trajectories: 20  # Increased for 96-core machine
+  output:
+    results_dir: "results/local_optimization"
+    summary_template: "local_optimizer_job{job_id}_summary.json"
+    save_detailed_results: true
+    save_convergence_plots: true
+    cleanup_intermediate: false
+    plot_template: "local_optimizer_job{job_id}_convergence.png"
+    detailed_template: "local_optimizer_job{job_id}_detailed.csv"
+  performance:
+    progress_reporting: true
+    memory_monitoring: true
+    timing_diagnostics: true
+    progress_frequency: 50
+    checkpoint_frequency: 100
+  selected_algorithm: "NelderMead"
+  BOBYQA:
+    max_iterations: 100
+    rhobeg: 0.2
+    rhoend: 1.0e-8
+
+ModelSolverOptions:
+  # PERFORMANCE: Relaxed tolerance (1.5x speedup, GA needs relative not absolute precision)
+  tol: 1.0e-4  # Solver convergence tolerance (was 1.0e-6)
+  print_freq: 100
+  lambda_u_init: 0.5
+  max_iter: 250000
+  verbose: false
+  initial_S: ~
+  lambda_S_init: 0.1
+
+TargetMoments:
+  # UPDATED PATHS: Now using local bootstrap moments (migrated from parent directory)
+  weighting_matrix: "results/bootstrap_moments/bootstrap_moment_std_inv_{target_year}.csv"
+  # weighting_matrix: "identity"  # Use identity matrix for equal weighting
+  method: "simulation"
+  data_file: "results/bootstrap_moments/bootstrap_data_moments_{target_year}.yaml"
+  simulated_data: "data/processed/simulation_scaffolding_{target_year}.feather"
+  moments_to_use:
+    # External moments (1)
+    - "job_filling_rate"
+    # Note: market_tightness excluded (model endogenous)
+    # Distributional moments (7)
+    - "mean_logwage"
+    - "var_logwage"
+    - "p90_p10_logwage"
+    - "mean_alpha"
+    - "var_alpha"
+    - "inperson_share"
+    - "mean_psi"
+    # Wage regression moments (6)
+    # - "wage_h_slope"
+    # - "wage_h_curvature"
+    - "wage_psi_slope"
+    - "wage_psi_curvature"
+    - "wage_alpha"
+    - "wage_alpha_curvature"
+    # Sorting pattern moments (3)
+    - "alpha_psi_slope"
+    # - "alpha_h_slope"
+    # - "alpha_psi_h_ratio"
+ModelParameters:
+  aₕ: 4.0
+  γ₁: 0.7668
+  # OLD μ removed (Fréchet shape parameter)
+  b: 0.4  # CHANGED: Reduced from 5.0 to 0.4 (calibrated home production value)
+  A₀: 0.0
+  # c₀ removed - replaced with μ_z in LogNormal model
+  μ_z: 0.0  # NEW: LogNormal location (neutral starting point)
+  σ_z: 0.3  # NEW: LogNormal scale (moderate dispersion)
+  δ: 0.011
+  κ₁: 1.0
+  bₕ: 2.434067697981058
+  γ₀: 1.0
+  κ₀: 955.8432411906274
+  ϕ: 1.5
+  ψ₀: 0.58
+  ν: 1.5
+  χ: -0.5
+  ξ: 0.2
+  ρ: 0.5
+  β: 0.996
+  # A₁: 18.75
+  A₁: 1.0
+ModelGrids:
+  ψ_weight: "wtfinl"
+  h_min: 0.01
+  # UPDATED PATH: Now using local psi distribution data
+  ψ_data: "data/processed/psi_distribution_{target_year}.csv"
+  ψ_max: 1.0
+  ψ_column: "psi"
+  n_h: 101
+  h_max: 1.0
+  n_ψ: 100
+  ψ_min: 0.0

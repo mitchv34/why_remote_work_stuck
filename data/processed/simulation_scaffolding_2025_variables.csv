@@ -1,0 +1,13 @@
+position,name,type,isnumeric,format,vallab,varlab
+1,year,int,1,%8.0g,,YEAR
+2,experience,float,1,%9.0g,,
+3,experience_sq,float,1,%9.0g,,
+4,industry,long,1,%33.0g,industry,
+5,occupation,long,1,%8.0g,occupation,OCCSOC_broad
+6,educ,str12,0,%12s,,
+7,sex,str6,0,%9s,,
+8,race,str5,0,%9s,,
+9,u_psi,float,1,%9.0g,,
+10,u_h,float,1,%9.0g,,
+11,u_alpha,float,1,%9.0g,,
+12,sim_id,float,1,%9.0g,,

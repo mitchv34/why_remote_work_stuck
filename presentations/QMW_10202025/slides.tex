@@ -1,0 +1,1964 @@
+\documentclass[notes,11pt, aspectratio=169]{beamer}
+
+% Use SimplePlus theme
+\usetheme{SimplePlus}
+
+\usepackage{pgfpages}
+% These slides also contain speaker notes. You can print just the slides,
+% just the notes, or both, depending on the setting below. Comment out the want
+% you want.
+\setbeameroption{hide notes} % Only slide
+%\setbeameroption{show only notes} % Only notes
+%\setbeameroption{show notes on second screen=right} % Both
+
+\usepackage{helvet}
+% \usepackage[default]{lato}
+\usepackage{array}
+
+
+\usepackage{tikz}
+\usepackage{verbatim}
+\setbeamertemplate{note page}{\pagecolor{yellow!5}\insertnote}
+\usetikzlibrary{positioning}
+\usetikzlibrary{snakes}
+\usetikzlibrary{calc}
+\usetikzlibrary{arrows}
+\usetikzlibrary{decorations.markings}
+\usetikzlibrary{shapes.misc}
+\usetikzlibrary{matrix,shapes,arrows,fit}
+\usetikzlibrary{tikzmark}  % Commented out - package not available
+\usepackage{amsmath}
+\usepackage{mathpazo}
+\usepackage{tikzmark}
+\usepackage{hyperref}
+\usepackage{lipsum}
+\usepackage{multimedia}
+\usepackage{graphicx}
+\usepackage{multirow}
+\usepackage{graphicx}
+\usepackage{dcolumn}
+% \PassOptionsToPackage{table}{xcolor}
+% \usepackage[table]{xcolor}
+% \usepackage{bbm}  % Commented out - package not available
+\newcolumntype{d}[0]{D{.}{.}{5}}
+
+\usepackage{changepage}
+% \usepackage{appendixnumberbeamer}  % Commented out - package not available
+\newcommand{\beginbackup}{
+   \newcounter{framenumbervorappendix}
+   \setcounter{framenumbervorappendix}{\value{framenumber}}
+   \setbeamertemplate{footline}
+   {
+     \leavevmode%
+     \hline
+     \box{%
+       \begin{beamercolorbox}[wd=\paperwidth,ht=2.25ex,dp=1ex,right]{footlinecolor}%
+%         \insertframenumber  \hspace*{2ex} 
+       \end{beamercolorbox}}%
+     \vskip0pt%
+   }
+ }
+\newcommand{\backupend}{
+   \addtocounter{framenumbervorappendix}{-\value{framenumber}}
+   \addtocounter{framenumber}{\value{framenumbervorappendix}} 
+}
+
+
+\usepackage{graphicx}
+\usepackage[space]{grffile}
+\usepackage{booktabs}
+
+% These are my colors -- there are many like them, but these ones are mine.
+\definecolor{blue}{RGB}{0,114,178}
+\definecolor{red}{RGB}{213,94,0}
+\definecolor{yellow}{RGB}{240,228,66}
+\definecolor{green}{RGB}{0,158,115}
+
+\hypersetup{
+  colorlinks=false,
+  linkbordercolor = {white},
+  linkcolor = {blue}
+}
+
+
+%% I use a beige off white for my background
+\definecolor{MyBackground}{RGB}{255,253,218}
+
+%% Uncomment this if you want to change the background color to something else
+%\setbeamercolor{background canvas}{bg=MyBackground}
+
+%% Change the bg color to adjust your transition slide background color!
+\newenvironment{transitionframe}{
+  \setbeamercolor{background canvas}{bg=yellow}
+  \begin{frame}}{
+    \end{frame}
+}% --- Hyperlink Button Style ---
+% This creates a clickable button that links to a labeled frame
+\newcommand<>{\appendixbutton}[2]{%
+  \begin{beamercolorbox}[rounded=true,shadow=true,wd=3.5cm,center,#1]{button}%
+    \hyperlink{#2}{\beamerbutton{#1#2}}%
+  \end{beamercolorbox}%
+}
+\newcommand{\highlight}[1]{\textcolor{blue!80!black}{#1}}
+
+% Comment out theme customizations - let SimplePlus handle these
+% \setbeamercolor{frametitle}{fg=blue}
+% \setbeamercolor{title}{fg=black}
+% \setbeamertemplate{footline}[frame number]
+% \setbeamertemplate{navigation symbols}{} 
+% \setbeamertemplate{itemize items}{-}
+% \setbeamercolor{itemize item}{fg=blue}
+% \setbeamercolor{itemize subitem}{fg=blue}
+% \setbeamercolor{enumerate item}{fg=blue}
+% \setbeamercolor{enumerate subitem}{fg=blue}
+% \setbeamercolor{button}{bg=MyBackground,fg=blue,}
+
+% \setbeamersize{text margin left=1em,text margin right=1em} 
+
+\newenvironment{wideitemize}{\itemize\addtolength{\itemsep}{5pt}}{\enditemize}
+
+\title[]{Why Remote Work Stuck}
+\author[Valdes-Bobes \& Lukianova]{Mitchell Valdes-Bobes \and Anna Lukianova}
+\date{\today}
+
+
+\begin{document}
+
+% Title Slide
+\begin{frame}
+\maketitle
+%   \centering \small The views expressed are those of the author and do not necessarily reflect the position of any affiliated institution.
+\end{frame}
+
+\begin{frame}{Motivation: The Remote Work Puzzle}
+    \begin{wideitemize}
+        \item<1-> Remote work \textbf{doubled} after COVID-19
+        \begin{itemize}
+            \item Remote workers: \textbf{12\%} (2019) → \textbf{22\%} (2024)
+            \item Remote working days: \textbf{7\%} → \textbf{16\%}
+        \end{itemize}
+        
+        \vspace{1em}
+
+        \item<2-> Both technology and preferences shifted:
+        \begin{itemize}
+            \item  Zoom daily meeting: $10M$ in 2019 $\to$ $300M$ in 2020 ($\uparrow 2,900\%$). 
+            \item Workers willing to accept \textbf{8-25\%} wage cuts for work from home (WFH).
+            \begin{itemize}
+            \item \textcolor{blue}{(Barrero et al., 2023, Cullen et al., 2025)}
+            \end{itemize}
+        \end{itemize}
+        
+        \vspace{1em}
+
+        \item<3-> Despite being a valued amenity, remote jobs are associated with \textbf{higher wages}
+    \end{wideitemize}
+\end{frame}
+
+% \note{
+%     "Let me start by motivating why we care about this question."
+    
+%     (CLICK) "Remote work has undergone a dramatic transformation. Before the pandemic, only 7\% of workers engaged in any remote work. Today, that number has more than doubled to 16\%. This is not just a temporary blip—it's a persistent structural change in how we work."
+    
+%     (CLICK) "Now, here's what's really interesting: the technology to enable remote work already existed before the pandemic. Collaboration tools, video conferencing, cloud computing—all of this was available. And workers have always valued flexibility highly, as surveys show people willing to take substantial wage cuts for remote options."
+    
+%     (CLICK) "So what changed? The pandemic forced a massive natural experiment where both firms and workers had to actually adopt and learn these technologies at scale. The question is: was the binding constraint worker preferences, or was it the feasibility and productivity of remote work enabled by technology?"
+% }
+
+\begin{frame}{What Drove the Post-Pandemic Rise of Remote Work?}
+    % \begin{block}{Research Question}
+      \Large
+    %   \textbf{What Drove the Post-Pandemic Rise of Remote Work?}
+    % \end{block}
+    \vspace{0.6cm}
+    \normalsize
+    \begin{itemize}
+            \item \textcolor{blue}{\textbf{Technology:}} 
+            Remote work became \textit{more productive}
+            
+            \vspace{0.8cm}
+            
+            \item \textcolor{red}{\textbf{Preference:}} 
+            Workers’ \textit{valuation of flexibility increased}
+        \end{itemize}
+    
+    \pause
+    \vspace{1.5cm}
+
+    \textit{We build a structural model to decompose their contributions and explain wage patterns.}
+\end{frame}
+
+
+% \note{Start immediately with the core question. Keep it simple and high-level. The colors introduce the two main forces you will be analyzing throughout the talk.}
+
+% \begin{frame}{The Surge in Remote Work is Large and Persistent}
+%     \begin{center}
+%         % Placeholder for your time-series plot
+%         \color{gray!40}\rule{0.8\textwidth}{0.7\textheight}
+%         \vspace{-0.7\textheight}
+%         \color{black}\Huge Figure Here:
+%         \vspace{0.5cm}
+        
+%         \Large Time-series plot of aggregate remote workdays (e.g., WFH Research data)
+%     \end{center}
+% \end{frame}
+% \note{This is your visual hook. The audience should immediately see the phenomenon you are trying to explain. The title makes the point of the graph for them.}
+
+
+\begin{frame}{What We Do}
+    \begin{wideitemize}
+        \item<1-> Build a \textbf{continuous teleworkability index}
+        \begin{itemize}
+            \item Moves beyond binary classifications
+            \item Assign a score to every occupation.
+        \end{itemize}
+        
+        \vspace{0.8em}
+        
+        \item<2-> Estimate a \textbf{search and matching model} with:
+        \begin{itemize}
+            \item Workers and firms jointly choose remote intensity
+            \item Heterogeneity in skills, preferences, and productivity
+        \end{itemize}
+        
+        \vspace{0.8em}
+        
+        \item<3-> \textbf{Quantitatively decompose} preference vs. technology channels
+    \end{wideitemize}
+\end{frame}
+% \note{Clearly and concisely state your three main contributions. What is new about your paper? The data, the model, and the final exercise.}
+
+\begin{frame}{What We Find: Preference Shifts Play a Slightly Larger Role}
+    \begin{wideitemize}
+        \item<1-> The rise in remote work reflects \textbf{both stronger preferences and improved remote productivity.}
+        
+        \item<2-> \textbf{\textcolor{red}{Preference shifts}} account for roughly \textbf{57\%} of the expansion.
+        
+        \item<3-> \textbf{\textcolor{blue}{Technology improvements}} explain about \textbf{~33\%}.
+        
+     \item<4-> The remaining \textbf{10\%} is explained by \textbf{changes in skill returns and the skill distribution} across workers.
+     
+     % \item<5-> \textit{→ Workers had always valued flexibility, but post-pandemic technology helped convert that valuation into sustained remote work.}
+        
+    \end{wideitemize}
+\end{frame}
+
+% \begin{frame}{What We Find:}
+%     \frametitle{What we Find: The effect of preferences dominates}
+%     \begin{wideitemize}
+%         \item<1-> The shift is \textbf{\textcolor{red}{driven by technological improvements}}.
+        
+%         \item<2-> Our counterfactuals show the technology change explains \textbf{\textcolor{blue}{$\sim 33\%$}} of the rise in remote work.
+        
+%         \item<3-> Then change in worker preferences explain  \textbf{\textcolor{red}{$\sim57\%$}}—workers always valued flexibility, but technology finally made it feasible.
+        
+%         \item<4-> Interaction effects between technology and other factors account for the remaining \textbf{29\%}.
+%     \end{wideitemize}
+% \end{frame}
+
+
+% \note{Give the audience the main takeaway immediately. The key insight is that workers always wanted remote work (hence the high WTP we see in surveys), but technological improvements and adoption were the binding constraint that the pandemic finally relaxed.}
+
+\begin{frame}{Literature} 
+    \fontsize{10}{11}\selectfont
+    \textbf{I. Teleworkability Measurement}%\\[0.5em]
+    \begin{itemize}
+        \item Dingel and Neiman (2020), Mongey, Pilossoph and Weinberg (2021)
+    %     % Construct teleworkability indices using occupation tasks and requirements based on ad hoc feature selection.\\[0.3em]
+        % \begin{itemize}
+            \item \textcolor{blue}{\textbf{Contribution:}} We build a \textbf{continuous measure of occupational "teleworkability"} expand binary classification to a continuos index.
+        % \end{itemize}
+    \end{itemize}
+    \vspace{1.0em}
+    \textbf{II. Remote Work and Compensation}%\\[0.5em]
+    \begin{itemize}
+        \item {Barrero, Bloom, Buckman, and Davis (2023)}, {Pabilonia and Vernon (2023)}, {Cullen, Pakzad-Hurson and Perez-Truglia (2024)}
+    %     \begin{itemize}
+            \item \textcolor{blue}{\textbf{Contribution:}} Link wage premiums to occupation teleworkability.
+    %     \end{itemize}
+    \end{itemize}
+    \vspace{1.0em}
+    \textbf{III. Amenity Provision and Hedonic Wages}%\\[0.5em]
+    \begin{itemize}
+        \item  {Hwang, Mortensen and Reed (1998)}, {Morchio and Moser (2024)}
+    %     \begin{itemize}
+            \item \textcolor{blue}{\textbf{Contribution:}} Link worker preferences for remote work to job productivity. Allow for heterogeneity in remote work efficiency at the firm and worker level.
+    %     \end{itemize}
+    \end{itemize}
+
+\end{frame}
+
+
+\begin{frame}{Roadmap}
+    \begin{enumerate}
+        \item Data \& Teleworkability Measure 
+        \item Three Motivating Facts
+        \item A Model of Remote Work Choice
+        \item Results \& Decomposition
+        \item Conclusion
+    \end{enumerate}
+\end{frame}
+
+\begin{frame}{Data Sources}
+    
+    \begin{wideitemize}
+        \item<1-> \textbf{Current Population Survey (CPS)} - Labor Market Outcomes
+        \begin{itemize}
+            \item 2019 - 2024 Workers aged 25-64
+            \item \textit{Key variables:} Wages, remote work share, occupation, demographics
+        \end{itemize}
+        
+        \vspace{1em}
+        
+        \item<2-> \textbf{Teleworkability Index Construction:}
+        \begin{itemize}
+            \item \textcolor{blue}{BLS Occupational Requirements Survey (ORS)}: Ground truth for telework feasibility
+            \item \textcolor{blue}{O*NET Database}: 200+ occupation characteristics (tasks, skills, context)
+            \item \textit{Method:} Train ML model (ORS + O*NET) → Predict teleworkability index for all occupations
+        \end{itemize}
+        
+        \vspace{1em}
+        
+        % \item<3-> \textbf{Survey of Income \& Program Participation (SIPP)}
+        % \begin{itemize}
+        %     \item Used to impute $\alpha$ for pre-2022 period (before CPS telework questions)
+        % \end{itemize}
+    \end{wideitemize}
+\end{frame}
+
+
+%==============================================================================
+% NEW SLIDES: Index Construction (Split into 2 slides)
+%==============================================================================
+\begin{frame}{Measuring Teleworkability}
+    
+    \begin{wideitemize}
+        \item<1-> \textbf{Prior work:} Binary classification \textcolor{blue}{(Dingel \& Neiman, 2020)}
+            \begin{itemize}
+                \item Jobs are either teleworkable or not: $\{0,1\}$
+            \end{itemize}
+            
+            \vspace{1.5em}
+            
+            \item<2-> \textbf{Why we need a continuous measure?}
+            \begin{itemize}
+                \item Hybrid work exists ($\sim$10\% of jobs)
+                \item Remote efficiency varies across occupations
+            \end{itemize}
+            
+            \vspace{1.5em}
+            \item<3-> \textbf{Example:}
+            \begin{center}
+            \begin{tabular}{lcc}
+                \toprule
+                \textbf{Occupation} & \textcolor{blue}{\textbf{ D\&N }} & \textcolor{red}{\textbf{Our Index}} \\
+                \midrule
+                Security Guards & \textcolor{blue}{0} & \textcolor{red}{0.00} \\
+                Historians & \textcolor{blue}{0} & \textcolor{red}{0.34} \\
+                \bottomrule
+            \end{tabular}
+            \end{center}
+            
+
+    \end{wideitemize}
+\end{frame}
+% \note{Motivate why we need a continuous measure. Emphasize that binary classification doesn't match the hybrid work reality we see in the data, and our model needs the continuous measure to work.}
+
+\begin{frame}[label=psi_index_2]{Measuring Teleworkability}
+    
+    \begin{wideitemize}
+        \item<1-> \hyperlink{appendix_index_details}{\textbf{Data:}}
+        \begin{itemize}
+            \item \hyperlink{appendix_feature_importance}{\textbf{Occupation Characteristics} O*NET data on tasks and skills.}
+            \item \textbf{Occupation Requirements Survey} Telework percentages from a subset of occupations.
+            % \item \textbf{Training Data:} Created by matching the O*NET features to their BLS labels.
+        \end{itemize}
+        
+        \vspace{0.8em}
+        
+        \item<1-> \textbf{Two-stage approach:}
+        \begin{itemize}
+            \item Stage 1 (Extensive): Classifier $\rightarrow$ predict if job can be done remotely.
+            \item Stage 2 (Intensive): Regressor $\rightarrow$ assign continuous teleworkability score.
+        \end{itemize}
+        
+        \vspace{0.8em}
+        
+        \item<2-> \hyperlink{appendix_index_performance}{\textbf{Performance:}}
+        \begin{itemize}
+            \item Stage 1: $F1 = 0.915$: strong model performance, with both false positives and false negatives.
+            \item Stage 2: Correlation = 0.832: accurate continuous prediction.
+            % \item Model selection: Random Forest chosen after testing 49 classifier–regressor combinations
+        \end{itemize}
+    \end{wideitemize}
+    
+    \vspace{1.5em}
+    \centering
+    \hyperlink{appendix_index_distribution}{\beamerbutton{Index Distribution}}
+\end{frame}
+% \note{Explain the two-stage approach: first determine if remote is possible, then estimate the extent. Highlight the strong performance metrics.}
+
+
+\begin{frame}[label=psi_3]{Measuring Teleworkability: Results}
+    \begin{columns}[T]
+        \begin{column}{0.4\textwidth}
+        \footnotesize
+        \begin{center}
+            \begin{tabular}{lcc}
+                \toprule
+                \textbf{Occupation} & \textbf{D\&N} & \textbf{Ours} \\
+                \midrule
+                Security Guards & 0 & 0.00 \\
+                Clinical Lab Techs & 0 & 0.00 \\
+                Industrial Managers & 0 & 0.12 \\
+                Historians & 0 & 0.37 \\
+                Tax Preparers & 0 & 0.30 \\
+                Economists & 1 & 0.59 \\
+                Lawyers & 1 & 0.83 \\
+                Web Developers & 1 & 1.00 \\
+                \bottomrule
+            \end{tabular}
+        \end{center}
+
+        \end{column}
+        
+        % Right Column: The GraphFact
+        \begin{column}{0.6\textwidth}
+            \centering
+            \includegraphics[width=0.9\textwidth]{/project/high_tech_ind/why_remote_work_stuck/manuscript/figures/hist_psi_all.pdf}
+            \centering
+        \end{column}
+    \end{columns}
+    \begin{itemize}
+        \item Total 879 occupations classified.
+    \end{itemize}
+\end{frame}
+
+\section{Three Motivating Facts}
+
+\begin{frame}[label=main_fact1_psi]{Fact 1:Higher teleworkability   higher wages \hfill \hyperlink{app_full_regression}{\beamerbutton{Full Table}}}
+    \vspace{-0.5cm}
+    $$\log(w_{i,t}) = \sum_{D \in \{\tau_1, \tau_2\}} \mathbb{1}[t \in D]_{i}\times \left(\beta_{D1}\psi_{i,t} + \beta_{D2}\psi^2_{it}+\gamma_{D1}\alpha_{i,t} + \gamma_{D2}\alpha^2_{it}\right) +  X_{i,t}'\Gamma + \phi_t + \varepsilon_{i,t}$$
+    \begin{columns}[T]
+        % Left Column: The Narrative and Specification
+        \begin{column}{0.3\textwidth}
+            \begin{wideitemize}
+
+                \vspace{0.5cm}
+                \item $\tau_1$: Pre-Pandemic                
+                \item $\tau_2$: Post-Pandemic                
+                \item $\psi$: Teleworkability Index
+                \item $\alpha$: Remote Work
+                
+                
+            \end{wideitemize}
+        \end{column}
+        
+        % Right Column: The GraphFact
+        \begin{column}{0.7\textwidth}
+            \centering
+            \includegraphics[width=0.9\textwidth]{/project/high_tech_ind/why_remote_work_stuck/manuscript/figures/wage_psi_profile_pre_post_with_ci.pdf}
+            \centering
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}[label=main_fact1b_alpha]{Fact 2: Remote Work Wage Premium \hfill \hyperlink{app_full_regression}{\beamerbutton{Full Table}}}
+   \vspace{-0.5cm}
+    $$\log(w_{i,t}) = \sum_{D \in \{\tau_1, \tau_2\}} \mathbb{1}[t \in D]_{i}\times \left(\beta_{D1}\psi_{i,t} + \beta_{D2}\psi^2_{it}+\gamma_{D1}\alpha_{i,t} + \gamma_{D2}\alpha^2_{it}\right) +  X_{i,t}'\Gamma + \phi_t + \varepsilon_{i,t}$$
+    \begin{columns}[T]
+        % Left Column: The Narrative and Specification
+        \begin{column}{0.3\textwidth}
+            \begin{wideitemize}
+
+                \vspace{0.5cm}
+                \item $\tau_1$: Pre-Pandemic                
+                \item $\tau_2$: Post-Pandemic                
+                \item $\psi$: Teleworkability Index
+                \item $\alpha$: Remote Work
+                \item $X_i$: Controls
+                % \begin{itemize}
+                %     \item Demographics
+                %     \item Industry FE
+                %     \item Occupation (Group) FE
+                %     \item Location FE
+                % \end{itemize}
+                \item $\phi_t$: Time FE
+                
+            \end{wideitemize}
+        \end{column}
+        
+        % Right Column: The GraphFact
+        \begin{column}{0.7\textwidth}
+            \centering
+            \includegraphics[width=0.9\textwidth]{/project/high_tech_ind/why_remote_work_stuck/manuscript/figures/wage_alpha_profile_pre_post_with_ci.pdf}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}[label=main_fact3]{Fact 3: Hybrid Work is Common in Teleworkable Jobs}
+    \begin{columns}[T]
+        % Left Column: Narrative
+        \begin{column}{0.3\textwidth}
+            \begin{wideitemize}
+                \vspace{1cm}
+                
+                \item<1-> Mass in the interior is $\approx 30\%$
+                
+                \vspace{0.8em}
+                
+                % \item<3-> Motivates smooth production technology
+                
+                % \vspace{1em}
+                
+                \item<1-> \hyperlink{appendix_fact3_dispersion}{\beamerbutton{Dispersion Within Jobs}}
+                
+                \item<1-> \hyperlink{appendix_fact3_quartile}{\beamerbutton{Top Quartile}}
+            \end{wideitemize}
+        \end{column}
+        
+        % Right Column: The Histogram
+        \begin{column}{0.7\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{/project/high_tech_ind/why_remote_work_stuck/manuscript/figures/alpha_histogram_top_decile_both_periods.pdf}
+        \end{column}
+    \end{columns}      
+\end{frame}
+    
+% \note{
+%     "Our third fact addresses the widespread popularity of hybrid work."
+
+%     "A simple model might predict that in jobs where you can work from home, everyone would choose to do so all the time. But the data tells a different story. This histogram shows the choices for workers in the top 10% of teleworkable jobs. While there are clusters at fully in-person and fully remote, the majority of workers are spread across the middle in hybrid arrangements."
+
+%     (CLICK) "The fact that the average choice is an interior value, not a corner, is a key fact."
+    
+%     (CLICK) "This directly motivates a core feature of our model: a production technology with imperfect substitution between remote and in-person work, which naturally generates these interior, hybrid outcomes."
+% }
+
+
+%TODO : Add this slide.
+%==============================================================================
+% NEW SLIDE: Bridge from Facts to Model
+%==============================================================================
+% \begin{frame}{These Facts Guide Our Modeling Choices}
+%     \begin{wideitemize}
+%         \item \textcolor{red}{\textbf{Fact 1: Positive Wage-Remote Premium}}
+%         \begin{itemize}
+%             \item Model needs: \textbf{Assortative matching} between high-skill workers and high-$\psi$ firms
+%             \item Mechanism: Sorting generates wage premium despite amenity value
+%         \end{itemize}
+        
+%         \vspace{0.5cm}
+        
+%         \item \textcolor{red}{\textbf{Fact 2: Hybrid Work Exists (Around 10\%)}}
+%         \begin{itemize}
+%             \item Model needs: \textbf{Smooth production technology} with interior solutions
+%             \item Mechanism: CES production with imperfect substitution
+%         \end{itemize}
+        
+%         \vspace{0.5cm}
+        
+%         \item \textcolor{red}{\textbf{Fact 2b: Wide Dispersion in Choices}}
+%         \begin{itemize}
+%             \item Model needs: \textbf{Idiosyncratic preference heterogeneity} ($z$)
+%             \item Mechanism: Match-specific taste shocks rationalize variation
+%         \end{itemize}
+%     \end{wideitemize}
+% \end{frame}
+% \note{TODO: This bridge slide explicitly connects each empirical fact to a model feature}
+
+\section{Model}
+% \begin{transitionframe}
+%   \begin{center}
+%     { \Huge \textcolor{black}{The Model}}
+%   \end{center}
+% \end{transitionframe}
+
+\begin{frame}{Model Environment}
+    \begin{wideitemize}
+        \item<1-> \textbf{Heterogeneous Workers} differ in their skill ($h$).
+            \begin{itemize}
+                \item $h$ is permanent and observed by all agents.
+            \end{itemize}
+            \item<2-> \textbf{Heterogeneous Firms} differ in remote work efficiency ($\psi$).
+            \begin{itemize}
+                \item $\psi$ is permanent and observed by all agents.
+            \end{itemize}
+            \item<3-> \textbf{The Choice:} Worker and firm jointly choose:
+            \begin{itemize} 
+                \item Remote work share $\alpha \in [0,1]$ to maximize joint surplus.
+                \item Wage $w$ to split the surplus.
+            \end{itemize}
+            \item<4-> \textbf{Search Process:} Random search with standard matching frictions.
+            \begin{itemize}
+                \item No on-the-job search—workers.
+            \end{itemize}
+    \end{wideitemize}
+\end{frame}
+% \note{
+%     Set the scene. Introduce the key players (workers, firms) and the core choice variable (alpha). Emphasize that it's a standard search framework.
+%     }
+
+\begin{frame}{Production Technology}
+    \frametitle{Production Technology}
+    \begin{wideitemize}
+        \item Output depends on skill ($h$), firm efficiency ($\psi$), and remote share ($\alpha$).
+    \end{wideitemize}
+    
+    
+    $$Y(\alpha \mid \psi, h) = \alt<2>{\textcolor{red}{A h}}{A h} \cdot \big[ \alt<3>{\textcolor{red}{(1-\alpha)^\rho + \alpha^\rho}}{(1-\alpha)^\rho + \alpha^\rho} \cdot \alt<4>{\textcolor{red}{g(\psi)}}{g(\psi)} \big]^{1/\rho}$$
+
+    % Use a minipage to keep the itemize environment vertically aligned
+    \begin{minipage}[t]{\textwidth}
+    \begin{wideitemize}
+        \uncover<2->{
+        \item \textcolor{red}{Baseline output} of a match is increasing in worker skill, $h$.
+        }
+        \uncover<3->{
+        \item Production combines \textcolor{red}{in-person $(1-\alpha)$ and remote work $(\alpha)$}. 
+        \begin{itemize}
+            \item Elasticity of substitution is $\sigma = 1 / (1 - \rho)$.
+        \end{itemize}
+        }
+        \uncover<4->{
+        \item \textcolor{red}{Relative Productivity:} The term $g(\psi) = \psi_0 \cdot \psi^\nu$ is the remote technology component.
+            \begin{itemize}
+                \item $\psi_0$: Baseline productivity of remote work.
+                \item $\nu$: How remote productivity scales with firm efficiency $\psi$.
+            \end{itemize}
+        }
+    \end{wideitemize}
+    \end{minipage}
+\end{frame}
+
+% \note{
+% "Now, let's formalize the production side of the model. We use a flexible CES production function where output for a match depends on the worker's skill, the firm's efficiency, and the chosen remote share. The baseline output is increasing in worker skill, $h$. This production combines in-person and remote work, and the key technology component is this $g(\psi)$ term, which determines the relative productivity of remote work."
+% }
+
+\begin{frame}{Worker Preferences}
+    \frametitle{Worker Preferences}
+    \begin{wideitemize}
+        \item<1-> Worker utility is quasi-linear in \textcolor{blue}{wages} and the amenity value of remote work:
+    \end{wideitemize}
+    
+    \vspace{0.5cm}
+
+    \only<1>{$$u(w, \alpha ; z) = \textcolor{blue}{w} + z \cdot \mathcal{A}(\alpha)$$}
+    \only<2>{$$u(w, \alpha ; z) = w + z \cdot  \textcolor{blue}{\mathcal{A}(\alpha)}$$}
+    \only<3->{$$u(w, \alpha ; z) = w + \textcolor{blue}{z} \cdot \mathcal{A}(\alpha)$$}
+
+    \vspace{0.5cm}
+    
+    \begin{wideitemize}
+        \item<2-> The \textcolor{blue}{amenity function} is:
+        $$\textcolor{blue}{\mathcal{A}(\alpha ) =  \frac{\alpha^{1-\chi}}{1 - \chi}}$$
+        \begin{itemize}
+            \item $\chi$: Curvature of amenity value (e.g., diminishing returns if $\chi > 0$)
+        \end{itemize}
+    \end{wideitemize}
+
+    \vspace{0.5cm}
+    \begin{wideitemize}
+        \item<3-> The amenity is scaled by a match-specific \textcolor{blue}{taste parameter $z$}.
+        \begin{itemize}
+            \item $z$ is drawn from a known distribution $F_Z$ when the worker and firm meet.
+        \end{itemize}
+    \end{wideitemize}
+
+\end{frame}
+
+% \note{
+% "On the other side of the trade-off are the worker's preferences. We assume utility is quasi-linear in wages. A worker's utility is the wage they receive, plus the amenity value they get from remote work. This amenity value is scaled by 'z', which is the worker's own idiosyncratic taste for flexibility—this is the key heterogeneity that will explain the dispersion in choices we saw in the data."
+% }
+
+% \begin{frame}{Timing}
+% \begin{center}
+% \begin{tikzpicture}[node distance=4.2cm, auto, >=stealth, thick]
+%     % Timeline
+%     \draw[->, thick, gray] (0,0) -- (12,0);
+
+%     % Stage 1: Search & Matching
+%     \uncover<1->{
+%         \node[fill=blue!20, rounded corners, text width=3.4cm, align=center, font=\bfseries] (stage1) at (1.5,1) {
+%             1. Search \& Matching
+%         };
+%         \draw[->, thick, blue!60] (stage1) -- (1.5,0.2);
+
+%         \node[below, text width=3.7cm, align=left] at (1.5,-1) {
+%             \begin{itemize}
+%                 \item Firms (\(\psi\)) post vacancies.
+%                 \item Workers (\(h\)) search for jobs.
+%                 \item Agents act on \textit{expected} surplus.
+%             \end{itemize}
+%         };
+%     }
+
+%     % Stage 2: Information Revelation
+%     \uncover<2->{
+%         \node[fill=orange!20, rounded corners, text width=3.4cm, align=center, font=\bfseries] (stage2) at (6,1) {
+%             2. Uncertainty Resolves
+
+%         };
+%         \draw[->, thick, orange!80] (stage2) -- (6,0.2);
+
+%         \node[below, text width=3.7cm, align=left] at (6,-1) {
+%             \begin{itemize}
+%                 \item Worker and firm meet.
+%                 \item Taste (\(z\)) revealed to both.
+%             \end{itemize}
+%         };
+%     }
+
+%     % Stage 3: Contracting & Production
+%     \uncover<3->{
+%         \node[fill=green!20, rounded corners, text width=3.4cm, align=center, font=\bfseries] (stage3) at (10.5,1) {
+%             3. Contracting \& Production
+%         };
+%         \draw[->, thick, green!60] (stage3) -- (10.5,0.2);
+%         \node[below, text width=3.7cm, align=left] at (10.5,-1) {
+%             \begin{itemize}
+%                 \item Knowing \((h, \psi, z)\).
+%                 \item Decide (\(\alpha\)) and wage (\(w\)).
+%                 \item If surplus $>$ 0, match forms.
+%             \end{itemize}
+%         };
+%     }
+% \end{tikzpicture}
+% \end{center}
+% \end{frame}
+
+% \note{
+%     Here is how to present this slide:
+    
+%     "Before we dive into the details of the model, let me quickly lay out the timing of events, which is crucial for understanding the information structure."
+
+%     (CLICK - Stage 1 appears)
+%     "In the first stage, we have a standard search and matching market. Firms with a certain remote-work efficiency, psi, post vacancies, and workers with skill, h, search for jobs. All decisions here are based on the expected value of a future match."
+
+%     (CLICK - Stage 2 appears)
+%     "When a worker and firm meet, the key information shock occurs: the worker's personal taste for flexibility, 'z', is realized and becomes common knowledge for the pair. This 'z' is a match-specific draw."
+
+%     (CLICK - Stage 3 appears)
+%     "Only then, with full information about the match characteristics (h, psi, and z), do they negotiate the contract. They bargain over the remote work share, alpha, and the wage, w, to split the surplus. If that surplus is positive, the match is officially formed, and production can begin. This sequence is critical because it ensures that the choices they make are efficient for their specific partnership, given all the available information."
+% }
+
+\begin{frame}{The Core Trade-Off: Building the Joint Surplus}
+    \frametitle{The Core Trade-Off: Building the Joint Surplus}
+    
+    \begin{wideitemize}
+        \item For any match, the firm and worker choose the remote share $\alpha$ to maximize their combined total surplus.
+    \end{wideitemize}
+    
+    \vspace{1cm}
+    
+    \begin{center}
+    % Use an overlayarea to reserve the full vertical space for the equation
+    \begin{overlayarea}{\textwidth}{2cm} 
+    
+    % --- Step 1: Show Firm Profits, rest in gray ---
+    \only<1>{
+        $$
+        \textcolor{gray!30}{\alpha^* \in \operatorname*{argmax}_{\alpha \in [0,1]} \quad
+        \Big\{}
+        \underbrace{\textcolor{red}{\text{Production}(\alpha, h, \psi) - w}}_{\text{\textcolor{red}{Firm's Profit}}} + \textcolor{gray!30}{\underbrace{w + \text{Amenity Value}(\alpha)}_{\text{Worker's Utility}}}
+        \textcolor{gray!30}{\Big\}}
+        $$
+    }
+    
+    % --- Step 2: Reveal Worker Utility ---
+    \only<2>{
+        $$
+        \textcolor{gray!30}{\alpha^* \in \operatorname*{argmax}_{\alpha \in [0,1]} \quad
+        \Big\{}
+        \underbrace{\textcolor{red}{\text{Production}(\alpha, h, \psi) - w}}_{\text{\textcolor{red}{Firm's Profit}}} + \underbrace{\textcolor{blue}{w + \text{Amenity Value}(\alpha)}}_{\text{\textcolor{blue}{Worker's Utility}}}
+        \textcolor{gray!30}{\Big\}}
+        $$
+    }
+    % --- Step 3: Show the final, clean maximization problem ---
+    \only<3->{
+        $$
+        \alpha^* \in \operatorname*{argmax}_{\alpha \in [0,1]} \quad
+        \Big\{
+            \underbrace{\textcolor{red}{\text{Production}(\alpha, h, \psi)}}_{\text{\textcolor{red}{Total Output}}} + \underbrace{\textcolor{blue}{\text{Amenity Value}(\alpha)}}_{\text{\textcolor{blue}{Non-Pecuniary Value}}}
+        \Big\}
+        $$
+    }
+    \end{overlayarea}
+    \end{center}
+    \only<4>{The first-order condition reveals the core trade-off in the model:
+        $$ \textcolor{red}{\underbrace{\frac{\partial Y}{\partial \alpha}}_{\text{Marginal Product of Remote Time}}} + \textcolor{blue}{\underbrace{\frac{\partial A}{\partial \alpha}}_{\text{Marginal Amenity Value of Remote Time}}} = 0$$
+    }
+\end{frame}
+
+\begin{frame}{Optimal Work Arrangement: The Trade-off}
+    \frametitle{Optimal Work Arrangement: The Trade-off}
+    \begin{columns}[T]
+        \begin{column}{.45\textwidth}
+            \begin{wideitemize}
+                \item[]<1-> $$ -\textcolor{red}{\frac{\partial Y}{\partial \alpha}} = \textcolor{blue}{\frac{\partial A}{\partial \alpha}}$$
+                \item[]<2-> $\downarrow$ Remote efficiency ($\psi$)
+                \begin{itemize}
+                    \item $\implies$ $\downarrow$ Marginal product
+                    % \item $\implies$ $-$ Marginal utility
+                    \item $\implies$ $\downarrow$ Optimal $\alpha^*$
+                \end{itemize}
+                \item[]<3-> $\downarrow$ Worker skill ($h$)
+                \begin{itemize}
+                    \item $\implies$ $\downarrow$ Marginal product
+                    % \item $\implies$ $-$ Marginal utility
+                    \item $\implies$ $\downarrow$ Optimal $\alpha^*$
+                \end{itemize}
+                \item[]<4-> Optimal $\alpha^*(\psi)$
+                \begin{itemize}
+                    \item Increasing in $h$ and $\psi$
+                \end{itemize}
+            \end{wideitemize}
+        \end{column}
+        \hfill
+        \begin{column}{.65\textwidth}
+            \only<1>{
+                \begin{center}
+                    \includegraphics[width=9cm]{/project/high_tech_ind/searching-flexibility/presentations/figures/fig_optimal_alpha_derivation_1.pdf}
+                \end{center}
+            }
+            % \only<2>{
+            %     \begin{center}
+            %         \includegraphics[width=8.5cm]{/project/high_tech_ind/searching-flexibility/presentations/figures/fig_optimal_alpha_derivation_2.pdf}
+            %     \end{center}
+            % }
+            % \only<3>{
+            %     \begin{center}
+            %         \includegraphics[width=8.5cm]{/project/high_tech_ind/searching-flexibility/presentations/figures/fig_optimal_alpha_derivation_3.pdf}
+            %     \end{center}
+            % }
+            % \only<2-3>{
+            %     \begin{center}
+            %         \includegraphics[width=8.5cm]{/project/high_tech_ind/searching-flexibility/presentations/figures/fig_optimal_alpha_derivation_4.pdf}
+            %     \end{center}
+            % }
+            \only<2-3>{
+                \begin{center}
+                    \includegraphics[width=8.5cm]{/project/high_tech_ind/searching-flexibility/presentations/figures/fig_optimal_alpha_derivation_5.pdf}
+                \end{center}
+            }
+            \only<4>{
+                \begin{center}
+                    \includegraphics[width=8.5cm]{/project/high_tech_ind/why_remote_work_stuck/presentations/figures/plot_policy_for_skill.png
+                    }
+                \end{center}
+            }
+        \end{column}
+    \end{columns}
+\end{frame}
+% \note{(On "The Core Trade-Off" slide): "So, how do workers and firms in our model choose their work arrangement? They do it to make the total pie as big as possible. For any match, they choose the remote share, alpha, to maximize the sum of total output and the non-pecuniary amenity value the worker gets from flexibility."
+
+% (Click to the first "Optimal Work Arrangement" slide): "The solution to this problem involves thinking at the margin. The optimal arrangement is found where the marginal product of an additional unit of in-office time—the orange curve—exactly equals the marginal amenity value of an additional unit of remote time—the blue curve. The intersection gives us the optimal remote share, $\alpha^*$."
+
+% (Click through the animation showing the curves shifting): "Now, this optimal choice depends on the characteristics of the match. For example, consider a firm with lower remote efficiency, $\psi$. This flattens the marginal product curve, shifting the intersection to the left and leading to a lower optimal remote share. Similarly, for a lower-skilled worker, $h$, the marginal product curve also shifts down, again leading to less remote work."
+
+% (Click to the final "Policy Function" slide): "This logic gives us a clear relationship between the model's fundamentals and the optimal choice. This graph shows the resulting 'policy function' for alpha-star as a function of the firm's remote efficiency, for three different worker skill levels. As you can see, the optimal remote share is increasing in both firm efficiency and worker skill, which is a key sorting mechanism in our model."
+% }
+
+\begin{frame}{Work Arrangement}
+    \begin{center}
+        \includegraphics[width=0.75\textwidth]{/project/high_tech_ind/why_remote_work_stuck/presentations/figures/remote_work_policy.pdf}
+    \end{center}
+\end{frame}
+
+% --- Speaker Notes for this slide ---
+% \note{
+%     (On the first build, with just the FOC): "So, we've established the core trade-off in the model, where the marginal product of in-person time is balanced against the marginal amenity value of remote time." 
+
+
+%     (Click to reveal the regimes and the plot): "Now, if we consider a benchmark version of the model where everyone has the same preference for the amenity, this trade-off makes a very stark prediction. For any given combination of worker skill and firm efficiency, the model assigns them to a single, optimal work arrangement: fully in-person, fully remote, or a specific hybrid share. This partitions the labor market into these sharp, distinct regimes." 
+
+
+%     (Click to reveal "The Problem"): "But this brings us to a crucial problem. This sharp prediction of the benchmark model directly contradicts the motivating puzzles we saw in the data. We know that observationally identical workers in the same jobs make very different choices. The real world doesn't have these sharp boundaries; it's much more varied." 
+
+%     (Transition to your next slide): "So, to reconcile our model with the data, we need to introduce a new ingredient: idiosyncratic preference heterogeneity..."
+% }
+
+% \begin{frame}{Preference Heterogeneity}
+%     \frametitle{Introducing Preference Heterogeneity}
+%     \begin{wideitemize}
+        
+%         \item<1-> We introduce an idiosyncratic taste for the amenity, $\textcolor{blue}{z}$, for each worker.
+%         \begin{itemize}
+%             \item We assume $z$ is drawn from a known, fat-tailed distribution.
+%         \end{itemize}
+        
+%         \item<2-> The choice of $\alpha$ now depends on comparing this personal taste $z$ to the match-specific thresholds:
+        
+%         \item<3-> Firms and workers decide $\alpha^*(\psi, h)$ \textcolor{red}{\textit{before}}  $z$ is revealed.
+
+%         \item<4-> The value of a match is the \textbf{ex-ante expected surplus}: average over all possible realizations of $z$:
+%         $$ \pi(h, \psi) = \mathbb{E}_{z} \left[ \max_{\alpha \in [0,1]} \left\{ Y(\alpha \mid \psi, h) + z \cdot A(\alpha) \right\} \right]$$
+%         \begin{flushright}
+%             \hyperlink{app:expectation_details}{\beamergotobutton{Details of Expectation}}
+%         \end{flushright}
+%     \end{wideitemize}
+% \end{frame}
+
+% % --- Speaker Notes for this slide ---
+% \note{
+%     To reconcile our model with the data, we need to introduce a new ingredient: idiosyncratic preference heterogeneity.
+
+%     We do this by allowing each worker to have their own personal taste for the remote work amenity, which we call $z$, and we assume it's drawn from a distribution. So now z goes from being a parameter to a random variable that varies across workers.
+
+%     Now, a key point on timing here is that this personal taste, $z$, is realized when a worker and firm meet. It's part of the match-specific draw, just like match-specific productivity in other models.
+
+%     Pre-Match (Searching): Firms post vacancies for a certain type of job ($\psi$). Workers with skill $h$ are searching. At this stage, a specific firm does not know the $z$ of the specific worker who will apply. The decision to search and post vacancies is based on the expected surplus from a match.
+
+%     At the Match (Information is Revealed): A worker and firm meet. At this moment, the match-specific draw of the worker's idiosyncratic taste, $z$, is realized and becomes known to both the worker and the firm.
+
+%     Post-Match (Contracting): Now, with full information about the match quality ($h$, $\psi$, and $z$), the pair does two things:
+
+%     They choose the work arrangement, $\alpha$, that maximizes their joint surplus. This choice is efficient for their specific match.
+
+%     They bargain over how to split that surplus (which determines the wage). A match is only formally created if the total surplus is positive.
+% }
+
+\begin{frame}
+\frametitle{Match Surplus: The Role of $\alpha$}
+
+% \textbf{Key Timing:} $\alpha$ is chosen \textit{after} taste $z$ is revealed. Surplus $S(h, \psi)$ is the \textbf{ex-ante} match value.
+
+\vspace{1.5em}
+
+\begin{enumerate}
+    \item<1-> \textbf{Given $z$:} Choose $\alpha^*$ to maximize joint value
+    \vspace{0.5em}
+    % \begin{block}{}
+    $$ \max_{\alpha \in [0,1]} \{ \textcolor{red}{Y(\alpha \mid \psi, h)} + \textcolor{blue}{z \cdot \mathcal{A}(\alpha)} \} $$
+    % \end{block}
+    
+    \vspace{1em}
+
+    \vspace{0.5em}
+    \item<2-> Flow surplus is the \textbf{expected} optimal value
+    % \begin{block}{}
+    $$ s(h, \psi) = \mathbb{E}_{z} \left[ \max_{\alpha} \{ Y(\alpha \mid \psi, h) + z \cdot \mathcal{A}(\alpha) \} \right] - b(h) $$
+    % \end{block}
+\end{enumerate}
+
+\end{frame}
+
+
+\begin{frame}[label=main_surplus_slide]{Match Surplus: Bellman Equation}
+
+    % \begin{itemize}
+        % \item 
+        \textbf{Total match surplus:}%, \(S(h, \psi)\).
+        % \item This surplus is the net value created by the match, considering future prospects and outside options.
+    % \end{itemize}
+
+    \[
+    S(h, \psi) =
+    \underbrace{s(h, \psi)}_{\hyperlink{appendix_value_match}{\text{Flow Surplus}}}
+    +
+    \underbrace{\beta(1-\delta)S(h,\psi)}_{\hyperlink{appendix_value_match}{\text{Continuation}}}
+    -
+    \underbrace{\beta % Highlight triggers
+    \only<1>{%
+            \textcolor{red}{p(\theta)}\ \xi\ \int \max\{0, S(h,\psi')\} \textcolor{red}{d\Gamma_v(\psi')}
+    }
+    \only<2 ->{%
+        p(\theta)\ \textcolor{red}{\xi}\ \int \max\{0, S(h,\psi')\} d\Gamma_v(\psi')
+    }
+    }_{\hyperlink{appendix_value_match}{\text{Search Cost}}}
+    \]
+
+    % Itemize overlays
+    \vspace{1.5em}
+    \only<1>{
+        \begin{itemize}
+            \item \(\textcolor{red}{p(\theta)}\): job-finding rate
+            \item \(\textcolor{red}{\Gamma_v(\psi')}\): equilibrium vacancy distribution
+        \end{itemize}
+        \vspace{3.5cm}
+    }
+    \only<2>{
+        % \vspace{0.3cm}
+        \begin{itemize}
+            \item \(\textcolor{red}{\xi}\): worker's bargaining share (Nash)
+        \end{itemize}
+        \vspace{3.8cm}
+    }
+    \only<3->{        
+        \begin{itemize}
+            \item \(\textcolor{red}{\xi}\): worker's bargaining share (Nash)
+        \end{itemize}
+        \vspace{0.5cm}
+        \begin{itemize}
+            \item \hyperlink{appendix_wage_equation}{\textbf{Wage:} }Nash bargaining determines how surplus is split
+        \end{itemize}
+        \vspace{0.3cm}
+        {\small
+        $$ w^*(h, \psi; \alpha^*) = \underbrace{(1-\beta(1-\delta))[U(h) + \xi S(h,\psi)] - \beta\delta U(h)}_{\text{Base Wage}} - \underbrace{z \cdot \mathcal{A}(\alpha^*)}_{\text{Amenity Deduction}} $$
+        }
+    }
+\end{frame}
+
+
+
+% \note{
+%     "The central object that characterizes our model's equilibrium is the Bellman equation for the total match surplus. This equation tells us that the value of a match today is determined by three key components."
+    
+%     (Point to the first term)
+%     "First, the current period's flow surplus, which is the immediate output net of the worker's home production."
+    
+%     (Point to the second term)
+%     "Second, the discounted continuation value of the match, provided it survives."
+    
+%     (Point to the third term)
+%     "And critically, we subtract the worker's opportunity cost. This is the value they give up by staying in this match instead of returning to the search market, where they might find an even better job. This term captures the option value of searching, which acts as an effective cost to the current match."
+    
+%     "For those interested, the full derivations for the building blocks of this equation—the flow surplus, the value of a match, and the value of unemployment—are available in the appendix."
+% }
+
+% % --- SLIDE 1: WAGE DETERMINATION (REVISED) ---
+
+% \begin{frame}{Wage Determination: Splitting the Surplus}
+%     \begin{itemize}
+%         \item<1-> \textbf{Step 1: Maximize the Pie}. The choice of $\alpha^*$ maximizes the total match surplus, $S(h, \psi, z)$.
+        
+%         \item<2-> \textbf{Step 2: Divide the Pie}. With the surplus maximized, the wage, $w$, divides the flow returns between the worker and the firm.
+        
+%         \item<3-> We assume \textbf{Nash Bargaining}, where the worker's value, $W(h,\psi)$, is their outside option, $U(h)$, plus a share $\xi$ of the surplus:
+%         $$ W(h,\psi) = U(h) + \xi S(h, \psi) $$
+        
+%         \item<4-> The worker's flow value from the wage must be consistent with this. This implies the wage is:
+%     \end{itemize}
+    
+%     \uncover<5->{
+%     \begin{block}{The Wage Equation}
+%     \centering
+%     $ w(h, \psi, z) = \underbrace{b(h) + \xi \cdot s(h,\psi,z)}_{\text{Share of Net Flow Surplus}} + \underbrace{\xi \cdot \beta p(\theta)\mathbb{E}_{\psi'}[S^+] - (1-\xi)\beta(1-\delta)S}_{\text{Dynamic Terms from Surplus Split}} $
+%     \end{block}
+    
+%     \begin{itemize}
+%         \item<6-> This structure yields a \highlight{compensating differential}: all else equal, a higher amenity value (driven by $z$) lowers the equilibrium wage for that worker.
+%     \end{itemize}
+%     }
+% \end{frame}
+
+% \note{
+%     "So far, we have focused entirely on how the worker and firm cooperate to maximize their joint surplus."
+
+%     (CLICK) "Now we turn to the second step: how they divide that maximized pie via the wage."
+
+%     (CLICK) "We use a standard assumption of Nash Bargaining. This means the worker's total value from a match is their outside option—the value of unemployment—plus a fixed share, xi, of the total surplus created."
+
+%     (CLICK) "For the wage to be consistent with this bargaining outcome, it must take on a specific value."
+
+%     (CLICK) "While the full expression is complex, reflecting the model's dynamics, the core intuition is that the wage is the worker's share of the current period's net output, adjusted for the continuation values."
+
+%     (CLICK) "Most importantly, this structure preserves the logic of a compensating differential. Because a worker with a high personal taste 'z' derives more non-pecuniary value from the match, they are willing to accept a lower wage to realize that match. The wage adjusts to split the total surplus according to the bargaining rule."
+% }
+
+
+\begin{frame}{How the Model Explains the Motivating Facts}
+
+\uncover<1->{
+    \textcolor{red}{\textbf{Fact 1: Remote Work Wage Premium}}
+    \begin{itemize}
+        \item<2-> High $h$ workers sort into high $\psi$ firms, generating  matches with higher $\alpha^*$.
+        \item<3-> This \textbf{sorting effect raises wages} more than the \textbf{amenity deduction} workers pay within a match.
+        \item<3-> The model produces a \textbf{positive wage–remote relationship}, while still embedding an implicit “amenity discount” consistent with willingness-to-pay evidence.
+    \end{itemize}
+}
+
+\vspace{0.6cm}
+
+\uncover<4->{
+    \textcolor{red}{\textbf{Fact 2: Hybrid Work Exists (Around 10\%)}}
+    \begin{itemize}
+        \item<5-> Smooth production--amenity trade-off.
+        % A CES structure with diminishing marginal utility from remote work implies that for many $(h,\psi)$ pairs, the optimal $\alpha^*$ lies strictly between 0 and 1.
+        \item<6-> This generates a sizable interior region of hybrid matches in equilibrium.
+    \end{itemize}
+}
+\end{frame}
+
+
+% \note{
+%     "This brings us to the payoff for the entire model section: explicitly connecting the machinery we've built back to the empirical puzzles we started with."
+
+%     (CLICK) "First, we had the puzzle of the wage premium: why do jobs with more remote potential pay more?"
+%     (CLICK) "The model explains this through assortative matching. The gains from matching high-skill workers with high-efficiency firms are so large that they generate a surplus that gets reflected in higher wages."
+
+%     (CLICK) "Second, we had the puzzle of hybrid's popularity."
+%     (CLICK) "This is a natural outcome of the model's core trade-off. For many matches, the optimal arrangement that balances productivity and the amenity value is an interior solution—a hybrid schedule."
+
+%     (CLICK) "And finally, we needed to explain the wide dispersion in choices."
+%     (CLICK) "This is rationalized by the idiosyncratic taste shocks. By allowing workers to have different personal preferences, the model generates a smooth distribution of remote work choices, just like we see in the data. With these mechanisms in place, we can now turn to the quantitative estimation."
+% }
+
+\section{Results}
+% \begin{transitionframe}
+%   \begin{center}
+%     { \Huge \textcolor{black}{Estimation \& Results}}
+%   \end{center}
+% \end{transitionframe}
+
+%==============================================================================
+% NEW SLIDE: Model Validation
+%==============================================================================
+% \begin{frame}{Model Validation: Data vs Model Predictions}
+%     \begin{columns}[T]
+%         \begin{column}{0.5\textwidth}
+%             \textbf{Wage-$\alpha$ Profile}
+        
+%             \vspace{0.5em}
+        
+%             % TODO: Add side-by-side comparison
+%             \centering
+%             \textcolor{gray}{[Data: Wage vs Alpha]}
+        
+%             \vspace{1em}
+        
+%             \textcolor{gray}{[Model: Wage vs Alpha]}
+%         \end{column}
+    
+%         \begin{column}{0.5\textwidth}
+%             \textbf{Remote Share-$\psi$ Profile}
+        
+%             \vspace{0.5em}
+        
+%             % TODO: Add side-by-side comparison
+%             \centering
+%             \textcolor{gray}{[Data: Alpha vs Psi]}
+        
+%             \vspace{1em}
+        
+%             \textcolor{gray}{[Model: Alpha vs Psi]}
+%         \end{column}
+%     \end{columns}
+
+%     \vspace{1em}
+
+%     \begin{itemize}
+%         \item Model successfully replicates key empirical patterns
+%         \item Captures both level and curvature of relationships
+%     \end{itemize}
+% \end{frame}
+% \note{TODO: Show that model matches data patterns before using it for counterfactuals}
+
+% \begin{frame}{Model Predictions: Comparative Statics}
+%     \frametitle{Comparative Statics: How Key Parameters Affect Remote Work}
+%     \begin{center}
+%         Before estimation, let's build intuition for how the model's key parameters affect equilibrium outcomes.
+%     \end{center}
+% \end{frame}
+
+% \note{
+%     "Before we dive into the estimation results, it's useful to build some intuition for how the model works by examining comparative statics."
+    
+%     "The next few slides show how the equilibrium level of remote work responds to changes in three key parameters: the amenity scale, the amenity curvature, and baseline remote productivity."
+    
+%     "These exercises help us understand the model's mechanisms and set up the interpretation of our estimated parameter changes between 2019 and 2024."
+% }
+
+% \begin{frame}{Comparative Statics: Amenity Scale ($c_0$)}
+%     \frametitle{Effect of Amenity Scale ($c_0$)}
+%     \begin{center}
+%         \includegraphics[width=0.75\textwidth]{/project/high_tech_ind/searching-flexibility/presentations/figures/fig-c0_sensitivity_intensive.pdf}
+%     \end{center}
+% \end{frame}
+
+% \note{
+%     "This first comparative static shows how the average remote work share responds to changes in the amenity scale parameter, c-zero."
+    
+%     "The amenity scale governs the overall magnitude of workers' taste for remote work. As c-zero increases, workers derive more utility from remote work arrangements, holding everything else constant."
+    
+%     "As you can see, the relationship is positive and roughly linear: higher amenity values lead to more remote work in equilibrium. This makes sense—when workers value the amenity more, they're willing to accept it even at the cost of lower wages, and the market adjusts to provide more remote opportunities."
+    
+%     "This parameter increased by about 13% from 2019 to 2024 in our estimates, which we'll see shortly."
+% }
+
+% \begin{frame}{Comparative Statics: Amenity Curvature ($\chi$)}
+%     \frametitle{Effect of Amenity Curvature ($\chi$)}
+%     \begin{center}
+%         \includegraphics[width=0.75\textwidth]{/project/high_tech_ind/searching-flexibility/presentations/figures/fig-chi_sensitivity_intensive.pdf}
+%     \end{center}
+% \end{frame}
+
+% \note{
+%     "The second comparative static examines the amenity curvature parameter, chi."
+    
+%     "Chi controls how the marginal utility of remote work changes as you add more remote days. A higher chi means the amenity function is more concave—the marginal benefit of an additional remote day declines more steeply."
+    
+%     "Interestingly, the effect is non-monotonic. At low values of chi, increasing curvature actually increases remote work slightly, but at higher values, it starts to decrease. This reflects the complex interaction between the amenity function's shape and the production technology."
+    
+%     "Our estimates show chi increased by about 5% from 2019 to 2024, suggesting workers' marginal valuation of remote work became slightly more concave."
+% }
+
+% \begin{frame}{Comparative Statics: Baseline Remote Productivity ($\psi_0$)}
+%     \frametitle{Effect of Baseline Remote Productivity ($\psi_0$)}
+%     \begin{center}
+%         \includegraphics[width=0.75\textwidth]{/project/high_tech_ind/searching-flexibility/presentations/figures/fig-psi0_sensitivity_intensive.pdf}
+%     \end{center}
+% \end{frame}
+
+% \note{
+%     "The third and perhaps most important comparative static shows how baseline remote productivity, psi-zero, affects remote work."
+    
+%     "Psi-zero represents the fundamental technological capability for remote work—how productive remote work can be relative to in-person work, holding constant firm and worker characteristics."
+    
+%     "The relationship is strongly positive and slightly convex: improvements in remote work technology lead to substantial increases in equilibrium remote work share. This is the supply-side story—better technology makes remote work more productive, which increases firms' willingness to offer it."
+    
+%     "Crucially, this parameter increased by 18% from 2019 to 2024—the largest change among our technology parameters. This technological improvement is the key driver in our decomposition results that we'll see next."
+% }
+
+\begin{frame}{Estimation Strategy}
+    \begin{wideitemize}
+        \item We estimate the model's structural parameters using the \textbf{Simulated Method of Moments (SMM)}.
+        
+        \item<2-> We estimate the model \textbf{separately for 2019 and 2024} to analyze the structural change in the labor market.
+    
+        \item<3-> This allows us to identify which parameters changed and by how much, enabling our decomposition analysis.
+        
+        \item<4-> \textbf{Distributional Assumptions:}
+        \begin{itemize}
+            \item Worker skill: $h \sim \text{Beta}(a_h, b_h)$ 
+            \item Taste shocks: $z \sim \text{LogNormal}(\mu_z, \sigma_z)$
+        \end{itemize}
+        
+        \item<5-> We estimate these distribution parameters along with technology and search friction parameters to match key moments in the data.
+    \end{wideitemize}
+\end{frame}
+% \note{Explain the estimation approach. Emphasize that we assume worker skill follows a Beta distribution and taste shocks follow a LogNormal distribution. These flexible parametric forms allow us to match the observed distributions of wages and remote work choices. We estimate the model separately for each year to identify what changed in the structural parameters between pre- and post-pandemic.}
+
+\begin{frame}{Identification: Mapping Moments to Parameters}
+    \small
+    \begin{table}
+        \centering
+        \begin{tabular}{lll}
+            \toprule
+            \textbf{Parameter(s)} & \textbf{Target Moment} & \textbf{Intuition} \\
+            \midrule
+            \multicolumn{3}{l}{\textit{Worker Skill Distribution}} \\
+            $a_h, b_h$ & Mean of log wages & Central tendency \\
+            & Variance of log wages & Wage dispersion \\
+            \addlinespace
+            \multicolumn{3}{l}{\textit{Preferences (Taste Shocks)}} \\
+            $\mu_z$ & Wage gap (remote vs. in-person) & Location of taste distribution \\
+            $\chi$ & Share fully remote ($\alpha = 1$) & Preference curvature \\
+            $\sigma_z$ & Share hybrid ($0 < \alpha < 1$) & Taste dispersion \\
+            \addlinespace
+            \multicolumn{3}{l}{\textit{Production Technology}} \\
+            $\nu$ & Wage-$\psi$ slope & Firm-remote complementarity \\
+            $\psi_0$ & Wage premium (high-$\psi$ firms) & Productivity scale \\
+                & $\mathbb{E}[\alpha \mid \psi_{\text{high}}] - \mathbb{E}[\alpha \mid \psi_{\text{low}}]$ & \\
+            \addlinespace
+            \multicolumn{3}{l}{\textit{Search Frictions}} \\
+            $\kappa_0$ & Market tightness (V/U ratio) & Vacancy cost \\
+            \bottomrule
+        \end{tabular}
+    \end{table}
+    
+    \vspace{0.5em}
+    \small
+    % Each parameter is identified by a distinct moment that is uniquely sensitive to it.
+\end{frame}
+% \note{This slide shows how each parameter is identified. The key insight is that we use orthogonal moments - each parameter has a primary identifying moment. For example, the three preference parameters are separately identified by the wage gap (scale), the share of fully remote workers (curvature), and the share of hybrid workers (dispersion). This ensures point identification.}
+
+% \begin{frame}{Target Moments}
+%     \begin{wideitemize}
+%         \item We target moments that capture key features of the remote work distribution and labor market outcomes:
+%     \end{wideitemize}
+%     
+%     \vspace{0.5cm}
+%     
+%     \begin{columns}[T]
+%         \begin{column}{0.48\textwidth}
+%             \textbf{Remote Work Distribution:}
+%             \begin{itemize}
+%                 \item Average fraction of remote work ($\bar{\alpha}$)
+%                 \item Fraction of workforce that is full in-person
+%                 \item Variance of remote work
+%             \end{itemize}
+%             
+%             \vspace{0.5cm}
+%             
+%             \textbf{Technology Distribution:}
+%             \begin{itemize}
+%                 \item Average teleworkability ($\bar{\psi}$)
+%             \end{itemize}
+%         \end{column}
+%         
+%         \begin{column}{0.48\textwidth}
+%             \textbf{Wage Distribution:}
+%             \begin{itemize}
+%                 \item Mean and variance of log wages
+%                 \item P90/P10 wage ratio
+%             \end{itemize}
+%             
+%             \vspace{0.5cm}
+%             
+%             \textbf{Sorting \& Selection:}
+%             \begin{itemize}
+%                 \item Wage-$\alpha$ relationship (slope and curvature)
+%                 \item $\alpha$-$\psi$ relationship (slope and curvature)
+%                 \item Job filling rate
+%             \end{itemize}
+%         \end{column}
+%     \end{columns}
+% \end{frame}
+% \note{Walk through the target moments. Emphasize that we target not just first moments, but also dispersion, sorting patterns, and the relationship between wages, remote work, and teleworkability.}
+
+\begin{frame}{Parameter Estimates: A Structural Shift from 2019 to 2024}
+    \frametitle{Parameter Estimates: A Structural Shift from 2019 to 2024}
+    
+    \begin{columns}[T] % align columns
+    
+        % --- LEFT COLUMN: THE TABLE ---
+        \begin{column}{.6\textwidth}
+            % \resizebox{\linewidth}{!}{
+                \fontsize{7}{9}\selectfont
+    \begin{tabular}{lcccc}
+    \toprule
+    \textbf{Parameter} & \textbf{2019} & \textbf{2024} & \textbf{Change (\%)} & \textbf{Contrib.} \\
+    \midrule
+    \textbf{Preferences} & & & & \textcolor{blue}{\textbf{57\%}} \\
+    \textcolor{blue}{$\chi$ (Amenity Curvature)} & \textcolor{blue}{0.634} & \textcolor{blue}{0.409} & \textcolor{blue}{-35.49\%} & \\
+    \textcolor{blue}{$\mu_z$ (Preference Dist. Mean)} & \textcolor{blue}{0.0088} & \textcolor{blue}{0.0098} & \textcolor{blue}{+12.29\%} & \\
+    \textcolor{blue}{$\sigma_z$ (Preference Dist. Std Dev)} & \textcolor{blue}{1.254} & \textcolor{blue}{1.629} & \textcolor{blue}{+29.89\%} & \\
+    \textbf{Technology} & & & & \textbf{33\%} \\
+    $\psi_0$ (Baseline Remote) & 0.392 & 0.571 & +45.66\% & \\
+    $\nu$ (Firm-Technology) & 0.032 & 0.039 & +21.88\% & \\
+    $\rho$ (Input Substitutability) & 0.999 & 0.999 & 0.00\% & \\ 
+    \textbf{Skill Distribution } & & & & \textbf{10\%} \\
+    $(h \sim Beta(a_h, b_h) )$ & & & & \\
+    $a_h$ & 4.912 & 4.209 & -14.31\% & \\
+    $b_h$ & 4.118 & 4.964 & +20.54\% & \\
+    \textbf{TFP} & & & & \textbf{---} \\
+    $A_1$ & 14.197 & 16.448 & +15.86\% & \\ \bottomrule
+  \end{tabular}
+            % }
+        \end{column}%
+        \hfill%
+        
+        % --- RIGHT COLUMN: THE INTERPRETATION ---
+        \begin{column}{.4\textwidth}
+            
+            \begin{wideitemize}
+                \item \textbf{\textcolor{blue}{Preferences Increased}}   
+                    \begin{itemize}
+                        \item Preferences became more \textit{flat}.
+                        \item Mean taste for flexibility went up.
+                        \item Taste dispersion increased.
+                    \end{itemize}
+            \end{wideitemize}
+            
+        \end{column}%
+        
+    \end{columns}
+\end{frame}
+
+
+\begin{frame}[noframenumbering]{Parameter Estimates: A Structural Shift from 2019 to 2024}
+    \frametitle{Parameter Estimates: A Structural Shift from 2019 to 2024}
+    
+    \begin{columns}[T] % align columns
+    
+        % --- LEFT COLUMN: THE TABLE ---
+        \begin{column}{.6\textwidth}
+            % \resizebox{\linewidth}{!}{
+                \fontsize{7}{9}\selectfont
+    \begin{tabular}{lcccc}
+    \toprule
+    \textbf{Parameter} & \textbf{2019} & \textbf{2024} & \textbf{Change (\%)} & \textbf{Contrib.} \\
+    \midrule
+    \textbf{Preferences} & & & & \textbf{57\%} \\
+    $\chi$ (Amenity Curvature) & 0.634 & 0.409 & -35.49\% & \\
+        $\mu_z$ (Dist. Mean) & 0.0088 & 0.0098 & +12.29\% & \\
+        $\sigma_z$ (Dist. Std Dev) & 1.254 & 1.629 & +29.89\% & \\
+    \textbf{Technology} & & & & \textcolor{red}{\textbf{33\%}} \\
+    \textcolor{red}{$\psi_0$ (Baseline Remote)} & \textcolor{red}{0.392} & \textcolor{red}{0.571} & \textcolor{red}{+45.66\%} & \\
+        \textcolor{red}{$\nu$ (Firm-Technology)} & \textcolor{red}{0.032} & \textcolor{red}{0.039} & \textcolor{red}{+21.88\%} & \\
+        \textcolor{red}{$\rho$ (Input Substitutability)} & \textcolor{red}{0.999} & \textcolor{red}{0.999} & \textcolor{red}{0.00\%} & \\
+    \textbf{Skill Distribution } & & & & \textbf{10\%} \\
+    $(h \sim Beta(a_h, b_h) )$ & & & & \\
+    $a_h$ & 4.912 & 4.209 & -14.31\% & \\
+    $b_h$ & 4.118 & 4.964 & +20.54\% & \\
+    \textbf{TFP} & & & & \textbf{---} \\
+    $A_1$ & 14.197 & 16.448 & +15.86\% & \\ \bottomrule
+  \end{tabular}
+            % }
+        \end{column}%
+        \hfill%
+        
+        % --- RIGHT COLUMN: THE INTERPRETATION ---
+        \begin{column}{.4\textwidth}
+            
+            \begin{wideitemize}
+                \item \textbf{\textcolor{blue}{Preference Increased}}
+            \end{wideitemize}
+            
+            
+            \begin{wideitemize}
+                \item \textbf{\textcolor{red}{Technology Improved:}}
+                \begin{itemize}
+                    \item $\uparrow \psi_0$ everyone became more efficient at remote work.
+                    \item $\uparrow \nu$ the improvement is larger for high $\psi$.
+                    \item Not a noticeable change in $\rho$.
+                \end{itemize}
+            \end{wideitemize}
+            
+        \end{column}%
+        
+    \end{columns}
+
+\end{frame}
+
+% --- Speaker Notes for this slide ---
+% \note{
+% This is the main results table. Don't walk through every number. Focus on the story told by the right-hand column.
+
+% 1.  **Start with the biggest finding:** The massive preference shock. Use the powerful, intuitive statistic: "The median worker's taste for flexibility was ten times higher in 2024." This is the core of the "Great Re-Valuation" story.
+
+% 2.  **Second, discuss the technology adaptation:** Explain that the production process also changed. The key takeaway is that work became more substitutable, and the link between skill and remote productivity became much stronger.
+
+% 3.  **Finally, mention the change in market structure:** Briefly note that the labor market became more costly for firms, consistent with a tighter, post-pandemic environment.
+% }
+
+\begin{frame}{Model Fit}
+    \begin{table}[h!]
+        \fontsize{9}{11}\selectfont
+    \centering
+    \label{tab:model_fit}
+    \begin{tabular}{lcc|cc}
+        \toprule
+            & \multicolumn{2}{c|}{\textbf{2019}} & \multicolumn{2}{c}{\textbf{2024}} \\
+            \textbf{Moment} & \textbf{Data} & \textbf{Model} & \textbf{Data} & \textbf{Model} \\
+            \midrule
+            Mean Log Wage & 3.028 & 3.046 & 3.105 & 3.104 \\
+            Variance of Log Wage & 0.416 & 0.493 & 0.341 & 0.462 \\
+            P90/P10 Log Wage Ratio & 1.607 & 1.716 & 1.530 & 1.627 \\
+            Mean $\psi$ & 0.177 & 0.155 & 0.198 & 0.192 \\
+            Mean $\alpha$ & 0.064 & 0.068 & 0.178 & 0.135 \\
+            Var $\alpha$ & 0.019 & 0.012 & 0.094 & 0.079 \\
+            Full In-Person Share & 0.881 & 0.885 & 0.771 & 0.792 \\
+            $\alpha-\psi$ Slope & 0.186 & 0.275 & 0.490 & 0.802 \\
+            Job Filling Rate & 0.807 & 0.592 & 0.704 & 0.544 \\
+            Wage-$\alpha$ Slope & 0.108 & -0.017 & 0.163 & -0.141 \\
+            Wage-$\alpha$ Curvature & -0.022 & -1.182 & -0.598 & -0.314 \\
+            Wage-$\psi$ Slope & 0.615 & 1.45 &  0.656 & 1.70  \\
+            Wage-$\psi$ Curvature & -0.282 & -1.182 & -0.04 & -0.314 \\
+            \bottomrule
+    \end{tabular}
+
+\end{table}
+
+\end{frame}
+% \note{}
+
+
+\begin{frame}{}
+    \title{Model Fit}
+    \begin{center}
+        \only<1>{\includegraphics[width=0.9\textwidth]{/project/high_tech_ind/why_remote_work_stuck/presentations/figures/model_data_grouped_bars_styled_v2.png}}
+    \end{center}
+\end{frame}
+
+% \note{
+%     "Before we conclude, let's visualize the key outcomes of our analysis."
+    
+%     (CLICK - First slide shows baseline comparison)
+%     "First, we see the stark difference between 2019 and 2024. The distribution has shifted dramatically from predominantly in-person work to a much more diverse landscape with substantial shares of hybrid and fully remote arrangements."
+    
+%     (CLICK - Second slide shows evolution/decomposition)
+%     "And here we see how different factors contributed to this evolution. This is the outcome that our model successfully explains through the combination of technological improvements, which account for 33% of the change, and preference shifts, which account for 57%, with the remaining 10% coming from changes in the skill distribution."
+% }
+
+
+\begin{frame}{Distribution of Teleworkability ($\psi$)}
+    \begin{center}
+        \includegraphics[width=0.8\textwidth]{/project/high_tech_ind/structural_model_standalone/results/reporting/figures/psi_distribution_comparison_2024.png}
+    \end{center}
+\end{frame}
+
+\begin{frame}[label=main_decomposition]{Decomposition of Changes in Remote Work}
+    \frametitle{Decomposition of Changes in Remote Work}
+    \begin{columns}[T]
+        \begin{column}{0.35\textwidth}
+         \begin{itemize}
+    \item[\textbf{1.}]<1-> Total Change to Explain:
+    \begin{itemize}
+        \item 16.0\% - 6.6\% = 9.4\%.
+        \item Represents 100\%.
+    \end{itemize}
+    \item[\textbf{2.}]<2-> + Returns to Skill \hfill 9.6\%
+    \vspace{0.5em}
+    \item[\textbf{3.}]<3-> + Technology \hfill 33.0\%
+    \vspace{0.5em}
+    \item[\textbf{4.}]<4-> + Preferences \hfill 57.4\%
+    \vspace{0.5em}
+    
+\end{itemize}
+            
+            % \vspace{1em}
+            % \uncover<4->{
+            % \begin{block}{Final Decomposition}
+            %     \begin{itemize}
+            %         \item Technology: \textbf{33\%}
+            %         \item Preferences: \textbf{57\%}
+            %         \item Demographics: \textbf{10\%}
+            %     \end{itemize}
+            % \end{block}
+            % }
+        \end{column}
+        
+        \begin{column}{0.65\textwidth}
+            \centering
+            \only<1>{\includegraphics[width=\textwidth]{/project/high_tech_ind/structural_model_standalone/results/reporting/figures/decomposition_alpha_step1.png}}
+            \only<2>{\includegraphics[width=\textwidth]{/project/high_tech_ind/structural_model_standalone/results/reporting/figures/decomposition_alpha_step2.png}}
+            \only<3>{\includegraphics[width=\textwidth]{/project/high_tech_ind/structural_model_standalone/results/reporting/figures/decomposition_alpha_step3.png}}
+            \only<4>{\includegraphics[width=\textwidth]{/project/high_tech_ind/structural_model_standalone/results/reporting/figures/decomposition_alpha_step4.png}}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+% \note{
+%     "We now arrive at the main quantitative result of the paper: the decomposition of the drivers behind the rise in remote work."
+
+%     (CLICK - Step 1) "Starting from the 2019 baseline of 6.8\% remote work share..."
+    
+%     (CLICK - Step 2) "We first add the technology changes, which account for a substantial portion of the increase..."
+    
+%     (CLICK - Step 3) "Then we add the preference changes..."
+    
+%     (CLICK - Step 4) "And finally we see the full decomposition showing how different factors contributed to reaching the 2024 level of 13.5\%."
+
+%     "This tells us that workers always valued flexibility—as we saw from the high willingness-to-pay statistics—but technological improvements were the binding constraint that finally made widespread remote work feasible and productive."
+% }
+
+% \begin{frame}{Technology Cascade: Which Parameters Drive the Change?}
+%     \frametitle{Adding 2024 Technology Parameters to 2019 Baseline}
+%     \begin{center}
+%         \includegraphics[width=0.85\textwidth]{/project/high_tech_ind/searching-flexibility/presentations/figures/fig-tech_cascade_extensive.pdf}
+%     \end{center}
+% \end{frame}
+
+% \note{
+%     "To dig deeper into the technology story, this slide shows a cascade analysis where we add 2024 technology parameters one at a time to the 2019 baseline."
+    
+%     "Starting from the 2019 baseline, we sequentially add: first the substitution elasticity rho, then the input elasticities phi and nu, and finally the remote productivity parameter psi-zero."
+    
+%     "This helps us understand which specific technological changes were most important in enabling the rise of remote work. We can see how each parameter group contributes incrementally to the overall technology effect."
+% }
+
+
+\section{Conclusion}
+% \begin{transitionframe}
+%   \begin{center}
+%     { \Huge \textcolor{black}{Conclusion}}
+%   \end{center}
+% \end{transitionframe}
+\begin{frame}{Conclusion}
+    \begin{wideitemize}
+        \item \textbf{Research Question:} What drove the persistent rise in remote work post-pandemic?
+        
+        \vspace{0.3cm}
+        
+        \item \textbf{Our Approach:}
+        \begin{itemize}
+            \item Built a continuous measure of occupational teleworkability ($\psi$)
+            \item Developed a structural search model with heterogeneous workers and firms
+            \item Estimated the model separately for 2019 and 2024 to identify structural changes
+        \end{itemize}
+        
+        \vspace{0.3cm}
+        
+        \item \textbf{Main Finding:} The rise in remote work reflects \textbf{both} preference and technology channels:
+        \begin{itemize}
+            \item \textcolor{blue}{\textbf{Preference shifts}} account for \textbf{57\%} of the increase
+            \item \textcolor{red}{\textbf{Technology improvements}} explain \textbf{33\%}
+            % \item Changes in skill distribution contribute \textbf{10\%}
+        \end{itemize}
+        
+        \vspace{0.3cm}
+        
+        \item \textbf{Policy Implication:}
+        \begin{itemize}
+            \item The shift to remote work is driven by genuine preference changes, not just technological adaptations. 
+            \item Suggests it's likely to persist.
+            \item  
+        \end{itemize}
+    \end{wideitemize}
+\end{frame}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+% APPENDIX
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%%
+\appendix
+\begin{frame}[noframenumbering]
+  \begin{center}
+    { \Huge \textcolor{black}{Thank You!}}
+  \end{center}
+\end{transitionframe}
+
+%==============================================================================
+% NEW SLIDE: Appendix Navigation
+%==============================================================================
+% \begin{frame}[noframenumbering]{Appendix: Navigation}
+%     \frametitle{Appendix Roadmap}
+    
+%     \begin{columns}[T]
+%         \begin{column}{0.5\textwidth}
+%             \textbf{A. Index Construction}
+%             \begin{itemize}
+%                 \item \hyperlink{appendix_index_details}{Construction Details}
+%                 \item \hyperlink{appendix_index_performance}{Performance Metrics}
+%                 \item \hyperlink{appendix_feature_importance}{Feature Importance}
+%                 \item \hyperlink{appendix_index_distribution}{Index Distribution}
+%             \end{itemize}
+            
+%             \vspace{1em}
+            
+%             \textbf{B. Empirical Robustness}
+%             \begin{itemize}
+%                 \item \hyperlink{app_full_regression}{Full Regression Tables}
+%                 \item \hyperlink{appendix_fact2_dispersion}{Within-Occupation Variation}
+%                 \item \hyperlink{appendix_alternative_specs}{Alternative Specifications}
+%             \end{itemize}
+%         \end{column}
+        
+%         \begin{column}{0.5\textwidth}
+%             \textbf{C. Model Details}
+%             \begin{itemize}
+%                 \item \hyperlink{app:equilibrium_details}{Equilibrium Conditions}
+%                 \item \hyperlink{appendix_flow_surplus}{Flow Surplus}
+%                 \item \hyperlink{appendix_value_match}{Value Functions}
+%                 \item \hyperlink{appendix_estimation_details}{Estimation Algorithm}
+%             \end{itemize}
+            
+%             \vspace{1em}
+            
+%             \textbf{D. Additional Results}
+%             \begin{itemize}
+%                 \item \hyperlink{appendix_skill_heterogeneity}{Heterogeneity by Skill}
+%                 \item \hyperlink{appendix_tech_only}{Tech-Only Counterfactual}
+%                 \item \hyperlink{appendix_pref_only}{Preference-Only Counterfactual}
+%             \end{itemize}
+%         \end{column}
+%     \end{columns}
+\end{frame}
+
+%==============================================================================
+% SECTION A: INDEX CONSTRUCTION
+%==============================================================================
+
+\begin{frame}[noframenumbering,label=appendix_index_details]{Appendix A1: Index Construction - Data Sources \hfill \hyperlink{psi_index_2}{\beamerbutton{Back}}}
+    
+    \textbf{O*NET Occupational Characteristics (Predictors):}
+    \begin{itemize}
+        \item \textbf{Work Activities:} 41 task-level characteristics
+        \begin{itemize}
+            \item Examples: Analyzing Data, Working with Computers, Face-to-Face Discussions
+        \end{itemize}
+        \item \textbf{Work Context:} 57 environmental conditions
+        \begin{itemize}
+            \item Examples: Physical Proximity, Deal with External Customers, Freedom to Make Decisions
+        \end{itemize}
+        \item \textbf{Skills:} 35 worker capabilities 
+        \item \textbf{Abilities:} 52 worker capacities 
+    \end{itemize}
+    
+    \vspace{1em}
+    
+    \textbf{BLS Occupational Requirements Survey (Training Labels):}
+    \begin{itemize}
+        \item Survey of $\sim$800 occupations (2023 wave)
+        \item Direct measurement: ``What percentage of workers in this occupation can telework?''
+        \item Provides ground truth for $\psi \in [0,1]$
+    \end{itemize}
+    
+    \vspace{0.5em}
+\end{frame}
+
+\begin{frame}[noframenumbering,label=appendix_index_performance]{Appendix A2: Index Construction - Model Performance \hfill \hyperlink{psi_index_2}{\beamerbutton{Back}}}
+    
+    % \begin{columns}[T]
+        % \begin{column}{0.5\textwidth}
+            \textbf{Stage 1: Binary Classification}
+            \begin{itemize}
+                \item \textbf{F1 Score:} 0.915
+                % \item \textbf{Accuracy:} 0.XX
+                % \item \textbf{Precision:} 0.XX
+                % \item \textbf{Recall:} 0.XX
+            \end{itemize}
+            
+            \vspace{1em}
+            
+            \textbf{Stage 2: Continuous Prediction}
+            \begin{itemize}
+                \item \textbf{MAE:} 0.055 (5.5\% error)
+                \item \textbf{MAE (non-zero):} 0.116
+                \item \textbf{Correlation:} 0.832
+                % \item \textbf{$R^2$:} 0.XX
+            \end{itemize}
+        % \end{column}
+        
+        % \begin{column}{0.5\textwidth}
+        %     % TODO: Add scatter plot of predicted vs actual
+        %     \centering
+        %     \textcolor{gray}{[Predicted vs Actual Scatter Plot]}
+            
+        %     \vspace{2em}
+            
+        %     % TODO: Add comparison table
+        %     \textcolor{gray}{[Comparison vs Other Measures]}
+        % \end{column}
+    % \end{columns}
+    
+    \vspace{1em}
+    \textbf{Model Selection:} Random Forest chosen after testing 49 classifier-regressor combinations
+\end{frame}
+
+\begin{frame}[noframenumbering,label=appendix_feature_importance]{Feature Importance \hfill \hyperlink{psi_index_2}{\beamerbutton{Back}}}
+    \begin{itemize}
+        \item \textbf{Mean Decrease in Impurity (MDI)}: higher $\implies$ classification more certain.
+        
+    \end{itemize}
+    \begin{center}
+        \includegraphics[width=0.95\textwidth]{../../manuscript/figures/comparative_feature_importance.png}
+        \vspace{0.5em}
+
+        % define orange color locally
+        \definecolor{orange}{RGB}{230,85,13}
+
+        \small
+        \textcolor{green}{\textbf{Green:} increases teleworkability} \quad\quad
+        \textcolor{orange}{\textbf{Orange:} decreases teleworkability}
+    \end{center}
+\end{frame}
+
+\begin{frame}[noframenumbering,label=appendix_index_distribution]{Appendix A4: Index Distribution \& Examples \hfill \hyperlink{psi_index_2}{\beamerbutton{Back}}}
+    
+    \begin{center}
+        \small
+        \begin{tabular}{lcc}
+            \toprule
+            \textbf{Top 10 Occupations} & \textbf{Avg $\psi$} & \textbf{Sample of Occupations with $\psi = 0$} \\
+            \midrule
+            Web Programers & 1.0 & Construction Trades Workers \\
+            Lawyers, Judges, and Related Workers & 0.824 & Entertainment Attendants \\
+            Advertising, Marketing, PR, Sales Mgrs & 0.695 & Farming/Fishing Supervisors \\
+            Sales Reps, Wholesale \& Manufacturing & 0.605 & Forest, Conservation Workers \\
+            Mathematical Science Occupations & 0.590 & Metal/Plastic Workers \\
+            Operations Specialties Managers & 0.580 & Other Teachers/Instructors \\
+            Architects, Surveyors, Cartographers & 0.571 & Protective Service Supervisors \\
+            Physical Scientists & 0.569 & Food Preparation Workers \\
+            Financial Specialists & 0.519 & Material Moving Workers \\
+            Sales Representatives, Services & 0.478 & Firefighting Workers \\
+            \midrule
+            \multicolumn{3}{l}{\textbf{$\mathbb{E}[\psi \mid \psi > 0] = 0.215$} \hspace{4cm} \textbf{Share $\psi = 0$: 26.1\%}} \\
+            \bottomrule
+        \end{tabular}
+    \end{center}
+\end{frame}
+
+
+\begin{frame}[noframenumbering,label=appendix_fact3_dispersion]{Large Within-Occupation Dispersion \hfill \hyperlink{main_fact3}{\beamerbutton{Back}}}
+    \begin{columns}[T]
+        % Left Column: Narrative
+        \begin{column}{0.4\textwidth}
+            % \begin{alertblock}{The Puzzle}
+            %     Why do similar people in the same job make different choices?
+            % \end{alertblock}
+            \begin{itemize}
+                \item Within a single, narrowly-defined occupation, we see a wide variety of work arrangements.
+                \item \textbf{The Implication:} This is strong evidence for the role of \highlight{idiosyncratic taste heterogeneity} ($z$) in driving choices.
+            \end{itemize}
+            
+        \end{column}
+        
+        % Right Column: The KDE Plots
+        \begin{column}{0.6\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{/project/high_tech_ind/why_remote_work_stuck/manuscript/figures/top_occupations_alpha_kde.pdf}
+        \end{column}
+    \end{columns}
+\end{frame}
+
+\begin{frame}[noframenumbering,label=appendix_fact3_quartile]{Hybrid Work is Common in Teleworkable Jobs  \hfill \hyperlink{main_fact3}{\beamerbutton{Back}}}
+\begin{columns}[T]
+        % Left Column: Narrative
+        \begin{column}{0.3\textwidth}
+            \begin{wideitemize}
+                \vspace{1cm}
+                
+                \item<1-> Mass in the interior is $\approx 30\%$
+                
+        
+            \end{wideitemize}
+        \end{column}
+        
+        % Right Column: The Histogram
+        \begin{column}{0.7\textwidth}
+            \centering
+            \includegraphics[width=\textwidth]{/project/high_tech_ind/why_remote_work_stuck/manuscript/figures/alpha_histogram_top_decile_both_periods.pdf}
+        \end{column}
+    \end{columns}      
+\end{frame}
+
+% \begin{frame}{Appendix: Fr\'{e}chet Tractability}
+%     \label{app:frechet_math}
+%     \frametitle{Appendix: Fr\'{e}chet Tractability}
+%     \begin{wideitemize}
+%         \item The inclusive value $\pi(h, \psi)$ is computed by integrating over three regions of the taste shock $z$.
+%         $$
+%         \begin{aligned}
+%         \pi(h, \psi) = & \int_{0}^{z_L} \! \dots \, dz + \int_{z_L}^{z_H} \! \dots \, dz + \int_{z_H}^{\infty} \! \dots \, dz
+%         \end{aligned}
+%         $$
+%         \item The Fr\'{e}chet distribution is used because the integrals over the two "corner" regions have closed-form solutions using partial expectations.
+%         \item For a Fr\'{e}chet-distributed random variable $Z$, the expectations over the tails are given by:
+%         $$ \mathbb E \! \big[Z \,;\, Z \le t \big] = c_0^{1/\mu} \, \Gamma \! \left(1-\frac{1}{\mu}, \frac{c_0}{t^{\mu}}\right) $$
+%         $$ \mathbb E \! \big[Z \,;\, Z \ge t \big] = c_0^{1/\mu} \, \gamma \! \left(1-\frac{1}{\mu}, \frac{c_0}{t^{\mu}}\right) $$
+%         where $\Gamma(\cdot,\cdot)$ and $\gamma(\cdot,\cdot)$ are the upper and lower incomplete gamma functions.
+%         \item This leaves only the integral over the interior hybrid region to be computed numerically, dramatically speeding up the estimation.
+%     \end{wideitemize}
+% \end{frame}
+
+\begin{frame}[noframenumbering,label=app:equilibrium_details]{Appendix: Equilibrium Details \hfill \hyperlink{main_surplus_slide}{\beamerbutton{Back}}}
+    \begin{itemize}
+        \item \textbf{Value of Unemployment:}
+        $$ U(h)(1 - \beta) = b(h) + \beta p(\theta)\xi \int \max\{0, S(h,\psi')\} d\Gamma_v(\psi') $$
+        \item \textbf{Vacancy Creation (Free Entry):} Firms post vacancies until the marginal cost equals the expected marginal benefit.
+        $$ \kappa'(v(\psi)) = q(\theta)(1-\xi)\int_{\mathcal{H}} \max\{0, S(h,\psi) \} \frac{u(h)}{L}dh$$
+        \item \textbf{Steady-State Flows:} Job creation must equal job destruction.
+        $$ \underbrace{\delta \cdot (1-L)}_{\text{Job Destruction}} = \underbrace{p(\theta) \cdot L \cdot \mathbb{P}(\text{Accept})}_{\text{Job Creation}} $$
+    \end{itemize}
+\end{frame}
+
+% \begin{frame}[noframenumbering]{Appendix: CES Derivative}
+%     \frametitle{Appendix: CES Derivative}
+%     \begin{wideitemize}
+%         \item The derivative of the production function with respect to $\alpha$ is used to find the optimal arrangement.
+%         \item Let $\mathrm{TFP}(h)=A_0+A_1 h$ and $G(\alpha)=(1-\alpha)^\rho+g(h,\psi)\,\alpha^\rho$. Then:
+%         $$
+%         \frac{\partial Y}{\partial \alpha}
+%         =\mathrm{TFP}(h) \cdot G(\alpha)^{\frac{1}{\rho}-1}
+%         \cdot \Big[-(1-\alpha)^{\rho-1}+g(h,\psi)\,\alpha^{\rho-1}\Big].
+%         $$
+%     \end{wideitemize}
+% \end{frame}
+
+
+% \begin{frame}[noframenumbering]{Appendix: Computing the Expected Surplus}\label{app:expectation_details}
+%     \frametitle{Appendix: Computing the Expected Surplus}
+%     \begin{wideitemize}
+%         \item The expectation $\pi(h, \psi) = \mathbb{E}_{z}[\dots]$ is computed by integrating over the three regions of the taste shock `z` defined by the thresholds $z_L$ and $z_H$.
+%         $$
+%         \begin{aligned}
+%         \pi(h, \psi) = & \underbrace{\int_{0}^{z_L} \! \dots \, dz}_{\text{In-Person}} + \underbrace{\int_{z_L}^{z_H} \! \dots \, dz}_{\text{Hybrid}} + \underbrace{\int_{z_H}^{\infty} \! \dots \, dz}_{\text{Remote}}
+%         \end{aligned}
+%         $$
+%         \item We use the Fréchet distribution because the integrals for the in-person and remote "corner" solutions have fast, closed-form solutions using its partial expectation formulas.
+%         \item This leaves only the integral over the interior hybrid region to be computed numerically, which makes the model computationally tractable.
+%     \end{wideitemize}
+% \end{frame}
+% Flow Surplus
+\begin{frame}[noframenumbering,label=appendix_flow_surplus]{Appendix: Flow Surplus ($s(h,\psi)$) \hfill \hyperlink{main_surplus_slide}{\beamerbutton{Back}}}
+    
+    \textbf{Flow Surplus Definition:}
+    
+    $$ s(h, \psi) = \underbrace{\mathbb{E}_{z} \left[ \max_{\alpha \in [0,1]} \left\{ Y(\alpha \mid \psi, h) + z \cdot A(\alpha) \right\} \right]}_{\text{Expected Match Value}} - \underbrace{b(h)}_{\text{Home Production}}$$
+    
+    
+    \textbf{Home Production:}
+
+    We assume the value of home production is proportional to the average total flow value a worker of that skill type could generate in the market:
+    $$ b(h) = b \cdot \mathbb{E}_{\psi}[\pi(h, \psi)] $$
+    
+\end{frame}
+% Value of a Match
+\begin{frame}[noframenumbering,label=appendix_value_match]{Appendix: Value of a Match and Unemployment \hfill \hyperlink{main_surplus_slide}{\beamerbutton{Back}}}
+    
+    \textbf{Bellman Equation for a Match ($J(h,\psi)$)}: 
+        The joint value of a match, $J(h, \psi)$, is the present discounted value of all future returns:
+        $$ J(h, \psi) = s(h,\psi) + \beta \left[ (1-\delta)J(h,\psi) + \delta U(h) \right] $$
+    
+    
+    \textbf{Bellman Equation for Unemployment ($U(h)$)}
+        The value of unemployment consists of the current flow benefit, $b(h)$, plus the expected value from job search:
+        $$ U(h)(1 - \beta) = b(h) + \beta p(\theta)\xi \int \max\{0, S(h,\psi')\} d\Gamma_v(\psi') $$
+    
+\end{frame}
+
+\begin{frame}[noframenumbering,label=appendix_wage_equation]{Appendix: Wage Equation Derivation \hfill \hyperlink{main_surplus_slide}{\beamerbutton{Back}}}
+    
+    \textbf{Step 1: Worker's Bellman Equation}
+    
+    The worker's value in a match includes wage, amenity value, and continuation:
+    $$ W(h, \psi) = \left( w + z \cdot \mathcal{A}(\alpha^*) \right) + \beta(1-\delta)W(h,\psi) + \beta\delta U(h) $$
+    
+    \vspace{0.5em}
+    
+    \textbf{Step 2: Solve for Wage}
+    
+    Rearranging to isolate $w$:
+    $$ w = (1 - \beta(1-\delta))W(h,\psi) - \beta\delta U(h) - z \cdot \mathcal{A}(\alpha^*) $$
+    
+    \vspace{0.5em}
+    
+    \textbf{Step 3: Apply Nash Bargaining}
+    
+    Nash bargaining gives: $W(h, \psi) = U(h) + \xi S(h, \psi)$. Substituting:
+    
+    {\small
+    $$ w^*(h, \psi; \alpha^*) = \underbrace{(1-\beta(1-\delta))[U(h) + \xi S(h,\psi)] - \beta\delta U(h)}_{\text{Base Wage (constant in $\alpha$)}} - \underbrace{z \cdot \mathcal{A}(\alpha^*)}_{\text{Amenity Deduction}} $$
+    }
+    
+    
+\end{frame}
+
+\begin{frame}[noframenumbering,label=app_full_regression]{Appendix: Full Wage Premium Regressions \hfill \hyperlink{main_fact1_psi}{\beamerbutton{Back}}}
+    \begin{center}
+       
+        \tiny
+        \input{/project/high_tech_ind/why_remote_work_stuck/manuscript/tables/tab-wage_model_pre_post_comparison.tex}
+
+        % This is the table code you provided
+        % \begin{tabular}{lrrr}
+        %     \toprule
+        %     & \multicolumn{3}{c}{$\log(\text{Wage})$} \\ 
+        %     \cmidrule(lr){2-4} 
+        %     % & (1) & (2) & (3) \\ 
+        %     \midrule
+        %     Remote Work Intensity $(\alpha)$ & 0.342*** & 0.573*** & 0.351*** \\ 
+        %     & (0.033) & (0.020) & (0.035) \\ 
+        %     Squared Remote Work Intensity $(\alpha)$ & -0.170* & -0.435*** & -0.221** \\ 
+        %     & (0.069) & (0.020) & (0.074) \\ 
+        %     Post-Pandemic Indicator $\times$ Remote Work Intensity $(\alpha)$ & & & 0.218*** \\ 
+        %     & & & (0.039) \\ 
+        %     Post-Pandemic Indicator $\times$ Squared Remote Work Intensity $(\alpha)$ & & & -0.210** \\ 
+        %     & & & (0.077) \\ 
+        %     Teleworkability Index $(\psi)$ & 0.481*** & 0.392*** & 0.522*** \\ 
+        %     & (0.029) & (0.031) & (0.026) \\ 
+        %     Squared Teleworkability Index $(\psi^2)$ & -0.327*** & -0.065 & -0.314*** \\ 
+        %     & (0.036) & (0.038) & (0.033) \\ 
+        %     Post-Pandemic Indicator $\times$ Teleworkability Index $(\psi)$ & & & -0.178*** \\ 
+        %     & & & (0.025) \\ 
+        %     Post-Pandemic Indicator $\times$ Squared Teleworkability Index $(\psi^2)$ & & & 0.272*** \\ 
+        %     & & & (0.034) \\ 
+        %     \midrule
+        %     Year Fixed Effects & Yes & Yes & Yes \\ 
+        %     State Fixed Effects & Yes & Yes & Yes \\ 
+        %     Occupation Fixed Effects & Yes & Yes & Yes \\ 
+        %     \midrule
+        %     Observations & 181,914 & 177,794 & 359,708 \\ 
+        %     $R^2$ & 0.437 & 0.410 & 0.421 \\ 
+        %     $R^2_{\text{Within}}$ & 0.152 & 0.137 & 0.143 \\ 
+        %     Sample: & Pre-Pandemic & Post-Pandemic & Pooled with Interactions \\ 
+        %     Years: & 2018-2019 & 2023-2024 & 2018-2019, 2023-2024 \\ 
+        %     Individual Controls: & Yes & Yes & Yes \\ 
+        %     \bottomrule
+        % \end{tabular}
+        
+    \end{center}
+\end{frame}
+\end{document}

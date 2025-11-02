@@ -1,0 +1,27 @@
+variable,description,type,purpose
+year,Survey year (from sampled individual),"CategoricalValue{Int64, UInt32}",Identifier
+u_h,"Uniform[0,1] draw for worker type h (for model simulation)",Float64,ModelSim
+u_psi,"Uniform[0,1] draw for firm type ψ (for model simulation)",Float64,ModelSim
+u_alpha,"Uniform[0,1] draw for work arrangement α (for model simulation)",Float64,ModelSim
+logwage,Log real wage (from sampled individual),"Union{Missing, Float64}",Outcome
+experience,Work experience (age - education - 6),Float64,Control
+age,Age in years (from sampled individual),Float64,Control
+sex,"Sex code (1=male, 2=female) - categorical for FE","CategoricalValue{String7, UInt32}",FE
+race,"Race code (100=white, 200=black, other) - categorical for FE","CategoricalValue{Int64, UInt32}",FE
+educ,Education level code (CPS EDUC),Int64,FE
+educ_years,Years of education (continuous),Int64,Control
+education_harmonized,Education harmonized categorical (for FE),"CategoricalValue{String15, UInt32}",FE
+statefip,State FIPS code (for FE),"CategoricalValue{Int64, UInt32}",FE
+ind,Industry code (for FE),"CategoricalValue{Int64, UInt32}",FE
+occsoc_minor,Minor occupation code (for FE),"CategoricalValue{String, UInt32}",FE
+wtfinl,Survey weight (WTFINL from CPS),Float64,Weight
+male,=1 if male (regression control),Int64,Control
+hs,=1 if high school graduate (regression control),Int64,Control
+some_college,=1 if some college education (regression control),Int64,Control
+college,=1 if bachelor's degree (regression control),Int64,Control
+graduate,=1 if graduate degree (regression control),Int64,Control
+white,=1 if white race (regression control),Int64,Control
+black,=1 if black race (regression control),Int64,Control
+other_race,=1 if other race (regression control),Int64,Control
+high_skill,=1 if college educated or higher (analysis),Bool,Analysis
+young,=1 if age <= 35 (analysis),Bool,Analysis

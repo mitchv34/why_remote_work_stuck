@@ -1,0 +1,2041 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.7.32">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="author" content="Mitchell Valdes-Bobes">
+<meta name="author" content="Anna Lukianova">
+<meta name="dcterms.date" content="2025-09-16">
+
+<title>The Great Re-Valuation: Preferences, Technology, and the Rise of Remote Work</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for citations */
+div.csl-bib-body { }
+div.csl-entry {
+  clear: both;
+  margin-bottom: 0em;
+}
+.hanging-indent div.csl-entry {
+  margin-left:2em;
+  text-indent:-2em;
+}
+div.csl-left-margin {
+  min-width:2em;
+  float:left;
+}
+div.csl-right-inline {
+  margin-left:2em;
+  padding-left:1em;
+}
+div.csl-indent {
+  margin-left: 2em;
+}</style>
+
+
+<script src="0_index_files/libs/clipboard/clipboard.min.js"></script>
+<script src="0_index_files/libs/quarto-html/quarto.js" type="module"></script>
+<script src="0_index_files/libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="0_index_files/libs/quarto-html/popper.min.js"></script>
+<script src="0_index_files/libs/quarto-html/tippy.umd.min.js"></script>
+<script src="0_index_files/libs/quarto-html/anchor.min.js"></script>
+<link href="0_index_files/libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="0_index_files/libs/quarto-html/quarto-syntax-highlighting-37eea08aefeeee20ff55810ff984fec1.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<script src="0_index_files/libs/bootstrap/bootstrap.min.js"></script>
+<link href="0_index_files/libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="0_index_files/libs/bootstrap/bootstrap-b9aedc3c581de397c3385a5acc9783b4.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<style>html{ scroll-behavior: smooth; }</style>
+
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN") {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
+
+</head>
+
+<body class="quarto-light">
+
+<div id="quarto-content" class="page-columns page-rows-contents page-layout-article">
+<div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+  <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#introduction" id="toc-introduction" class="nav-link active" data-scroll-target="#introduction"><span class="header-section-number">1</span> Introduction</a>
+  <ul class="collapse">
+  <li><a href="#empirical-evidence-three-puzzles-motivating-a-structural-approach" id="toc-empirical-evidence-three-puzzles-motivating-a-structural-approach" class="nav-link" data-scroll-target="#empirical-evidence-three-puzzles-motivating-a-structural-approach"><span class="header-section-number">1.1</span> <strong>Empirical Evidence: Three Puzzles Motivating a Structural Approach</strong></a></li>
+  <li><a href="#measuring-occupational-amenability-to-remote-work" id="toc-measuring-occupational-amenability-to-remote-work" class="nav-link" data-scroll-target="#measuring-occupational-amenability-to-remote-work"><span class="header-section-number">1.2</span> Measuring Occupational Amenability to Remote Work</a>
+  <ul class="collapse">
+  <li><a href="#the-landscape-of-remote-work-potential" id="toc-the-landscape-of-remote-work-potential" class="nav-link" data-scroll-target="#the-landscape-of-remote-work-potential"><span class="header-section-number">1.2.1</span> The Landscape of Remote Work Potential</a></li>
+  <li><a href="#worker-and-industry-characteristics" id="toc-worker-and-industry-characteristics" class="nav-link" data-scroll-target="#worker-and-industry-characteristics"><span class="header-section-number">1.2.2</span> Worker and Industry Characteristics</a></li>
+  </ul></li>
+  <li><a href="#data-sample-construction-and-limitations" id="toc-data-sample-construction-and-limitations" class="nav-link" data-scroll-target="#data-sample-construction-and-limitations"><span class="header-section-number">1.3</span> Data, Sample Construction, and Limitations</a>
+  <ul class="collapse">
+  <li><a href="#imputation-of-remote-work-status-alpha" id="toc-imputation-of-remote-work-status-alpha" class="nav-link" data-scroll-target="#imputation-of-remote-work-status-alpha"><span class="header-section-number">1.3.1</span> Imputation of Remote Work Status (<span class="math inline">\(\alpha\)</span>)</a></li>
+  <li><a href="#the-three-puzzles" id="toc-the-three-puzzles" class="nav-link" data-scroll-target="#the-three-puzzles"><span class="header-section-number">1.3.2</span> <strong>The Three Puzzles</strong></a></li>
+  <li><a href="#synthesizing-the-puzzles-and-motivating-the-structural-model" id="toc-synthesizing-the-puzzles-and-motivating-the-structural-model" class="nav-link" data-scroll-target="#synthesizing-the-puzzles-and-motivating-the-structural-model"><span class="header-section-number">1.3.3</span> <strong>Synthesizing the Puzzles and Motivating the Structural Model</strong></a></li>
+  </ul></li>
+  </ul></li>
+  <li><a href="#a-model-of-labor-search-with-heterogeneous-preferences-for-workplace-flexibility" id="toc-a-model-of-labor-search-with-heterogeneous-preferences-for-workplace-flexibility" class="nav-link" data-scroll-target="#a-model-of-labor-search-with-heterogeneous-preferences-for-workplace-flexibility"><span class="header-section-number">2</span> A Model of Labor Search with Heterogeneous Preferences for Workplace Flexibility</a>
+  <ul class="collapse">
+  <li><a href="#a-benchmark-model-with-homogeneous-preferences" id="toc-a-benchmark-model-with-homogeneous-preferences" class="nav-link" data-scroll-target="#a-benchmark-model-with-homogeneous-preferences"><span class="header-section-number">2.1</span> A Benchmark Model with Homogeneous Preferences</a></li>
+  <li><a href="#the-full-model-with-heterogeneous-preferences" id="toc-the-full-model-with-heterogeneous-preferences" class="nav-link" data-scroll-target="#the-full-model-with-heterogeneous-preferences"><span class="header-section-number">2.2</span> The Full Model with Heterogeneous Preferences</a></li>
+  <li><a href="#equilibrium" id="toc-equilibrium" class="nav-link" data-scroll-target="#equilibrium"><span class="header-section-number">2.3</span> Equilibrium</a>
+  <ul class="collapse">
+  <li><a href="#value-functions-and-surplus" id="toc-value-functions-and-surplus" class="nav-link" data-scroll-target="#value-functions-and-surplus"><span class="header-section-number">2.3.1</span> Value Functions and Surplus</a></li>
+  <li><a href="#vacancy-creation-and-market-tightness" id="toc-vacancy-creation-and-market-tightness" class="nav-link" data-scroll-target="#vacancy-creation-and-market-tightness"><span class="header-section-number">2.3.2</span> Vacancy Creation and Market Tightness</a></li>
+  <li><a href="#steady-state-flows" id="toc-steady-state-flows" class="nav-link" data-scroll-target="#steady-state-flows"><span class="header-section-number">2.3.3</span> Steady-State Flows</a></li>
+  </ul></li>
+  <li><a href="#wage-determination" id="toc-wage-determination" class="nav-link" data-scroll-target="#wage-determination"><span class="header-section-number">2.4</span> Wage Determination</a></li>
+  </ul></li>
+  <li><a href="#estimation-strategy" id="toc-estimation-strategy" class="nav-link" data-scroll-target="#estimation-strategy"><span class="header-section-number">3</span> Estimation Strategy</a>
+  <ul class="collapse">
+  <li><a href="#calibration-of-unemployment-value-bh-a-summary" id="toc-calibration-of-unemployment-value-bh-a-summary" class="nav-link" data-scroll-target="#calibration-of-unemployment-value-bh-a-summary"><span class="header-section-number">3.0.1</span> <strong>Calibration of Unemployment Value <span class="math inline">\(b(h)\)</span>: A Summary</strong></a></li>
+  <li><a href="#why-the-aggregate-approximation-is-sufficient-for-calibrating-gamma_1" id="toc-why-the-aggregate-approximation-is-sufficient-for-calibrating-gamma_1" class="nav-link" data-scroll-target="#why-the-aggregate-approximation-is-sufficient-for-calibrating-gamma_1"><span class="header-section-number">3.0.2</span> <strong>Why the Aggregate Approximation is Sufficient for Calibrating <span class="math inline">\(\gamma_1\)</span></strong></a></li>
+  <li><a href="#how-to-justify-this-in-your-paper" id="toc-how-to-justify-this-in-your-paper" class="nav-link" data-scroll-target="#how-to-justify-this-in-your-paper"><span class="header-section-number">3.0.3</span> <strong>How to Justify This in Your Paper</strong></a></li>
+  </ul></li>
+  <li><a href="#results" id="toc-results" class="nav-link" data-scroll-target="#results"><span class="header-section-number">4</span> Results</a></li>
+  <li><a href="#counterfactuals" id="toc-counterfactuals" class="nav-link" data-scroll-target="#counterfactuals"><span class="header-section-number">5</span> Counterfactuals</a></li>
+  <li><a href="#conclusion" id="toc-conclusion" class="nav-link" data-scroll-target="#conclusion"><span class="header-section-number">6</span> <strong>Conclusion</strong></a>
+  <ul class="collapse">
+  <li><a href="#references" id="toc-references" class="nav-link" data-scroll-target="#references">References</a></li>
+  </ul></li>
+  <li><a href="#appendix" id="toc-appendix" class="nav-link" data-scroll-target="#appendix"><span class="header-section-number">7</span> Appendix</a>
+  <ul class="collapse">
+  <li><a href="#model-derivations" id="toc-model-derivations" class="nav-link" data-scroll-target="#model-derivations"><span class="header-section-number">7.0.1</span> <strong>Model Derivations</strong></a></li>
+  <li><a href="#appendix-c-computation-of-model-generated-moments" id="toc-appendix-c-computation-of-model-generated-moments" class="nav-link" data-scroll-target="#appendix-c-computation-of-model-generated-moments"><span class="header-section-number">7.0.2</span> <strong>Appendix C: Computation of Model-Generated Moments</strong></a></li>
+  </ul></li>
+  <li><a href="#identification-strategy" id="toc-identification-strategy" class="nav-link" data-scroll-target="#identification-strategy"><span class="header-section-number">8</span> Identification Strategy</a>
+  <ul class="collapse">
+  <li><a href="#group-1-externally-calibrated-parameters" id="toc-group-1-externally-calibrated-parameters" class="nav-link" data-scroll-target="#group-1-externally-calibrated-parameters"><span class="header-section-number">8.1</span> <strong>Group 1: Externally Calibrated Parameters</strong></a></li>
+  <li><a href="#group-2-internally-estimated-parameters" id="toc-group-2-internally-estimated-parameters" class="nav-link" data-scroll-target="#group-2-internally-estimated-parameters"><span class="header-section-number">8.2</span> <strong>Group 2: Internally Estimated Parameters</strong></a>
+  <ul class="collapse">
+  <li><a href="#worker-skill-h-distribution" id="toc-worker-skill-h-distribution" class="nav-link" data-scroll-target="#worker-skill-h-distribution"><span class="header-section-number">8.2.1</span> <strong>Worker Skill <span class="math inline">\((h)\)</span> Distribution</strong></a></li>
+  <li><a href="#in-office-cost-and-preference-heterogeneity-c_0-chi-mu" id="toc-in-office-cost-and-preference-heterogeneity-c_0-chi-mu" class="nav-link" data-scroll-target="#in-office-cost-and-preference-heterogeneity-c_0-chi-mu"><span class="header-section-number">8.2.2</span> <strong>In-Office Cost and Preference Heterogeneity (<span class="math inline">\(c_{0}\)</span>, <span class="math inline">\(\chi\)</span>, <span class="math inline">\(\mu\)</span>)</strong></a></li>
+  <li><a href="#production-function-psi_0-phi-nu" id="toc-production-function-psi_0-phi-nu" class="nav-link" data-scroll-target="#production-function-psi_0-phi-nu"><span class="header-section-number">8.2.3</span> <strong>Production Function (<span class="math inline">\(\psi_{0}\)</span>, <span class="math inline">\(\phi\)</span>, <span class="math inline">\(\nu\)</span>)</strong></a></li>
+  <li><a href="#search-matching" id="toc-search-matching" class="nav-link" data-scroll-target="#search-matching"><span class="header-section-number">8.2.4</span> <strong>Search &amp; Matching</strong></a></li>
+  <li><a href="#summary-for-implementation" id="toc-summary-for-implementation" class="nav-link" data-scroll-target="#summary-for-implementation"><span class="header-section-number">8.2.5</span> <strong>Summary for Implementation</strong></a></li>
+  <li><a href="#summary-table-for-the-paper" id="toc-summary-table-for-the-paper" class="nav-link" data-scroll-target="#summary-table-for-the-paper"><span class="header-section-number">8.2.6</span> <strong>Summary Table for the Paper</strong></a></li>
+  <li><a href="#rigorous-justification-for-the-wage-efficiency-profile" id="toc-rigorous-justification-for-the-wage-efficiency-profile" class="nav-link" data-scroll-target="#rigorous-justification-for-the-wage-efficiency-profile"><span class="header-section-number">8.2.7</span> Rigorous Justification for the Wage-Efficiency Profile</a></li>
+  </ul></li>
+  <li><a href="#data-appendix" id="toc-data-appendix" class="nav-link" data-scroll-target="#data-appendix"><span class="header-section-number">8.3</span> <strong>Data Appendix</strong></a></li>
+  </ul></li>
+  </ul>
+<div class="quarto-alternate-formats"><h2>Other Formats</h2><ul><li><a href="../../../../project7/high_tech_ind/searching-flexibility/0_index.pdf"><i class="bi bi-file-pdf"></i>PDF</a></li></ul></div></nav>
+</div>
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">The Great Re-Valuation: Preferences, Technology, and the Rise of Remote Work</h1>
+</div>
+
+
+<div class="quarto-title-meta-author">
+  <div class="quarto-title-meta-heading">Authors</div>
+  <div class="quarto-title-meta-heading">Affiliation</div>
+  
+    <div class="quarto-title-meta-contents">
+    <p class="author">Mitchell Valdes-Bobes <a href="mailto:valdsbobes@wisc.edu" class="quarto-title-author-email"><i class="bi bi-envelope"></i></a> </p>
+  </div>
+  <div class="quarto-title-meta-contents">
+        <p class="affiliation">
+            <a href="https://econ.wisc.edu/">
+            University of Wisconsin-Madison
+            </a>
+          </p>
+      </div>
+    <div class="quarto-title-meta-contents">
+    <p class="author">Anna Lukianova <a href="mailto:lukianova@wisc.edu" class="quarto-title-author-email"><i class="bi bi-envelope"></i></a> </p>
+  </div>
+  <div class="quarto-title-meta-contents">
+        <p class="affiliation">
+            <a href="https://econ.wisc.edu/">
+            University of Wisconsin-Madison
+            </a>
+          </p>
+      </div>
+  </div>
+
+<div class="quarto-title-meta">
+
+      
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">September 16, 2025</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+<div>
+  <div class="abstract">
+    <div class="block-title">Abstract</div>
+    <p>The post-pandemic labor market has featured a persistent, increase in remote work arrangements. We ask whether this “Great Re-Valuation” of work is mostly due to a shift in worker preferences for flexibility or advances in technology that make remote work more feasible. To answer this, we develop and estimate a general equilibrium search model featuring heterogeneity in worker skill, firm remote-work efficiency, and idiosyncratic worker tastes. We estimate the model’s deep parameters via Simulated Method of Moments (SMM), disciplined by rich microdata from two distinct periods 2019 (pre-pandemic) and 2024 (post-pandemic). The analysis reveals that the shift is overwhelmingly driven by a |. Our primary contribution is to provide the first structural decomposition of the forces behind the rise of remote work, a decomposition made possible by a novel, continuous measure of occupational teleworkability that we develop.</p>
+  </div>
+</div>
+
+
+</header>
+
+
+<!-- This is the main file that assembles the manuscript. -->
+<!-- Each section is written in a separate .md file for clarity. -->
+<!-- Section 1: Introduction -->
+<section id="introduction" class="level1" data-number="1">
+<h1 data-number="1"><span class="header-section-number">1</span> Introduction</h1>
+<p>The persistence of remote work arrangements in the post-pandemic economy cannot be explained solely by |; it reflects a |. In this paper, we develop and estimate a structural model of the U.S. labor market and find that the surge in remote work is overwhelmingly explained by |. Our estimates reveal that this | was quantitatively over <span class="math inline">\(X\)</span>$ times more powerful than concurrent | in driving the new equilibrium. This “Great Re-Valuation” of work arrangements, therefore, reflects a deep-seated shift in |, with profound implications for the future of the labor market.</p>
+<p>This paper quantitatively decomposes the post-pandemic rise of remote work, which stabilized at nearly <span class="math inline">\(X\%\)</span> of U.S. workdays by 2024, a <span class="math inline">\(Y-times\)</span> increase from 2019. We seek to distinguish between two potential channels: (1) a preference shock, reflecting a change in workers’ valuation of the amenity value of remote work, and (2) a technology shock, reflecting an improvement in the productivity of remote work. We further ask how assortative matching between heterogeneous workers and firms shapes the new equilibrium in wages and work arrangements, which is characterized by a complex set of empirical regularities that simple theories struggle to explain.</p>
+<p>To disentangle these channels, we build a general equilibrium search and matching model with three key dimensions of heterogeneity: continuously distributed latent worker skill, firm-level remote work efficiency, and idiosyncratic worker tastes for flexibility. A key innovation of our approach is a novel, continuous measure of an occupation’s intrinsic amenability to remote work, which we construct using machine learning techniques. This index allows for a more nuanced identification of firm technology and sorting patterns than the binary measures used in prior work. We estimate the model’s deep parameters separately for 2019 and 2024 using the Simulated Method of Moments, matching key moments from the Current Population Survey (CPS) and the Survey of Income and Program Participation (SIPP).</p>
+<p>Our work builds on and contributes to two key literatures. First, we extend the rich empirical literature that documents the rise of remote work and its correlates. We contribute to the foundational work on classifying occupational teleworkability by developing a continuous, data-driven index that moves beyond the limitations of binary classifications. Crucially, we move beyond documenting stylized facts to provide the first structural estimation that decomposes the underlying forces. Second, we apply the canonical framework of structural search models with sorting to the novel and policy-relevant question of workplace flexibility, demonstrating how these models can be used to understand the complex new equilibrium in the post-pandemic labor market.</p>
+<p>The remainder of the paper is organized as follows. Section 2 presents the data and frames the key empirical patterns as three motivating puzzles. Section 3 develops the structural model. Section 4 details the estimation strategy and identification. Section 5 presents the main parameter estimates and discusses model fit. Section 6 uses counterfactual simulations to decompose the roles of preferences, technology, and sorting. Section 7 concludes.</p>
+<!-- - [ ] **Hook:** Start with the significance of the post-pandemic shift to remote/hybrid work.
+- [ ] **The Puzzle:** Frame the core debate: was this shift driven by a technology shock or a preference shock?
+- [ ] **Our Contribution:** Introduce the structural search model with its three key heterogeneity dimensions.
+    - [ ] **TODO:** "Our framework nests a tractable, deterministic model that provides sharp analytical insights, which we then extend to a full stochastic model with idiosyncratic preferences. This allows us to both build clear economic intuition and match the rich heterogeneity observed in the data."
+- [ ] **Preview of Findings:** Briefly state the main results (preference shock dominates, tech is secondary, sorting intensified).
+- [ ] **Related Literature:** Briefly position the paper.
+- [ ] **Roadmap:** Outline the paper structure. -->
+<!-- Section 2: Data and Stylized Facts -->
+<p>3_# Data and Stylized Facts of the Post-Pandemic Labor Market</p>
+<section id="empirical-evidence-three-puzzles-motivating-a-structural-approach" class="level2" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="empirical-evidence-three-puzzles-motivating-a-structural-approach"><span class="header-section-number">1.1</span> <strong>Empirical Evidence: Three Puzzles Motivating a Structural Approach</strong></h2>
+<ul>
+<li>[cite_start]<strong>Narrative Introduction (Revised):</strong> <em>(Applying the “Punchline First” principle [cite: 55, 231])</em> Start by stating the section’s main conclusion directly. For example: “This section presents three key empirical puzzles of the post-pandemic labor market. First, the adoption of flexible work is highly stratified by education and occupation. Second, wages exhibit a complex, concave relationship with an occupation’s potential for remote work, even after conditioning on rich observable characteristics. Third, we document powerful sorting between highly educated workers and remote-friendly occupations. We argue that these facts, taken together, are difficult to reconcile with a simple framework and point toward a deeper sorting mechanism based on latent worker skill. This evidence forms the empirical foundation that our structural model is designed to explain. Our analysis primarily relies on data from the Current Population Survey (CPS).”</li>
+</ul>
+<p>—****</p>
+</section>
+<section id="measuring-occupational-amenability-to-remote-work" class="level2" data-number="1.2">
+<h2 data-number="1.2" class="anchored" data-anchor-id="measuring-occupational-amenability-to-remote-work"><span class="header-section-number">1.2</span> Measuring Occupational Amenability to Remote Work</h2>
+<p>A central component of our analysis is a measure of an occupation’s intrinsic amenability to remote work, which we denote as <span class="math inline">\(\psi \in [0,1]\)</span>. We will refer to this measure as the teleworkability or amenability index. Before detailing its construction, we need to understand why a detailed measure is necessary. A simple binary system that classifies occupations into teleworkable or not, is insufficient to capture the productivity differentials that drive sorting and wage patterns. To illustrate this, consider three distinct occupations: a construction worker, a call-center operator, and a software engineer. A perfect binary system will correctly identifies that the construction worker as non-teleworkable. It also correctly flags both the call-center operator and the software engineer as teleworkable. However for each teleworkable occupation there are different productivity differentials of remote work compared to in-person. For the call-center operator, remote productivity may be similar to, in-office work. For the software engineer, however, there might be a collaborative aspect of the job that is impacted by the lack of face to face contact thus affecting those workers productivity.</p>
+<p>To construct this measure, we develop a data-driven methodology that builds upon the foundational work of [dingel2020many], who pioneered the classification of occupations based on their suitability for remote work. Their approach relies on classifying occupations as either teleworkable or not, based on specific O*NET dimensions. While groundbreaking, this binary approach necessarily masks significant heterogeneity.</p>
+<p>To overcome this limitation, our methodology advances this work in two crucial ways. First, we construct a continuous index rather than a binary flag. Our <span class="math inline">\(\psi\)</span> index acts as a new analytical “lens,” capturing the degree to which an occupation is amenable to remote work and providing a richer, more realistic measure of occupational heterogeneity. Second, our index is data-driven and predictive, not based on a priori classification rules. By training a machine learning model on direct survey evidence of remote work feasibility from the Bureau of Labor Statistics’ Occupational Requirements Survey (ORS)[CITE], we allow the data to determine the complex combination of O*NET characteristics that best predict remote work potential. This data-driven approach is less subjective and can capture non-linear relationships that a rule-based system might miss. This richer measure of the technological landscape is crucial for identifying the sorting and productivity effects at the core of our model.</p>
+<p>We train a two-stage machine learning model, the ground-truth labels for the model are derived from the BLS Occupational Requirements Survey (ORS), which provides an objective measure of the “Telework available” for a subset of occupations based on their fundamental, intrinsic requirements. The model’s predictive features are a rich set of over 200 occupational characteristics from the O*NET database, including work activities, job context, required skills, and physical demands for the entire universe of occupations.</p>
+<p>The model architecture is designed to address the zero-inflated nature of remote work potential, where many jobs have no possibility of being performed remotely. The first stage employs a Random Forest classifier to distinguish occupations with any remote work potential from those with none. For occupations identified as “remote-amenable,” a second-stage Random Forest regressor then estimates the continuous share of remote-workable jobs. By training this model on the intersection of the ORS and O*NET datasets, we can identify the most predictive characteristics of remote work suitability.</p>
+<p>The trained model is then used to impute a remote work potential score for all occupations cataloged in the O*NET database, including those not covered by the ORS. The final output is the comprehensive index, <span class="math inline">\(\psi\)</span>, where for every occupation, the index represents the predicted fraction of jobs that are intrinsically suitable for remote work. This process effectively bridges the gap between the limited coverage of the high-quality ORS data and the comprehensive scope of the O*NET database, creating a powerful, high-resolution tool for labor market analysis.</p>
+<p>To move the <span class="math inline">\(\psi\)</span> index from a “black box” to an intuitive and credible measure, it is essential to understand which occupational characteristics drive its predictions. [REFERENCE] presents the most important O*NET features for the classifier (Panel A) and the regressor (Panel B). The features identified by the model align strongly with economic intuition. Panel A shows that the ability to work remotely is primarily determined by the absence of [….] and the presence of […..]. Panel B reveals that among amenable jobs, the degree of remote potential is predicted by tasks requiring [……]. This confirms that our index captures a meaningful economic concept of remote work potential.</p>
+<!-- TODO: {{< include "../tables/feature_importance.md" >}} -->
+<section id="the-landscape-of-remote-work-potential" class="level3" data-number="1.2.1">
+<h3 data-number="1.2.1" class="anchored" data-anchor-id="the-landscape-of-remote-work-potential"><span class="header-section-number">1.2.1</span> The Landscape of Remote Work Potential</h3>
+<div id="fig-psi-proportions" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-psi-proportions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<embed src="../figures/psi_proportions_by_year.pdf" class="img-fluid" style="width:80.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-psi-proportions-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Proportion of Workers by Remote Work Amenability
+</figcaption>
+</figure>
+</div>
+<p>Our newly constructed <span class="math inline">\(\psi\)</span> index reveals that the potential for remote work is a scarce occupational feature. As is evident in <a href="#fig-psi-proportions" class="quarto-xref">Figure&nbsp;1</a>, a large and stable majority of the workforce is employed in occupations with no intrinsic remote work amenability (<span class="math inline">\(\psi=0\)</span>). This figure shows the extensive margin of remote work potential. Two things are immediatly evident, first the portion of occupations that have no potential for remote work is significant going from half of all employment in the United States in 2019 to around 45% after 2020. The second triking feature of the graph is the significant and sustained reallocaiton away of jobs from non-teleworkable occupations this fact is consistent with [CITE VIOLANTE]</p>
+<p>Furthermore, <a href="#fig-psi-distribution" class="quarto-xref">Figure&nbsp;2</a>, which plots the employment-weighted distribution of <span class="math inline">\(\psi\)</span> for the subset of jobs with any remote work potential (<span class="math inline">\(\psi&gt;0\)</span>), reveals the intensive margin. Even among amenable jobs, the distribution is heavily skewed towards lower values and remains remarkably stable over time. Overall, over [GET CORRECT NUMBER HERE] workers are in occupations with <span class="math inline">\(\psi&lt;0.2\)</span>, highlighting that high-amenability jobs are the exception, not the rule. This scarcity is a crucial feature of the post-pandemic labor market and a key driver of the sorting patterns we document next.</p>
+<div id="fig-psi-distribution" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-psi-distribution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<embed src="../figures/psi_distribution_by_year_box.pdf" class="img-fluid" style="width:80.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-psi-distribution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;2: Distribution of Remote Work Potential for Amenable Jobs
+</figcaption>
+</figure>
+</div>
+</section>
+<section id="worker-and-industry-characteristics" class="level3" data-number="1.2.2">
+<h3 data-number="1.2.2" class="anchored" data-anchor-id="worker-and-industry-characteristics"><span class="header-section-number">1.2.2</span> Worker and Industry Characteristics</h3>
+<p>The sorting of workers across occupations with different remote work potential reveals patterns that form the basis of our first empirical puzzle. <a href="#tbl-quartile-distribution" class="quarto-xref">Table&nbsp;1</a> shows how demographic groups and industries are distributed across <span class="math inline">\(\psi\)</span> quartiles. The data reveals a dramatic educational gradient: while <span class="math inline">\(71.2\%\)</span> of workers with a high school education or less are concentrated in the lowest quartile of remote work potential, <span class="math inline">\(40.7\%\)</span> of college-educated workers are in the highest quartile. This powerful educational sorting is complemented by strong industry concentration, with Finance and Professional Services overwhelmingly represented in high-<span class="math inline">\(\psi\)</span> occupations.</p>
+<div id="tbl-quartile-distribution" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[60,10,10,10,10]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-quartile-distribution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;1: Distribution of demographic and industry groups across <span class="math inline">\(\psi\)</span> quartiles. Numbers in parentheses show overall share of workforce.
+</figcaption>
+<div aria-describedby="tbl-quartile-distribution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 60%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+<col style="width: 10%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Group</th>
+<th style="text-align: center;">Lowest 25%</th>
+<th style="text-align: center;">2nd Quartile</th>
+<th style="text-align: center;">3rd Quartile</th>
+<th style="text-align: center;">Highest 25%</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Education Distribution</strong></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Bachelor’s+ (41.1%)</td>
+<td style="text-align: center;">16.1%</td>
+<td style="text-align: center;">9.9%</td>
+<td style="text-align: center;">33.3%</td>
+<td style="text-align: center;">40.7%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Some College/Associate (26.4%)</td>
+<td style="text-align: center;">50.4%</td>
+<td style="text-align: center;">5.7%</td>
+<td style="text-align: center;">26.2%</td>
+<td style="text-align: center;">17.7%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">High School or Less (32.5%)</td>
+<td style="text-align: center;">71.2%</td>
+<td style="text-align: center;">4.4%</td>
+<td style="text-align: center;">15.2%</td>
+<td style="text-align: center;">9.2%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Gender Distribution</strong></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Male (52.9%)</td>
+<td style="text-align: center;">50.6%</td>
+<td style="text-align: center;">4.7%</td>
+<td style="text-align: center;">18.9%</td>
+<td style="text-align: center;">25.8%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Female (47.1%)</td>
+<td style="text-align: center;">34.6%</td>
+<td style="text-align: center;">9.6%</td>
+<td style="text-align: center;">33.1%</td>
+<td style="text-align: center;">22.7%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Top Industries (by % in Highest Quartile)</strong></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: center;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Finance Insurance (5.2%)</td>
+<td style="text-align: center;">4.6%</td>
+<td style="text-align: center;">0.3%</td>
+<td style="text-align: center;">21.8%</td>
+<td style="text-align: center;">73.3%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Professional Scientific Technical (8.2%)</td>
+<td style="text-align: center;">6.4%</td>
+<td style="text-align: center;">0.3%</td>
+<td style="text-align: center;">25.8%</td>
+<td style="text-align: center;">67.4%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Management Companies (0.1%)</td>
+<td style="text-align: center;">5.6%</td>
+<td style="text-align: center;">0.7%</td>
+<td style="text-align: center;">35.0%</td>
+<td style="text-align: center;">58.7%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Information (1.8%)</td>
+<td style="text-align: center;">14.1%</td>
+<td style="text-align: center;">0.1%</td>
+<td style="text-align: center;">28.1%</td>
+<td style="text-align: center;">57.6%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Wholesale Trade (2.1%)</td>
+<td style="text-align: center;">33.4%</td>
+<td style="text-align: center;">1.1%</td>
+<td style="text-align: center;">13.8%</td>
+<td style="text-align: center;">51.7%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Real Estate Rental (1.6%)</td>
+<td style="text-align: center;">23.6%</td>
+<td style="text-align: center;">0.2%</td>
+<td style="text-align: center;">35.4%</td>
+<td style="text-align: center;">40.8%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Utilities (1.0%)</td>
+<td style="text-align: center;">39.6%</td>
+<td style="text-align: center;">0.3%</td>
+<td style="text-align: center;">33.1%</td>
+<td style="text-align: center;">26.9%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Public Administration (5.7%)</td>
+<td style="text-align: center;">32.8%</td>
+<td style="text-align: center;">1.3%</td>
+<td style="text-align: center;">41.2%</td>
+<td style="text-align: center;">24.7%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Manufacturing (10.1%)</td>
+<td style="text-align: center;">46.6%</td>
+<td style="text-align: center;">0.5%</td>
+<td style="text-align: center;">28.4%</td>
+<td style="text-align: center;">24.6%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Mining Oil Gas (0.4%)</td>
+<td style="text-align: center;">58.6%</td>
+<td style="text-align: center;">0.1%</td>
+<td style="text-align: center;">18.7%</td>
+<td style="text-align: center;">22.6%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<p>To provide concrete examples of this stratification, <a href="#tbl-occupation-ranking" class="quarto-xref">Table&nbsp;5</a> presents the occupations with the highest remote work amenability scores as well as some occupations with zero teleworkability scores. This table serves as a validity check for our index. At the top of the distribution, we find knowledge-intensive occupations such as lawyers, marketing managers, and financial specialists. At the bottom, we observe occupations requiring physical presence or manual tasks, such as construction workers, assemblers, and service workers.</p>
+<div id="fig-psi-by-education" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-psi-by-education-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/psi_by_education_time_series.png" class="img-fluid figure-img" style="width:80.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-psi-by-education-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;3: Average Teleworkability Index by Education Level
+</figcaption>
+</figure>
+</div>
+<p>This clear occupational divide is the driving force behind the powerful educational sorting we document. <a href="#fig-psi-by-education" class="quarto-xref">Figure&nbsp;3</a> visualizes this phenomenon by plotting the average teleworkability index (<span class="math inline">\(\psi\)</span>) for workers, grouped by their highest level of educational attainment, from 2019 to 2024. The figure reveals two crucial facts. First, there is a clear and persistent educational hierarchy in access to remote-amenable jobs: post-graduates consistently work in occupations with the highest average <span class="math inline">\(\psi\)</span>, followed by those with bachelor’s degrees, some college, and high school degrees. Second, these average levels are remarkably stable. This indicates that the pandemic did not fundamentally alter which educational groups have access to remote-amenable occupations; it only accelerated the use of that pre-existing potential.</p>
+<div id="tbl-occupation-ranking" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[45,10,45]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-occupation-ranking-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;2: Occupations ranked by average remote work efficiency (<span class="math inline">\(\psi\)</span>).
+</figcaption>
+<div aria-describedby="tbl-occupation-ranking-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 45%">
+<col style="width: 10%">
+<col style="width: 45%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Top 10 Occupations</th>
+<th style="text-align: center;">Avg <span class="math inline">\(\psi\)</span></th>
+<th style="text-align: left;">Sample of Occupations with <span class="math inline">\(\psi\)</span> = 0</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Lawyers, Judges, and Related Workers</td>
+<td style="text-align: center;">0.824</td>
+<td style="text-align: left;">Entertainment Attendants and Related Workers</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Advertising, Marketing, Promotions, Public Relations, and Sales Managers</td>
+<td style="text-align: center;">0.695</td>
+<td style="text-align: left;">Supervisors of Farming, Fishing, and Forestry Workers</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Sales Representatives, Wholesale and Manufacturing</td>
+<td style="text-align: center;">0.605</td>
+<td style="text-align: left;">Forest, Conservation, and Logging Workers</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Mathematical Science Occupations</td>
+<td style="text-align: center;">0.590</td>
+<td style="text-align: left;">Metal Workers and Plastic Workers</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Operations Specialties Managers</td>
+<td style="text-align: center;">0.580</td>
+<td style="text-align: left;">Other Teachers and Instructors</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Architects, Surveyors, and Cartographers</td>
+<td style="text-align: center;">0.571</td>
+<td style="text-align: left;">Supervisors of Protective Service Workers</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Physical Scientists</td>
+<td style="text-align: center;">0.569</td>
+<td style="text-align: left;">Other Food Preparation and Serving Related Workers</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Financial Specialists</td>
+<td style="text-align: center;">0.519</td>
+<td style="text-align: left;">Material Moving Workers</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Sales Representatives, Services</td>
+<td style="text-align: center;">0.478</td>
+<td style="text-align: left;">Firefighting and Prevention Workers</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Business Operations Specialists</td>
+<td style="text-align: center;">0.466</td>
+<td style="text-align: left;">Construction Trades Workers</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\mathbb{E}[\psi \mid \psi &gt; 0] = 0.215\)</span></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Share <span class="math inline">\(\psi = 0\)</span>: 26.1%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+</section>
+</section>
+<section id="data-sample-construction-and-limitations" class="level2" data-number="1.3">
+<h2 data-number="1.3" class="anchored" data-anchor-id="data-sample-construction-and-limitations"><span class="header-section-number">1.3</span> Data, Sample Construction, and Limitations</h2>
+<p>We use two nationally representative U.S. household surveys: the Current Population Survey (CPS), sourced from the Integrated Public Use Microdata Series (IPUMS CPS) <span class="citation" data-cites="ipums_cps_2024">(<a href="#ref-ipums_cps_2024" role="doc-biblioref">Flood et al. 2024</a>)</span> and the Survey of Income and Program Participation (SIPP) obtained directly from the US Census <span class="citation" data-cites="Census_SIPP_2024">(<a href="#ref-Census_SIPP_2024" role="doc-biblioref">U.S. Census Bureau 2024</a>)</span>. The <strong>Current Population Survey (CPS)</strong> is our primary dataset for labor market outcomes. We utilize both the Annual Social and Economic Supplement (ASEC) for annual income data and the Basic Monthly Outgoing Rotation Groups (ORGs) for higher-frequency measures of employment and wages. For our analysis, we use CPS data covering the years <strong>2018-2024</strong>. A key feature of the <em>post-2022</em> CPS data is the inclusion of a question about paid hours worked remotely.</p>
+<p>To supplement the CPS, particularly for the <em>pre-2022</em> period where direct remote work questions are absent, we use the <strong>Survey of Income and Program Participation (SIPP)</strong>. SIPP is a longitudinal survey conducted by the U.S. Census Bureau that provides detailed, high-frequency data on job characteristics. This survey contains a day-based measure of remote work, constructed from variables asking respondents the number of days worked per week and the number of those days worked exclusively at home<a href="#fn1" class="footnote-ref" id="fnref1" role="doc-noteref"><sup>1</sup></a>. This allows us to calculate a precise fraction of workdays an individual performs remotely which we then regularize to a fraction of <strong>time</strong> working remotely so it is comparable with our CPS measure.</p>
+<p><strong>Data Harmonization and Sample Construction:</strong> To ensure direct comparability between the CPS and SIPP, we create consistent set of variables and a common sample frame. First, we create harmonized demographic variables for <strong>education</strong>, <strong>age</strong>, and <strong>sex</strong>. Education is mapped to a consistent seven-level classification (e.g., ‘less than high school’, ‘bachelor’s’, etc.). The age of individuals in both datasets is restricted to <strong>20-75 years</strong>. Second, a crucial step is to restrict both datasets to a <strong>common support of occupation and industry codes</strong>. Using the raw 2010 Census codes present in both surveys, we retain only those individuals employed in occupation-industry cells that appear in both the SIPP and CPS samples for our analysis period (2018-2024). This ensures we arecomparing similar types of jobs across the two different survey frames. Finaly we restrict our sample to The individual is a civilian, private-sector worker with a non-missing wage</p>
+<p>This two-survey approach allows us to construct a more complete picture of remote work trends than either dataset could provide alone. However, we acknowledge several limitations. As noted, the CPS remote work variables are self-reported and may contain measurement error. A significant limitation is the time series availability of this variable; the CPS only began asking about remote work arrangements consistently in October 2022. Consequently, for the period prior to this date, we impute remote work status using a bridging procedure with the day-based measures from SIPP, a method we detailin a subsequent section.</p>
+<p>Our wage measure is constructed and adjusted for top-coding, but does not include non-wage benefits. For SIPP, we recognize the potential for panel attrition and seam bias, though our use of person-year aggregates mitigates some of these concerns. Finally, our restriction to the common support of occupations and industries, while necessary for comparability, means our findings may not generalize to jobs that are unique to one survey’s coding scheme or sample frame.</p>
+<p><a href="#tbl-enhanced-summary-stats" class="quarto-xref">Table&nbsp;3</a> presents weighted demographic summary statistics for the final, harmonized analysis samples from both the CPS and SIPP.</p>
+<div id="tbl-enhanced-summary-stats" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-enhanced-summary-stats-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;3: Summary statistics showing detailed breakdowns
+</figcaption>
+<div aria-describedby="tbl-enhanced-summary-stats-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 62%">
+<col style="width: 17%">
+<col style="width: 19%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Variable</th>
+<th style="text-align: left;">CPS Sample</th>
+<th style="text-align: left;">SIPP Sample</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Sample Characteristics</strong></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Observations</td>
+<td style="text-align: left;">3,780,624</td>
+<td style="text-align: left;">1,690,645</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Unique Occupation Codes</td>
+<td style="text-align: left;">525</td>
+<td style="text-align: left;">525</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Unique Industry Codes</td>
+<td style="text-align: left;">262</td>
+<td style="text-align: left;">262</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Age Distribution</strong></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Age (Mean (SD))</td>
+<td style="text-align: left;">42.8 (885.5)</td>
+<td style="text-align: left;">45.2 (14.1)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Age p25 / p50 / p75</td>
+<td style="text-align: left;">31 / 42 / 54</td>
+<td style="text-align: left;">33 / 45 / 57</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Share Age 20-34</td>
+<td style="text-align: left;">33.2%</td>
+<td style="text-align: left;">27.5%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Share Age 35-49</td>
+<td style="text-align: left;">32.8%</td>
+<td style="text-align: left;">31.5%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Share Age 50-75</td>
+<td style="text-align: left;">34.0%</td>
+<td style="text-align: left;">41.0%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><strong>Gender &amp; Education</strong></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Share Male</td>
+<td style="text-align: left;">53.6%</td>
+<td style="text-align: left;">52.6%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Share High School Graduate</td>
+<td style="text-align: left;">27.4%</td>
+<td style="text-align: left;">24.8%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Share Some College/Associate</td>
+<td style="text-align: left;">26.7%</td>
+<td style="text-align: left;">27.2%</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Share Bachelor’s or Higher</td>
+<td style="text-align: left;">40.5%</td>
+<td style="text-align: left;">40.9%</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Share Advanced Degree (Post-Grad)</td>
+<td style="text-align: left;">14.8%</td>
+<td style="text-align: left;">16.0%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<div id="tbl-detailed-education" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-detailed-education-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;4: Detailed education breakdown with percentages and population counts
+</figcaption>
+<div aria-describedby="tbl-detailed-education-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: left;">Education Category</th>
+<th style="text-align: left;">CPS Share (Count)</th>
+<th style="text-align: left;">SIPP Share (Count)</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">&lt; High School</td>
+<td style="text-align: left;">5.5% (651,374,926)</td>
+<td style="text-align: left;">7.1% (120,831)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">High School/GED</td>
+<td style="text-align: left;">27.4% (3,256,821,598)</td>
+<td style="text-align: left;">24.8% (418,632)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Some College/Associate</td>
+<td style="text-align: left;">26.7% (3,173,498,654)</td>
+<td style="text-align: left;">27.2% (460,137)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Bachelor’s</td>
+<td style="text-align: left;">25.7% (3,057,469,637)</td>
+<td style="text-align: left;">24.8% (419,911)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Post-Graduate</td>
+<td style="text-align: left;">14.8% (1,763,748,262)</td>
+<td style="text-align: left;">16.0% (271,134)</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<section id="imputation-of-remote-work-status-alpha" class="level3" data-number="1.3.1">
+<h3 data-number="1.3.1" class="anchored" data-anchor-id="imputation-of-remote-work-status-alpha"><span class="header-section-number">1.3.1</span> Imputation of Remote Work Status (<span class="math inline">\(\alpha\)</span>)</h3>
+<p>A direct measure of remote work intensity (<span class="math inline">\(\alpha\)</span>, the share of paid hours worked remotely) is unavailable in the CPS prior to October 2022. To construct a consistent time series for our analysis, we impute this variable for the earlier period (2019) by training a machine learning model on observed remote work patterns from both the SIPP and the post-2022 CPS.</p>
+<p>Our imputation employs a two-part modeling strategy to accurately capture both the decision to work remotely and the intensity of remote work. This approach is more robust than a single regression model that might struggle with the large number of zero values for <span class="math inline">\(\alpha\)</span>. 1. First, a <strong>LightGBM classification model</strong> is trained on the combined SIPP and 2023 CPS data to predict the <em>probability</em> that a worker engages in any remote work (i.e., <span class="math inline">\(\alpha &gt; 0\)</span>). 2. Second, a <strong>LightGBM regression model</strong> is trained only on the subsample of workers with <span class="math inline">\(\alpha &gt; 0\)</span> to predict the <em>conditional intensity</em> of remote work.</p>
+<p>The final imputed value of <span class="math inline">\(\alpha\)</span> for an individual in the pre-2022 CPS is the product of their predicted probability from the first model and their predicted conditional intensity from the second. The models are trained on a rich set of harmonized features, including detailed occupation and industry codes, a 7-level education classification, age, sex, and year fixed effects.</p>
+<p>To validate the procedure, we test the trained two-part model’s predictive accuracy on a held-out test set of 2024 CPS data, where ground-truth values for <span class="math inline">\(\alpha\)</span> are known. The model demonstrates strong out-of-sample performance, achieving an R-squared of <strong>[<span class="math inline">\(R^2\)</span> value from the script’s output]</strong> and a Mean Absolute Error of <strong>[MAE value]</strong>. This provides confidence in the reliability of our imputed series. Further details on the model specification, hyperparameters, and a full set of performance metrics are provided in <strong>[REFERENCE AN APPENDIX]</strong></p>
+<div id="tbl-occupation-ranking" class="quarto-float quarto-figure quarto-figure-center anchored" data-tbl-colwidths="[45,10,45]">
+<figure class="quarto-float quarto-float-tbl figure">
+<figcaption class="quarto-float-caption-top quarto-float-caption quarto-float-tbl" id="tbl-occupation-ranking-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Table&nbsp;5: Occupations ranked by average remote work efficiency (<span class="math inline">\(\psi\)</span>).
+</figcaption>
+<div aria-describedby="tbl-occupation-ranking-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<table class="caption-top table">
+<colgroup>
+<col style="width: 45%">
+<col style="width: 10%">
+<col style="width: 45%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Top 10 Occupations</th>
+<th style="text-align: center;">Avg <span class="math inline">\(\psi\)</span></th>
+<th style="text-align: left;">Sample of Occupations with <span class="math inline">\(\psi\)</span> = 0</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Lawyers, Judges, and Related Workers</td>
+<td style="text-align: center;">0.824</td>
+<td style="text-align: left;">Entertainment Attendants and Related Workers</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Advertising, Marketing, Promotions, Public Relations, and Sales Managers</td>
+<td style="text-align: center;">0.695</td>
+<td style="text-align: left;">Supervisors of Farming, Fishing, and Forestry Workers</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Sales Representatives, Wholesale and Manufacturing</td>
+<td style="text-align: center;">0.605</td>
+<td style="text-align: left;">Forest, Conservation, and Logging Workers</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Mathematical Science Occupations</td>
+<td style="text-align: center;">0.590</td>
+<td style="text-align: left;">Metal Workers and Plastic Workers</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Operations Specialties Managers</td>
+<td style="text-align: center;">0.580</td>
+<td style="text-align: left;">Other Teachers and Instructors</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Architects, Surveyors, and Cartographers</td>
+<td style="text-align: center;">0.571</td>
+<td style="text-align: left;">Supervisors of Protective Service Workers</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Physical Scientists</td>
+<td style="text-align: center;">0.569</td>
+<td style="text-align: left;">Other Food Preparation and Serving Related Workers</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Financial Specialists</td>
+<td style="text-align: center;">0.519</td>
+<td style="text-align: left;">Material Moving Workers</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Sales Representatives, Services</td>
+<td style="text-align: center;">0.478</td>
+<td style="text-align: left;">Firefighting and Prevention Workers</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Business Operations Specialists</td>
+<td style="text-align: center;">0.466</td>
+<td style="text-align: left;">Construction Trades Workers</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\mathbb{E}[\psi \mid \psi &gt; 0] = 0.215\)</span></td>
+<td style="text-align: center;"></td>
+<td style="text-align: left;">Share <span class="math inline">\(\psi = 0\)</span>: 26.1%</td>
+</tr>
+</tbody>
+</table>
+</div>
+</figure>
+</div>
+<!-- TODO: We ned to add this: -->
+<!-- The best way to show  measure is "better" is to demonstrate that it can explain things the other measure cannot. The key is to show that the *continuous* nature of  $\psi$ provides additional explanatory power.
+
+Here is a suggested experiment:
+
+1.  **Replicate Their Core Finding:** First, show that  measure is consistent with theirs. You can create a binary version of  index (e.g., `psi_binary = 1` if $\psi > 0.5$) and show that it correlates highly with the Dingel-Neiman (DN) index. This establishes a baseline of validity.
+
+2.  **Show  Added Value (The "and more"):** This is the critical step.
+    * **The Test:** Restrict  analysis sample to *only those occupations that the DN index classifies as "teleworkable."*
+    * **The Argument:** Within this subsample, the binary DN index has no further explanatory power—all jobs are simply "1".
+    * **The Demonstration:** Show that  **continuous $\psi$ index** remains a strong and statistically significant predictor of key outcomes *within this restricted sample*. For example, you could run a regression like:
+
+        $$\text{ObservedHybridShare}_{jt} = \beta_0 + \beta_1 \psi_j + \text{Controls} + \epsilon_{jt}$$
+
+        If $\beta_1$ is positive and significant, you have powerful evidence.
+
+**How to Write It Up:**
+"To demonstrate the additional explanatory power of our continuous measure, we conduct the following experiment. We first restrict the sample to occupations classified as 'teleworkable' by the Dingel and Neiman (2020) index. Within this subset, we show that our continuous $\psi$ index remains a strong predictor of the observed share of hybrid work. We find that among DN-teleworkable jobs, those with a higher $\psi$ (e.g., 0.9 vs. 0.6) have a significantly higher propensity to adopt hybrid arrangements. This demonstrates that our richer, continuous measure provides significant explanatory power beyond the foundational binary classification." -->
+</section>
+<section id="the-three-puzzles" class="level3" data-number="1.3.2">
+<h3 data-number="1.3.2" class="anchored" data-anchor-id="the-three-puzzles"><span class="header-section-number">1.3.2</span> <strong>The Three Puzzles</strong></h3>
+<ul>
+<li><strong>Goal:</strong> Present the key empirical patterns as distinct puzzles that the model must explain. [cite_start]This turns the section into a compelling narrative[cite: 359].</li>
+</ul>
+<p><strong>The first puzzle is the sharp stratification of who performs flexible work.</strong> Remote and hybrid work are not widespread phenomena but are concentrated in a specific corner of the labor market—among highly educated workers in occupations with high remote work amenability (<span class="math inline">\(\psi\)</span>). This stratification manifests across multiple dimensions and has intensified since the pandemic.</p>
+<p><strong>The Evolution of Remote Work Arrangements:</strong> <a href="#fig-quadrant-evolution" class="quarto-xref">Figure&nbsp;4</a> shows the dramatic transformation of the U.S. labor market from 2019 to 2024. Before the pandemic, only 3.7% of workers engaged in any remote work, with 50.0% of workers employed in jobs with remote potential but working entirely in-person. By 2024, 22.3% of workers were actively working remotely, representing a six-fold increase. Crucially, this expansion came primarily from the “Potential But Unused” quadrant, which declined from 50.0% to 37.8% of the workforce.</p>
+<div id="fig-quadrant-evolution" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-quadrant-evolution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/quadrant_evolution_2019_to_2024.png" class="img-fluid figure-img" style="width:85.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-quadrant-evolution-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;4: Remote Work Landscape Evolution: 2019 → 2024
+</figcaption>
+</figure>
+</div>
+<p><strong>Educational Stratification:</strong> The adoption of remote work exhibits a striking educational gradient that has only grown steeper over time. <a href="#fig-remote-education" class="quarto-xref">Figure&nbsp;5</a> demonstrates that remote work adoption increases monotonically with education: workers with less than high school education have a remote work rate of just 1.5%, while those with post-graduate degrees work remotely 29.3% of the time—a nearly 20-fold difference. This educational stratification reflects both access to remote-amenable occupations and the skills required to be productive in flexible work arrangements.</p>
+<div id="fig-remote-education" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-remote-education-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/remote_work_by_education.png" class="img-fluid figure-img" style="width:80.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-remote-education-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;5: Remote/Hybrid Work % by Education Level
+</figcaption>
+</figure>
+</div>
+<p><strong>The Widening Educational Divide:</strong> While the overall stratification by education is stark, the evolution over time reveals an even more critical dynamic: a widening educational divide. <a href="#fig-education-time-series" class="quarto-xref">Figure&nbsp;6</a> plots the share of remote workers within each education group from 2019 to 2024. The figure shows that while remote work increased across all education levels during the pandemic, the growth was dramatically skewed towards the most educated. For workers with a post-graduate degree, remote work surged from a modest pre-pandemic level to over 40% and has remained high. In contrast, for those with a high school degree or less, the increase was minimal and has since fallen back to near pre-pandemic levels. This demonstrates that the post-pandemic labor market is not just stratified, but is characterized by a persistent and growing gap in access to flexible work arrangements, driven primarily by education.</p>
+<div id="fig-education-time-series" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-education-time-series-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/remote_work_by_education_time_series.png" class="img-fluid figure-img" style="width:85.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-education-time-series-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;6: The Widening Educational Divide in Remote Work (2019-2024)
+</figcaption>
+</figure>
+</div>
+<p><strong>Occupational Concentration and the “Remote Work Desert”:</strong> The concentration of remote work is perhaps most pronounced across occupations, creating what we term a “remote work desert” for the majority of American workers. <a href="#fig-alpha-psi-scatter" class="quarto-xref">Figure&nbsp;7</a> reveals the stark binary nature of the remote work landscape: a large mass of workers are employed in occupations with both zero remote work amenability (<span class="math inline">\(\psi = 0\)</span>) and zero actual remote work usage (<span class="math inline">\(\alpha = 0\)</span>), while a smaller segment enjoys both high amenability and high usage. <a href="#tbl-occupation-ranking" class="quarto-xref">Table&nbsp;5</a> demonstrates this occupational divide, with knowledge-intensive roles—lawyers, marketing managers, financial specialists—dominating the high-amenability end, while occupations requiring physical presence or manual tasks cluster at zero amenability. Industry patterns mirror this occupational stratification: 73.3% of finance and insurance workers are in high-<span class="math inline">\(\psi\)</span> occupations compared to just 9.2% of retail trade workers (<a href="#tbl-quartile-distribution" class="quarto-xref">Table&nbsp;1</a>). This creates a fundamental segmentation where over 40% of workers are employed in occupations with essentially no remote work potential, highlighting that flexible work arrangements are not broadly accessible but concentrated in a privileged segment of the labor market.</p>
+<div id="fig-alpha-psi-scatter" class="quarto-float quarto-figure quarto-figure-center anchored">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-alpha-psi-scatter-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="../figures/alpha_vs_psi_binned_scatter.png" class="img-fluid figure-img" style="width:80.0%">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-alpha-psi-scatter-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;7: Remote Work Usage vs.&nbsp;Occupational Amenability
+</figcaption>
+</figure>
+</div>
+<p><strong>Implications for Labor Market Segmentation:</strong> This stratification has profound implications for understanding post-pandemic labor market dynamics. Remote work is not simply a new work arrangement that has diffused broadly across the economy. Instead, it represents a fundamental change that has benefited a specific segment of workers—those with higher education working in knowledge-intensive occupations. This creates the potential for growing divergence between “flexible” and “rigid” segments of the labor market, with implications for wage dynamics, career trajectories, and regional development patterns that our structural model must address. <!-- 
+**NICE TO HAVE IN THIS SECTION:**
+
+- Table: "Probability of Remote Work: Multivariate Analysis"
+    - Logistic regression: P(α > 0) ~ education + ψ_quartile + industry + age + gender + year
+    - Show marginal effects and predicted probabilities
+    - Include interaction terms like education × ψ_quartile to show compounding effects
+    - Figure: "Industry Remote Work Adoption Rates"
+
+- Horizontal bar chart showing % remote by industry (2024)
+    - Order from highest to lowest
+    - Could include small multiples for 2019 vs 2024 comparison
+    - Table: "Education-Occupation Cross-Tabulation"
+
+- Show employment shares across education × ψ quartiles
+    - Include remote work rates for each cell
+    - Highlight the concentration in high-education, high-ψ quadrant
+    - Nice-to-Have Additions:
+    - Figure: "Remote Work Heat Map by Education × Occupation"
+
+- 2D heat map with education levels on Y-axis, ψ deciles on X-axis
+    - Color intensity = remote work rate
+    - Would visually show the concentration in top-right corner
+    - Table: "Wage Premiums for Remote Work by Education Level"
+
+- Show ln(wage) ~ remote × education_level + controls results **(This can go in the next section)**
+    - Demonstrate that remote wage premiums vary by education --></p>
+<ul>
+<li><strong>Puzzle 2: The Concave Wage Profile.</strong>
+<ul>
+<li><strong>Figure 4: The Non-Linear Relationship Between Wages and Occupational Flexibility:</strong> Binned scatter plot of residual log wage against <span class="math inline">\(\psi\)</span> or <span class="math inline">\(\alpha\)</span> index.</li>
+<li><strong>Table 3: OLS and Fixed-Effects Estimates of the Wage-<span class="math inline">\(\psi\)</span> Profile:</strong> The key regression table showing <span class="math inline">\(\psi\)</span> (positive) and <span class="math inline">\(\psi^2\)</span> (negative) coefficients.</li>
+<li><strong>Narrative:</strong> “The second puzzle lies in the wage structure. After controlling for an extensive set of worker and job characteristics, we find a positive but concave relationship between wages and an occupation’s remote-work potential. This suggests a premium that diminishes at higher levels, a pattern that simple theories of compensating differentials struggle to explain.”</li>
+</ul></li>
+<li><strong>Puzzle 3: Powerful Sorting on Unobservables.</strong>
+<ul>
+<li><strong>Figure 5: Strong Assortative Matching on Education:</strong> Scatter plot showing the positive correlation between worker education and their occupation’s average <span class="math inline">\(\psi\)</span>.</li>
+<li><strong>Table 4: Evidence of a Sorting Premium:</strong> <em>(Revised framing)</em> key regression table.</li>
+<li><strong>Narrative Framing:</strong> Be precise about what this regression shows. “The final puzzle points to the importance of unobserved factors. The strong positive sorting between worker education and occupational <span class="math inline">\(\psi\)</span> is striking. More importantly, even <em>within the subsample of workers in flexible jobs</em>, we find a significant wage premium associated with being in a high-<span class="math inline">\(\psi\)</span> occupation after controlling for education (Table 4). This is not a causal estimate of a ‘return to <span class="math inline">\(\psi\)</span>,’ but rather evidence consistent with a sorting mechanism where higher-skilled workers (both observably and unobservably) sort into high-<span class="math inline">\(\psi\)</span> jobs. This is the final piece of evidence our model must rationalize.” [cite_start]This framing shows intellectual honesty and clearly defines the purpose of the regression[cite: 223].</li>
+</ul></li>
+</ul>
+<p><strong>New Figures and Tables Need to Organize and decide wha to show and what to send to appendix</strong></p>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../figures/alpha_psi_residuals.png" class="img-fluid figure-img"></p>
+<figcaption>need to add a caption</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../figures/alpha_vs_psi_binned_scatter.png" class="img-fluid figure-img"></p>
+<figcaption>need to add a caption</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../figures/psi_distribution_by_year_box.png" class="img-fluid figure-img"></p>
+<figcaption>need to add a caption</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../figures/psi_distribution_by_year.png" class="img-fluid figure-img"></p>
+<figcaption>need to add a caption</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../figures/psi_proportions_by_year.png" class="img-fluid figure-img"></p>
+<figcaption>need to add a caption</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../figures/quadrant_evolution_2019_to_2024.png" class="img-fluid figure-img"></p>
+<figcaption>need to add a caption</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../figures/quadrant_landscape_2019.png" class="img-fluid figure-img"></p>
+<figcaption>need to add a caption</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../figures/quadrant_landscape_2024.png" class="img-fluid figure-img"></p>
+<figcaption>need to add a caption</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../figures/quadrant_landscape_all_years.png" class="img-fluid figure-img"></p>
+<figcaption>need to add a caption</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../figures/remote_work_by_education_time_series.png" class="img-fluid figure-img"></p>
+<figcaption>need to add a caption</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../figures/remote_work_by_education.png" class="img-fluid figure-img"></p>
+<figcaption>need to add a caption</figcaption>
+</figure>
+</div>
+<div class="quarto-figure quarto-figure-center">
+<figure class="figure">
+<p><img src="../figures/wage_flexibility_residuals.png" class="img-fluid figure-img"></p>
+<figcaption>need to add a caption</figcaption>
+</figure>
+</div>
+<hr>
+</section>
+<section id="synthesizing-the-puzzles-and-motivating-the-structural-model" class="level3" data-number="1.3.3">
+<h3 data-number="1.3.3" class="anchored" data-anchor-id="synthesizing-the-puzzles-and-motivating-the-structural-model"><span class="header-section-number">1.3.3</span> <strong>Synthesizing the Puzzles and Motivating the Structural Model</strong></h3>
+<ul>
+<li><strong>Goal:</strong> Summarize and make the case for model.</li>
+<li><strong>Narrative:</strong> original paragraph is excellent and already aligns perfectly with the guide’s principles. It masterfully summarizes the puzzles and pivots to the solution. I would only suggest a slightly more active title for the subsection. &gt; “The empirical evidence points to a complex new equilibrium. Remote work is concentrated among the highly educated in specific occupations and is associated with a positive, concave wage profile that persists after controlling for these observable characteristics. The strong assortative matching suggests the presence of a deeper, unobserved factor driving these patterns. To simultaneously rationalize the distribution of work arrangements, the complex wage structure, and the powerful sorting dynamics, we develop and estimate a structural search model. The model’s central mechanism is the interaction between a latent, continuously distributed worker skill, <span class="math inline">\(h\)</span>, and the observable occupational technology, <span class="math inline">\(\psi\)</span>, which jointly determine productivity, wages, and the choice of workplace flexibility.”</li>
+</ul>
+<!-- Section 3: The Model -->
+</section>
+</section>
+</section>
+<section id="a-model-of-labor-search-with-heterogeneous-preferences-for-workplace-flexibility" class="level1" data-number="2">
+<h1 data-number="2"><span class="header-section-number">2</span> A Model of Labor Search with Heterogeneous Preferences for Workplace Flexibility</h1>
+<p>We consider a labor market populated by a continuum of firms and infinitely lived, risk-neutral worker we abstract from life-cycle and precautionary savings motives and focus only on the trade-offs present in job search and workplace arrangements. The model is populated by heterogenous agents: workers differ in their skill level, <span class="math inline">\(h \in \mathcal{H}\)</span>, which determines their baseline productivity, while firms differ in their remote work efficiency, <span class="math inline">\(\psi \in \Psi\)</span>. This parameter primarily reflects occupation-level characteristics that determine a job’s suitability for remote work, but it also encompasses firm-specific factors like technological infrastructure and organizational capacity.</p>
+<p>The measure of unemployed workers of skill level <span class="math inline">\(h\)</span> is denoted <span class="math inline">\(u(h)\)</span>, we assume no ont-the-job search therefore the aggregate stock of job seekers is <span class="math inline">\(L=\int_{\mathcal{H}}u(h)dh\)</span>. Similarly, the measure of vacancies posted for type-<span class="math inline">\(\psi\)</span> jobs is <span class="math inline">\(v(\psi)\)</span>, which aggregates to a total of <span class="math inline">\(V=\int v(\psi)d\psi\)</span> job opportunities. This supply of vacancies is determined by a free-entry condition, where firms can create and post jobs at a cost <span class="math inline">\(\kappa(v)\)</span>, doing so until the expected value of filling a position equals the cost of posting. Looking for a job is a time consuming effort, something we characterized by assuming search and matching frictions. A standard constant-returns-to-scale matching function, <span class="math inline">\(M(L,V)\)</span>, governs the meeting process between unemployed workers and vacancies. This process determines the outcomes of the search process: the job-finding rate for workers, <span class="math inline">\(p(\theta)\)</span>, and the vacancy-filling rate for firms, <span class="math inline">\(q(\theta)\)</span>, both of which depend on the aggregate labor market tightness, <span class="math inline">\(\theta = V/L\)</span>.</p>
+<p><strong>Worker preferences</strong> are defined over wage and remote work bundles <span class="math inline">\(\{(w, \alpha)\}_{\mathbb{R}_{+}\times[0,1]}\)</span>. We assume utility is quasi-linear and increasing in both wages and the amenity value derived from remote work.</p>
+<p><strong>The Production technology</strong> <span class="math inline">\(Y\)</span>, depends on the remote work share <span class="math inline">\(\alpha\)</span>, the worker’s skill <span class="math inline">\(h\)</span>, and the firm/occupation’s remote conduciveness <span class="math inline">\(\psi\)</span>. To allow for a flexible, non-linear relationship between in-person and remote work, we adopt a Constant Elasticity of Substitution (CES) production function. This nests a linear production function where remote and in person works are perfect substitutes as a special case and allows us to use the data to determine the optimal degree of substitutability (complementarity). The production function is given by:</p>
+<p><span id="eq-prod-fun"><span class="math display">\[Y(\alpha \mid \psi, h)  = (A_0 + A_1 h) \cdot  \big[ (1-\alpha)^\rho + g(h,\psi) \cdot \alpha^\rho \big]^{1/\rho} \tag{1}\]</span></span></p>
+<p>Here, <span class="math inline">\((A_0 + A_1 h)\)</span> is the Total Factor Productivity (TFP) of the match, which depends on worker skill. The parameter <span class="math inline">\(\rho\)</span> governs the elasticity of substitution between in-person work <span class="math inline">\((1-\alpha)\)</span> and remote work <span class="math inline">\((\alpha)\)</span>, which is given by <span class="math inline">\(\sigma = 1 / (1 - \rho)\)</span>.</p>
+<p>Remote work productivity is scaled by a relative efficiency adjustment factor, <span class="math inline">\(g(h, \psi)\)</span>, which we specify with a flexible functional form:</p>
+<p><span id="eq-remote-prod"><span class="math display">\[g(h, \psi) = \psi_0 \cdot h^\phi \cdot \psi^\nu \tag{2}\]</span></span></p>
+<p>In this specification, <span class="math inline">\(\psi_0\)</span>​ is a baseline technology parameter for remote productivity, we interpret this parameter the economy-wide technological capability for remote work; think of the adoption of the internet as a permanent increase in <span class="math inline">\(\psi_0\)</span> in the 1990’s and the recent improvement of video-conference software like Zoom or Microsoft Teams as further increases of <span class="math inline">\(\psi_0\)</span>. The parameters <span class="math inline">\(\phi\)</span> and <span class="math inline">\(\nu\)</span> are the output elasticities with respect to worker skill and firm remote work efficiency, respectively. This functional form implies a <strong>complementarity</strong> between worker skill and firm remote efficiency, which is a central force driving assortative matching in the model.</p>
+<section id="a-benchmark-model-with-homogeneous-preferences" class="level2" data-number="2.1">
+<h2 data-number="2.1" class="anchored" data-anchor-id="a-benchmark-model-with-homogeneous-preferences"><span class="header-section-number">2.1</span> A Benchmark Model with Homogeneous Preferences</h2>
+<p>To build intuition for the core trade-offs governing workplace flexibility, we first analyze a simplified benchmark model where the choice of work arrangement is deterministic. This approach allows us to isolate the fundamental economic forces driven by technology and preferences before we introduce additional sources of heterogeneity.</p>
+<p>Assume that worker preferences are given by:</p>
+<p><span id="eq-worker-preferences-deterministic"><span class="math display">\[u(w, \alpha) = w + \bar{z} \cdot A(\alpha) \tag{3}\]</span></span></p>
+<p>where <span class="math inline">\(A(\alpha)\)</span> is the common valuation that workers place in <span class="math inline">\(\alpha \in[0,1]\)</span> amount of remote work flexibility and <span class="math inline">\(\bar{z}\)</span> is just a scaling factor which we assume is common for all workers. The firm’s per-period profit is its output net of the wage paid, <span class="math inline">\(\pi(h, \psi \mid w, \alpha)=Y(h, \psi\mid \alpha)−w\)</span>. As the wage, <span class="math inline">\(w\)</span>, is a pure intra-match transfer, it cancels out when we consider the joint surplus of the match. This leaves the surplus dependent only on the match’s total output and the worker’s non-pecuniary amenity value.</p>
+<p>We assume the wage is determined by generalized Nash bargaining, which implies an efficient contract. The remote work share, <span class="math inline">\(\alpha\)</span>, is therefore chosen jointly to maximize the total surplus generated by the match:</p>
+<p><span id="eq-surplus-max-deterministic"><span class="math display">\[\pi(h, \psi) = \max_{\alpha \in [0,1]} \quad \Big\{ Y(\alpha \mid \psi, h) + \bar{z} \cdot A(\alpha)\Big\} \tag{4}\]</span></span></p>
+<p>The solution to this problem, <span class="math inline">\(\alpha^*(\psi, h)\)</span>, is found by balancing the marginal productivity of remote work against its marginal amenity value. The first-order condition for an interior solution is:</p>
+<p><span id="eq-surplus-max-deterministic-foc"><span class="math display">\[ \frac{\partial Y}{\partial \alpha} + \bar{z} \cdot \frac{\partial A}{\partial \alpha} = 0  \tag{5}\]</span></span></p>
+<p>This condition states that the optimal hybrid arrangement occurs where the marginal gain in production from an additional unit of in-person time is exactly equal to the marginal amenity value lost. The optimal work arrangement partitions the market into three distinct regimes based on the firm’s remote efficiency <span class="math inline">\(\psi\)</span> and the worker’s skill <span class="math inline">\(h\)</span>:</p>
+<ol type="1">
+<li><p><strong>Full In-Person (<span class="math inline">\(\alpha^*=0\)</span>):</strong> This occurs in matches where the marginal productivity of the first increment of remote work is negative and so large that it outweighs the marginal amenity gain. This is typical for low-skill workers in low-efficiency occupations.</p></li>
+<li><p><strong>Full Remote (<span class="math inline">\(\alpha^*=1\)</span>):</strong> This occurs in matches where, even at full remote work, the marginal productivity of remote time still outweighs the diminishing marginal amenity value. This is characteristic of high-skill workers in highly efficient remote occupations.</p></li>
+<li><p><strong>Hybrid Work (<span class="math inline">\(0 &lt; \alpha^* &lt; 1\)</span>):</strong> This emerges for the intermediate matches where a clear trade-off exists. The match chooses an interior solution that perfectly balances the marginal trade-off between production and the amenity value.</p></li>
+</ol>
+<p>This deterministic model provides a sharp prediction: for any given worker-firm type <span class="math inline">\((h, \psi)\)</span>, there is a single, optimal work arrangement. However, this stark segmentation is at odds with the smooth distribution of work arrangements observed in the data, where we see a wide variety of choices even within the same occupation and for workers with similar observable skills. This motivates the introduction of idiosyncratic, heterogeneous preferences, which allows for a richer and more realistic pattern of matching.</p>
+</section>
+<section id="the-full-model-with-heterogeneous-preferences" class="level2" data-number="2.2">
+<h2 data-number="2.2" class="anchored" data-anchor-id="the-full-model-with-heterogeneous-preferences"><span class="header-section-number">2.2</span> The Full Model with Heterogeneous Preferences</h2>
+<p>To be able to rationalize the heterogeneity in work arrangements observed in the data, we model worker preferences as being idiosyncratic. We posit that workers differ in their intrinsic ability to derive utility from a flexible work arrangement. This heterogeneity is captured by a worker-specific preference parameter.</p>
+<p>Similar to the deterministic case worker’s utility is the sum of their wage and the non-pecuniary amenity value they derive from that arrangement:</p>
+<p><span id="eq-utility-amenity"><span class="math display">\[u(w, \alpha ; z)=w+z \cdot A(\alpha) \tag{6}\]</span></span></p>
+<p>Now, <span class="math inline">\(z\)</span> is the worker-specific preference parameter, which is a random variable drawn from a distribution across the population. A high <span class="math inline">\(z\)</span> signifies a worker who strongly values the remote work amenity. The function <span class="math inline">\(A(\alpha)\)</span> is a deterministic component that governs how the amenity scales with the remote share.</p>
+<p>Analogous to a deterministic model, the total <strong>joint surplus</strong> for a given arrangement is the sum of the firm’s profit and the worker’s utility. The wage remains a pure transfer and cancels out, leaving the surplus dependent only on the physical output and the worker’s non-pecuniary utility:</p>
+<p><span id="eq-surplus"><span class="math display">\[ \pi(h, \psi; z) = Y(\alpha \mid \psi, h) + z \cdot A(\alpha)  \tag{7}\]</span></span></p>
+<p>Following a rich literature in international trade and industrial organization, we assume that worker-specific preference parameter <span class="math inline">\(z\)</span> is drawn from a <strong>Fréchet distribution</strong>:</p>
+<p><span id="eq-frechet-distribution"><span class="math display">\[ F(z) = e^{-c_0 z^{-\mu}}  \tag{8}\]</span></span></p>
+<p>This choice is motivated by tractability and closed-form solution for the expected surplus of a match. The parameter <span class="math inline">\(c_0\)</span> is the Fréchet scale parameter, governing the average preference for the amenity in the population. The parameter <span class="math inline">\(\mu\)</span> is the Fréchet shape parameter, which governs the dispersion of preferences and must be greater than one for the model’s solution to be well-defined.</p>
+<p>Before a worker’s specific preference type is known, the firm and worker jointly maximize the expected value of their match. This <em>inclusive value</em> accounts for the option to choose the best possible work arrangement after the worker’s type is revealed. The ex-ante joint maximization problem is:</p>
+<p><span id="eq-flow-value-expected-frechet"><span class="math display">\[\pi(h, \psi) = \mathbb{E}_{z} \left[ \max_{\alpha \in [0,1]} \left\{ Y(\alpha \mid \psi, h) + z \cdot A(\alpha) \right\} \right] \tag{9}\]</span></span></p>
+<p>A key result from the literature is that this maximization problem has a convenient closed-form solution. The maximized expected surplus of the match is given by:</p>
+<p><span id="eq-flow-value-solved-frechet"><span class="math display">\[\pi(h, \psi) = C(\mu) \cdot c_0^{1/\mu} \cdot \left( \int_0^1 \left( \frac{Y(\alpha \mid h, \psi)}{A(\alpha)} \right)^{-\mu} d\alpha \right)^{-1/\mu} \tag{10}\]</span></span></p>
+<p>where <span class="math inline">\(C(\mu) = \Gamma(1 - 1/\mu)\)</span> is a constant that depends on the shape parameter of the preference distribution. This inclusive value is the fundamental object that enters the equilibrium Bellman equations. We define the flow surplus of the match, <span class="math inline">\(s(h,\psi)\)</span>, as this value net of the unemployed worker full outside option, which is their value of home production value <span class="math inline">\(b(h)\)</span>:</p>
+<p><span id="eq-flow-surplus-frechet"><span class="math display">\[ s(h, \psi) = \pi(h, \psi) - b(h) \tag{11}\]</span></span></p>
+<p>We assume the value of home production is proportional to the average total flow value a worker of that skill type could generate in the market, <span class="math inline">\(b(h) = b \cdot \mathbb{E}_{\psi}[\pi(h, \psi)]\)</span>.</p>
+<p>A direct consequence of this framework is that the choice of <span class="math inline">\(\alpha\)</span> becomes probabilistic from the perspective of the econometrician. The probability that a specific arrangement <span class="math inline">\(\alpha\)</span> is chosen for a match <span class="math inline">\((h, \psi)\)</span> follows a continuous logit-like formula:</p>
+<p><span id="eq-prob-alpha-frechet"><span class="math display">\[ p(\alpha \mid h, \psi) = \frac{\left(Y(\alpha)/A(\alpha)\right)^{-\mu}}{\int_0^1 \left(Y(a)/A(a)\right)^{-\mu} da}  \tag{12}\]</span></span></p>
+<p>The parameter <span class="math inline">\(\mu\)</span> governs how “blurry” or “soft” choices are, reflecting the degree of preference heterogeneity in the population. Our deterministic benchmark emerges as <span class="math inline">\(\mu \to \infty\)</span>.</p>
+</section>
+<section id="equilibrium" class="level2" data-number="2.3">
+<h2 data-number="2.3" class="anchored" data-anchor-id="equilibrium"><span class="header-section-number">2.3</span> Equilibrium</h2>
+<p>A steady-state equilibrium is characterized by a set of value functions for workers and firms, optimal vacancy posting by firms, and worker flows that are balanced. These components are mutually consistent and determine the aggregate state of the labor market.</p>
+<section id="value-functions-and-surplus" class="level3" data-number="2.3.1">
+<h3 data-number="2.3.1" class="anchored" data-anchor-id="value-functions-and-surplus"><span class="header-section-number">2.3.1</span> Value Functions and Surplus</h3>
+<p>The equilibrium is defined by the lifetime values for workers and firms in different states. We begin by defining the value of an ongoing match and the value of unemployment, and from these, we derive the Bellman equation for the match surplus, <span class="math inline">\(S(h,\psi)\)</span>, which will be shown to be the central object that characterizes the equilibrium.</p>
+<p>The joint value of a match, <span class="math inline">\(J(h, \psi)\)</span>, is the present discounted value of all future returns. It is composed of the current period’s expected flow surplus, <span class="math inline">\(s(h,\psi)\)</span>, plus the discounted continuation value. With probability <span class="math inline">\((1-\delta)\)</span>, the match survives, and with probability <span class="math inline">\(\delta\)</span>, it is destroyed and the worker’s value reverts to that of unemployment, <span class="math inline">\(U(h)\)</span><a href="#fn2" class="footnote-ref" id="fnref2" role="doc-noteref"><sup>2</sup></a>. This gives the Bellman equation:</p>
+<p><span id="eq-value-match"><span class="math display">\[ J(h, \psi) = s(h,\psi) + \beta \left[ (1-\delta)J(h,\psi) + \delta U(h) \right]  \tag{13}\]</span></span></p>
+<p>The value of unemployment for a worker of type <span class="math inline">\(h\)</span>, <span class="math inline">\(U(h)\)</span>, consists of the current flow benefit, <span class="math inline">\(b(h)\)</span>, plus the expected value from job search. With probability <span class="math inline">\(p(\theta)\)</span>, the worker contacts a firm, and with probability <span class="math inline">\((1-p(\theta))\)</span>, they remain unemployed. The value of a new match to a worker, <span class="math inline">\(W(h,\psi')\)</span>, is determined by our <strong>Nash bargaining</strong> assumption, which dictates that the worker receives their outside option, <span class="math inline">\(U(h)\)</span>, plus a share <span class="math inline">\(\xi\)</span> of the total match surplus, <span class="math inline">\(S(h, \psi')\)</span>. A match is only formed if the surplus is positive. This gives the Bellman equation for unemployment:</p>
+<p><span id="eq-value-unemployment"><span class="math display">\[ U(h) = b(h) + \beta \left[ p(\theta)\mathbb{E}_{\psi'}\left[\max\{W(h,\psi'), U(h)\}\right] + (1-p
+(\theta))U(h) \right]  \tag{14}\]</span></span></p>
+<p>Substituting <span class="math inline">\(W(h, \psi') = U(h) + \xi S(h, \psi')\)</span> and simplifying yields:</p>
+<p><span id="eq-value-unemployment-simplified"><span class="math display">\[ U(h) = b(h) + \beta U(h) + \beta p(\theta)\xi \int \max\{0, S(h,\psi')\} d\Gamma_v(\psi')  \tag{15}\]</span></span></p>
+<p>The total match surplus is the net value created by the match, defined as <span class="math inline">\(S(h, \psi) \equiv J(h, \psi) - U(h)\)</span>. We can derive its Bellman equation by subtracting the equation for <span class="math inline">\(U(h)\)</span> from the one for <span class="math inline">\(J(h, \psi)\)</span>, which after rearranging highlights that the worker’s expected gain from search acts as an effective opportunity cost for the match: <span id="eq-value-surplus"><span class="math display">\[ S(h, \psi) = s(h, \psi) + \beta(1-\delta)S(h,\psi) - \beta p(\theta)\xi \int \max\{0, S(h,\psi')\} d\Gamma_v(\psi')  \tag{16}\]</span></span> Solving for <span class="math inline">\(S(h, \psi)\)</span> gives the final expression:</p>
+<p><span id="eq-value-surplus-solved"><span class="math display">\[ S(h, \psi) = \frac{s(h, \psi) - \beta p(\theta) \xi \int \max\{0, S(h,\psi')\} d\Gamma_{v}(\psi')}{1 - \beta(1 - \delta)}  \tag{17}\]</span></span></p>
+<p>This derivation highlights a key insight: the surplus equation is the only object needed to solve for the equilibrium. Because the term <span class="math inline">\(\max\{0, S(h,\psi')\}\)</span> appears inside the integral, the sign of the surplus itself determines the set of viable matches in equilibrium. A negative surplus means the parties are better off separated, and no match is created. Therefore, <span class="math inline">\(S(h,\psi)\)</span> is a sufficient statistic that fully encodes the equilibrium matching decisions.</p>
+</section>
+<section id="vacancy-creation-and-market-tightness" class="level3" data-number="2.3.2">
+<h3 data-number="2.3.2" class="anchored" data-anchor-id="vacancy-creation-and-market-tightness"><span class="header-section-number">2.3.2</span> Vacancy Creation and Market Tightness</h3>
+<p>The number of vacancies is determined by firms’ profit maximization. Firms post vacancies for a type-<span class="math inline">\(\psi\)</span> job until the marginal cost of posting, <span class="math inline">\(\kappa’(v)\)</span>, equals the expected marginal benefit. The benefit of posting depends on the probability of filling the vacancy, <span class="math inline">\(q(\theta)\)</span>, and the firm’s expected share of the surplus, <span class="math inline">\((1−\xi)S(h,\psi)\)</span>, averaged over the distribution of workers it might meet. This gives the vacancy creation condition: <span id="eq-free-entry"><span class="math display">\[c′(v(\psi))=q(\theta)(1−\xi)\int_{\mathcal{h}} \max\{0, S(h,\psi) \} \frac{u(h)​}{L}dh \tag{18}\]</span></span> This set of decisions, aggregated across all firm types, endogenously determines the total stock of vacancies <span class="math inline">\(V\)</span> and thus the equilibrium market tightness <span class="math inline">\(\theta\)</span>.</p>
+</section>
+<section id="steady-state-flows" class="level3" data-number="2.3.3">
+<h3 data-number="2.3.3" class="anchored" data-anchor-id="steady-state-flows"><span class="header-section-number">2.3.3</span> Steady-State Flows</h3>
+<p>In a steady-state equilibrium, the flows of workers between employment and unemployment are balanced. The total number of workers who lose their jobs <em>(job destruction)</em> must equal the total number of unemployed workers who find new, acceptable jobs <em>(job creation)</em>. This condition, <span class="math inline">\(\delta \cdot N_{\text{emp}}​=p(\theta)\cdot N_{\text{unemp}}​\cdot \mathbb{P}(\text{Accept})\)</span>, where <span class="math inline">\(N\)</span> denotes the mass of workers, closes the model by determining the equilibrium distributions of employed and unemployed workers for each skill type, <span class="math inline">\(n(h,\psi)\)</span> and <span class="math inline">\(u(h)\)</span>.</p>
+</section>
+</section>
+<section id="wage-determination" class="level2" data-number="2.4">
+<h2 data-number="2.4" class="anchored" data-anchor-id="wage-determination"><span class="header-section-number">2.4</span> Wage Determination</h2>
+<p>With the expected surplus of the match determined, the wage serves as the transfer that divides the realized proceeds. It is a <strong>contingent contract</strong> where the payment depends on the realized work arrangement, <span class="math inline">\(\alpha^*\)</span>, which is chosen after the worker’s idiosyncratic preference, <span class="math inline">\(z\)</span>, is revealed.</p>
+<p>To derive the wage, we start with the worker’s utility in an ongoing match, <span class="math inline">\(u(w, \alpha^*) = w + z \cdot A(\alpha^*)\)</span>. The Bellman equation for the worker’s value, <span class="math inline">\(W(h, \psi)\)</span>, is:</p>
+<p><span id="eq-value-employed-frechet"><span class="math display">\[ W(h, \psi) = \left( w + z \cdot A(\alpha^*) \right) + \beta(1-\delta)W(h,\psi) + \beta\delta U(h)  \tag{19}\]</span></span></p>
+<p>Rearranging this asset-pricing equation, we can solve for the wage that must be paid to deliver the lifetime value <span class="math inline">\(W(h, \psi)\)</span>:</p>
+<p><span id="eq-wage-equation-frechet"><span class="math display">\[ w = (1 - \beta(1-\delta))W(h,\psi) - \beta\delta U(h) - z \cdot A(\alpha^*)  \tag{20}\]</span></span></p>
+<p>From our Nash bargaining assumption, we know the worker’s equilibrium lifetime value is <span class="math inline">\(W(h, \psi) = U(h) + \xi S(h, \psi)\)</span>. Substituting this into the wage equation gives the final expression, which separates the wage into two distinct components:</p>
+<p><span id="eq-wage-solution-frechet"><span class="math display">\[ w^*(h, \psi; \alpha^*) = \underbrace{\left( (1 - \beta(1-\delta))\left[ U(h) + \xi S(h, \psi) \right] - \beta\delta U(h) \right)}_{\text{Base Wage}} - \underbrace{z \cdot A(\alpha^*)}_{\text{Amenity Value Deduction}}  \tag{21}\]</span></span></p>
+<ol type="1">
+<li><strong>Base Wage</strong>: The monetary payment required to deliver the worker their bargained share of the match’s total expected surplus, <span class="math inline">\(\pi(h,\psi)\)</span>. This term is determined at the start of the match and is constant with respect to the realized <span class="math inline">\(\alpha\)</span>.</li>
+<li><strong>Amenity Value Deduction</strong>: A state-contingent deduction from the base wage. Since the worker receives a non-pecuniary amenity value of <span class="math inline">\(z \cdot A(\alpha^*)\)</span>, their monetary wage is lowered by exactly this amount. This ensures the division of the total surplus remains consistent with the parties’ bargaining powers in every state of the world. This term is zero for a fully in-person worker (<span class="math inline">\(\alpha=0\)</span>).</li>
+</ol>
+<!-- Section 4: Estimation Strategy -->
+</section>
+</section>
+<section id="estimation-strategy" class="level1" data-number="3">
+<h1 data-number="3"><span class="header-section-number">3</span> Estimation Strategy</h1>
+<section id="calibration-of-unemployment-value-bh-a-summary" class="level3" data-number="3.0.1">
+<h3 data-number="3.0.1" class="anchored" data-anchor-id="calibration-of-unemployment-value-bh-a-summary"><span class="header-section-number">3.0.1</span> <strong>Calibration of Unemployment Value <span class="math inline">\(b(h)\)</span>: A Summary</strong></h3>
+<p>This section outlines the calibration strategy for the flow value of unemployment, <span class="math inline">\(b(h)\)</span>. We depart from a simple constant replacement rate of wages and instead adopt a more theoretically consistent approach that accounts for the non-pecuniary amenities central to our model.</p>
+<ul>
+<li><p><strong>Economic Rationale:</strong> In a model where a job’s value includes both a wage and a significant amenity component (from the choice of remote work), the worker’s outside option should reflect the total utility of employment, not just the wage. A worker’s decision to accept a job is based on the total surplus <span class="math inline">\(S(h,\psi)\)</span>, which encapsulates both pecuniary and non-pecuniary gains. Therefore, the value of non-market time (leisure, home production) should be benchmarked against this total expected gain from employment.</p></li>
+<li><p><strong>Functional Form (“Surplus Replacement Rate”):</strong> We model the flow value of unemployment for a worker of skill <span class="math inline">\(h\)</span> as a fraction of the expected utility gain they would receive from finding a job. This gain is their share (<span class="math inline">\(\xi\)</span>) of the expected total match surplus (<span class="math inline">\(E[S|h]\)</span>). <span class="math display">\[ b(h) = b \cdot \xi \cdot \mathbb{E}_{\psi}[S(h, \psi)] \]</span></p></li>
+<li><p><strong>Parameter Interpretation:</strong> The single parameter to be calibrated, <span class="math inline">\(b\)</span>, now has a sharp economic interpretation: it is the <strong>value of non-market time as a fraction of the value of market time.</strong> It represents how valuable leisure and home production are relative to the surplus generated in a formal job.</p></li>
+<li><p><strong>Endogenous Calculation:</strong> <span class="math inline">\(b(h)\)</span> is not a fixed primitive. It is an <strong>endogenous object</strong> calculated within the model’s equilibrium. In each iteration of the solver, the model uses the current state of the economy (the surplus matrix <span class="math inline">\(S\)</span> and the vacancy distribution <span class="math inline">\(\Gamma\)</span>) to compute the expected surplus for each worker type, <span class="math inline">\(E[S|h]\)</span>, and then updates the <span class="math inline">\(b(h)\)</span> vector accordingly. This creates a realistic general equilibrium feedback loop.</p></li>
+<li><p><strong>Calibration Strategy for <span class="math inline">\(b\)</span>: </strong> The parameter <span class="math inline">\(b\)</span> is not directly observable. We will calibrate it externally based on standard values from the search and home production literature.</p>
+<ul>
+<li><strong>Target Value:</strong> A standard value for the ratio of the value of non-market time to market time is approximately <strong>0.5</strong>. This is a common benchmark in quantitative macroeconomics.</li>
+<li><strong>Justification:</strong> This value is consistent with a wide range of microeconomic estimates and is a standard choice in models that require a calibration for the value of leisure (e.g., Hall and Milgrom, 2008). We will set <strong><span class="math inline">\(b = 0.5\)</span></strong> in our baseline calibration.</li>
+</ul></li>
+</ul>
+</section>
+<section id="why-the-aggregate-approximation-is-sufficient-for-calibrating-gamma_1" class="level3" data-number="3.0.2">
+<h3 data-number="3.0.2" class="anchored" data-anchor-id="why-the-aggregate-approximation-is-sufficient-for-calibrating-gamma_1"><span class="header-section-number">3.0.2</span> <strong>Why the Aggregate Approximation is Sufficient for Calibrating <span class="math inline">\(\gamma_1\)</span></strong></h3>
+<p>Given that <span class="math inline">\(\gamma_1\)</span> is part of your “Group 1: Externally Calibrated Parameters,” the aggregate approximation method is a great choice for the following reasons:</p>
+<ol type="1">
+<li><p><strong>It’s Disciplined by Data:</strong> You are not just picking a number like <code>0.5</code> out of thin air. Your procedure uses high-quality, aggregate data from JOLTS and published research on labor flows. This makes your choice of <span class="math inline">\(\gamma_1\)</span> transparent and grounded in empirical evidence.</p></li>
+<li><p><strong>It Captures the Right Magnitude:</strong> While the approximation might miss some of the subtle cyclical or cross-sectional variation, it will get you into the correct <strong>economic ballpark</strong>. The literature consistently finds that the matching elasticity is somewhere between 0.3 and 0.7. Your method will almost certainly produce a value in this range, which is the primary goal of a calibration.</p></li>
+<li><p><strong>It’s a Common Practice:</strong> Using this type of informed approximation for calibrated parameters is a standard and well-accepted practice in quantitative macroeconomics. You are on solid methodological ground.</p></li>
+<li><p><strong>The Burden of Proof is Lower:</strong> Since you are not claiming to have a new, superior estimate of the matching elasticity (it’s not the main contribution of your paper), you don’t need to use the absolute state-of-the-art, microdata-intensive method. You just need to demonstrate that you have chosen a reasonable value based on a transparent procedure.</p></li>
+</ol>
+</section>
+<section id="how-to-justify-this-in-your-paper" class="level3" data-number="3.0.3">
+<h3 data-number="3.0.3" class="anchored" data-anchor-id="how-to-justify-this-in-your-paper"><span class="header-section-number">3.0.3</span> <strong>How to Justify This in Your Paper</strong></h3>
+<p>This is the most important part. You need to be clear and upfront about your methodology in the calibration section of your paper.</p>
+<p>Here is a template for how you would write this up:</p>
+<p><strong>Parameter <span class="math inline">\(\gamma_1\)</span> (Matching Elasticity):</strong> The elasticity of the matching function, <span class="math inline">\(\gamma_1\)</span>, is a crucial parameter governing the efficiency of the search process. While a wide range of estimates exist in the literature, we calibrate this parameter using a procedure that reflects the aggregate dynamics of the U.S. labor market. We construct a state-level panel of monthly hires, vacancies, and unemployment from 2001 to 2024. State-level vacancy and unemployment data are taken directly from the JOLTS and LAUS programs, respectively. As state-level U-to-E flows are not directly published, we approximate them by multiplying the total state-level hires from JOLTS (<code>H_it</code>) by the national, time-varying share of hires that come from unemployment, which we calculate from the aggregate CPS labor force flow data. This approach, while abstracting from state-level heterogeneity in flow shares, allows us to capture the crucial business-cycle variation in hiring sources. We then estimate the standard panel fixed-effects model of Hall and Schulhofer-Wohl (2018): <span class="math display">\[ \ln(f_{it}) = \delta_i + \delta_t + (1-\gamma_1) \ln(\theta_{it}) + \varepsilon_{it} \]</span> This procedure yields an estimate of <strong><code>γ̂₁ = [Your Value]</code></strong>, which we use in our baseline calibration. This value is consistent with recent estimates in the literature.</p>
+<p><strong>Why this justification is strong:</strong> * It is <strong>transparent</strong> about the approximation being made. * It <strong>justifies</strong> the approximation by highlighting that it still captures the important time-series variation. * It <strong>cites</strong> the state-of-the-art methodology (HSW) that it is based on. * It <strong>benchmarks</strong> the final result against the broader literature.</p>
+<p><strong>Conclusion:</strong></p>
+<p>Yes, for the purpose of <strong>calibration</strong>, your proposed aggregate method is not just sufficient; it is a good, pragmatic, and defensible choice. It provides a data-driven value for <span class="math inline">\(\gamma_1\)</span> without requiring the massive overhead of a full microdata-based estimation for what is ultimately a background parameter in your study. You can proceed with this plan with confidence.</p>
+<ul class="task-list">
+<li><label><input type="checkbox"><strong>4.1. Overview:</strong> Describe the SMM approach and the two-stage estimation strategy.</label></li>
+<li><label><input type="checkbox"><strong>4.2. Identification:</strong></label>
+<ul class="task-list">
+<li><label><input type="checkbox">Insert the main identification table linking parameters to moments.</label></li>
+<li><label><input type="checkbox">Write a paragraph for each parameter (or group of parameters) justifying the choice of moment, referencing the detailed analysis in Appendix B.</label></li>
+</ul></li>
+</ul>
+<!-- Section 5: Results -->
+</section>
+</section>
+<section id="results" class="level1" data-number="4">
+<h1 data-number="4"><span class="header-section-number">4</span> Results</h1>
+<ul class="task-list">
+<li><label><input type="checkbox"><strong>5.1. Parameter Estimates:</strong></label>
+<ul class="task-list">
+<li><label><input type="checkbox">Insert the main table of estimated parameters for 2019 and 2024.</label></li>
+<li><label><input type="checkbox">Discuss the statistical significance of the changes.</label></li>
+</ul></li>
+<li><label><input type="checkbox"><strong>5.2. The Anatomy of the “Great Re-Valuation”:</strong></label>
+<ul class="task-list">
+<li><label><input type="checkbox">Interpret the large change in <span class="math inline">\(c_0\)</span> in monetary terms.</label></li>
+<li><label><input type="checkbox">Contrast this with the smaller changes in technology parameters (<span class="math inline">\(\nu\)</span>, <span class="math inline">\(\psi_0\)</span>).</label></li>
+<li><label><input type="checkbox">Discuss the implications of the changes in <span class="math inline">\(\xi\)</span> and <span class="math inline">\(\phi\)</span>.</label></li>
+</ul></li>
+<li><label><input type="checkbox"><strong>5.3. Model Fit:</strong></label>
+<ul class="task-list">
+<li><label><input type="checkbox">Insert the table comparing data moments to simulated moments.</label></li>
+<li><label><input type="checkbox">Discuss how well the model replicates the stylized facts from Section 2.</label></li>
+</ul></li>
+<li><label><input type="checkbox"><strong>In the subsection where you present your new visualizations:</strong></label>
+<ul class="task-list">
+<li><label><input type="checkbox"><strong>TODO:</strong> When presenting the <strong>“S-Curve” plot of <span class="math inline">\(E[\alpha]\)</span></strong>, write: “As shown in Figure X, the model generates a smooth S-shaped relationship between firm efficiency and the expected remote share. The ‘liftoff’ and ‘saturation’ points of these curves correspond closely to the analytical thresholds derived in our deterministic benchmark (Section 3.2), illustrating how preference heterogeneity smooths the sharp predictions of the simpler model.”</label></li>
+<li><label><input type="checkbox"><strong>TODO:</strong> When presenting the <strong>“Heatmap of <span class="math inline">\(\text{Var}(\alpha)\)</span>”</strong>, write: “Figure Y visualizes the heterogeneity of choice across the equilibrium. The bright diagonal ridge, indicating high variance in work arrangements, is centered precisely in the ‘hybrid’ region defined by the deterministic thresholds, <span class="math inline">\(\underline{\psi}(h)\)</span> and <span class="math inline">\(\overline{\psi}(h)\)</span>.”</label></li>
+</ul></li>
+</ul>
+<!-- Section 6: Counterfactuals -->
+</section>
+<section id="counterfactuals" class="level1" data-number="5">
+<h1 data-number="5"><span class="header-section-number">5</span> Counterfactuals</h1>
+<ul class="task-list">
+<li><p><label><input type="checkbox"><strong>Introduction:</strong> Briefly state the purpose of this section: to use the estimated structural model to perform experiments that are impossible with reduced-form methods, allowing us to decompose the key economic forces at play.</label></p></li>
+<li><p><label><input type="checkbox">**6.1. Counte</label></p>
+<ul class="task-list">
+<li><label><input type="checkbox"><strong>State the Question:</strong> What were the relative contributions of the preference shock versus the technology shock in shaping the 2024 labor market?</label></li>
+<li><label><input type="checkbox"><strong>Experiment A (Preference Shock Only):</strong></label>
+<ul class="task-list">
+<li><label><input type="checkbox"><strong>Method:</strong> Re-solve the model using the estimated <strong>2024 preference parameters</strong> (<span class="math inline">\(c_0\)</span>, <span class="math inline">\(\mu\)</span>, <span class="math inline">\(\chi\)</span>) but holding all other parameters (especially technology: <span class="math inline">\(\psi_0\)</span>, <span class="math inline">\(\nu\)</span>, <span class="math inline">\(\phi\)</span>) at their estimated <strong>2019 levels</strong>.</label></li>
+<li><label><input type="checkbox"><strong>Report Key Outcomes:</strong> Report the model-predicted shares of in-person/hybrid/remote work, average <span class="math inline">\(\alpha\)</span>, and aggregate productivity.</label></li>
+</ul></li>
+<li><label><input type="checkbox"><strong>Experiment B (Technology Shock Only):</strong></label>
+<ul class="task-list">
+<li><label><input type="checkbox"><strong>Method:</strong> Re-solve the model using the estimated <strong>2024 technology parameters</strong> (<span class="math inline">\(\psi_0\)</span>, <span class="math inline">\(\nu\)</span>, <span class="math inline">\(\phi\)</span>) but holding all other parameters (especially preferences: <span class="math inline">\(c_0\)</span>, <span class="math inline">\(\mu\)</span>, <span class="math inline">\(\chi\)</span>) at their estimated <strong>2019 levels</strong>.</label></li>
+<li><label><input type="checkbox"><strong>Report Key Outcomes:</strong> Report the same set of outcomes as in Experiment A.</label></li>
+</ul></li>
+<li><label><input type="checkbox"><strong>Present the Results:</strong></label>
+<ul class="task-list">
+<li><label><input type="checkbox"><strong>Create a summary table or bar chart.</strong> The columns should be: “Actual 2019”, “Actual 2024”, “CF A: Pref. Shock Only”, “CF B: Tech. Shock Only”. The rows should be the key outcomes.</label></li>
+<li><label><input type="checkbox"><strong>Write the narrative:</strong> Explain what the results show. (e.g., “As shown in Figure X, the preference shock alone can explain approximately 85% of the observed shift in the share of remote work, while the technology shock accounts for only 15%…”).</label></li>
+</ul></li>
+</ul></li>
+<li><p><label><input type="checkbox"><strong>6.2. Counterfactual 2: Quantifying the Importance of Sorting</strong></label></p>
+<ul class="task-list">
+<li><label><input type="checkbox"><strong>State the Question:</strong> How important is the assortative matching of high-skill workers to high-efficiency firms in generating the observed outcomes?</label></li>
+<li><label><input type="checkbox"><strong>Method:</strong> Take the fully estimated <strong>2024 model</strong> and re-solve it after “turning off” the skill-remote complementarity by setting the sorting parameter <strong><span class="math inline">\(\phi = 0\)</span></strong>.</label></li>
+<li><label><input type="checkbox"><strong>Report Key Outcomes:</strong></label>
+<ul class="task-list">
+<li><label><input type="checkbox">How much does the average remote share (<strong>mean_alpha</strong>) fall?</label></li>
+<li><label><input type="checkbox">What happens to the WFH wage premium? (Calculate the conditional wage difference in the simulation).</label></li>
+<li><label><input type="checkbox">Does overall wage inequality (<strong>var_logwage</strong>) change?</label></li>
+</ul></li>
+<li><label><input type="checkbox"><strong>Write the narrative:</strong> Explain the results. (e.g., “We find that eliminating the sorting channel reduces the share of remote work by X percentage points and completely flattens the WFH wage premium, highlighting that sorting is a crucial mechanism…”).</label></li>
+</ul></li>
+</ul>
+<!-- Section 7: Conclusion -->
+</section>
+<section id="conclusion" class="level1" data-number="6">
+<h1 data-number="6"><span class="header-section-number">6</span> <strong>Conclusion</strong></h1>
+<ul class="task-list">
+<li><label><input type="checkbox"><strong>Restate the Core Question:</strong> Briefly remind the reader of the central puzzle: What drove the massive and persistent rise of remote work post-pandemic?</label></li>
+<li><label><input type="checkbox"><strong>Summarize the Method:</strong> Concisely describe the structural search model with its key heterogeneity dimensions and the SMM estimation strategy.</label></li>
+<li><label><input type="checkbox"><strong>State the Main Finding:</strong> Deliver the punchline clearly and confidently. The “Great Re-Valuation” in worker preferences was the dominant force, dwarfing the impact of technological improvements.</label></li>
+<li><label><input type="checkbox"><strong>Discuss the Implications:</strong></label>
+<ul class="task-list">
+<li><label><input type="checkbox"><strong>For the Future of Work:</strong> The shift is likely permanent because it is rooted in a fundamental change in preferences, not just a temporary adaptation to a new technology.</label></li>
+<li><label><input type="checkbox"><strong>For Firms:</strong> Competition for talent now explicitly involves offering flexibility as a key part of the compensation bundle.</label></li>
+<li><label><input type="checkbox"><strong>For Urban Economics:</strong> Discuss the potential long-run effects on commercial real estate, residential location choices, and the economic geography of cities.</label></li>
+</ul></li>
+<li><label><input type="checkbox"><strong>Acknowledge Limitations:</strong> Briefly mention any simplifying assumptions. (e.g., “Our model abstracts from on-the-job search and general equilibrium effects on the housing market…”).</label></li>
+<li><label><input type="checkbox"><strong>Suggest Future Work:</strong> Propose extensions based on the limitations. (e.g., “Future work could incorporate a dynamic model of on-the-job search to study how flexibility affects career ladders…”).</label></li>
+</ul>
+<!-- This unnumbered section is for the bibliography -->
+<section id="references" class="level2 unnumbered">
+<h2 class="unnumbered anchored" data-anchor-id="references">References</h2>
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
+<div id="ref-ipums_cps_2024" class="csl-entry" role="listitem">
+Flood, Sarah, Miriam King, Renae Rodgers, Steven Ruggles, J. Robert Warren, Daniel Backman, Annie Chen, et al. 2024. <span>“IPUMS CPS: Version 12.0 [Dataset].”</span> Minneapolis, MN: IPUMS. <a href="https://doi.org/10.18128/D030.V12.0">https://doi.org/10.18128/D030.V12.0</a>.
+</div>
+<div id="ref-Census_SIPP_2024" class="csl-entry" role="listitem">
+U.S. Census Bureau. 2024. <span>“<span class="nocase">Survey of Income and Program Participation (SIPP)</span>.”</span> <span>https://www.census.gov/programs-surveys/sipp/</span>; <span>U.S. Census Bureau</span>.
+</div>
+</div>
+<!-- Appendix Formatting: Reset counters and change section numbering to letters -->
+</section>
+</section>
+<section id="appendix" class="level1" data-number="7">
+<h1 data-number="7"><span class="header-section-number">7</span> Appendix</h1>
+<!-- Appendix A: Model Derivations -->
+<section id="model-derivations" class="level3" data-number="7.0.1">
+<h3 data-number="7.0.1" class="anchored" data-anchor-id="model-derivations"><span class="header-section-number">7.0.1</span> <strong>Model Derivations</strong></h3>
+<ul class="task-list">
+<li><label><input type="checkbox"><strong>A.1. The Deterministic Benchmark Model (<span class="math inline">\(\mu \to 0\)</span>)</strong></label>
+<ul class="task-list">
+<li><label><input type="checkbox">State the joint surplus maximization problem.</label></li>
+<li><label><input type="checkbox">Derive the First-Order Condition for the interior <span class="math inline">\(\alpha^*\)</span>.</label></li>
+<li><label><input type="checkbox">Derive the analytical threshold functions <span class="math inline">\(\underline{\psi}(h)\)</span> and <span class="math inline">\(\overline{\psi}(h)\)</span>.</label></li>
+<li><label><input type="checkbox">Prove the properties of the optimal remote policy (monotonicity of thresholds with respect to <span class="math inline">\(h\)</span>).</label></li>
+</ul></li>
+<li><label><input type="checkbox"><strong>A.2. The Full Model with Gumbel Shocks</strong></label>
+<ul class="task-list">
+<li><label><input type="checkbox">State the choice problem with the Gumbel shock.</label></li>
+<li><label><input type="checkbox">Derive the expression for the expected flow surplus, <span class="math inline">\(E[s(h,\psi)]\)</span>, showing the log-sum-exp (integral) form.</label></li>
+</ul></li>
+<li><label><input type="checkbox"><strong>A.3. Equilibrium Objects</strong></label>
+<ul class="task-list">
+<li><label><input type="checkbox">Derive the worker’s Value of Unemployment <span class="math inline">\(U(h)\)</span>.</label></li>
+<li><label><input type="checkbox">Derive the recursive expression for the Match Surplus <span class="math inline">\(S(h,\psi)\)</span>.</label></li>
+<li><label><input type="checkbox">Derive the full Equilibrium Wage equation <span class="math inline">\(w(h,\psi)\)</span>.</label></li>
+<li><label><input type="checkbox">Derive the Free Entry Condition and the expression for Market Tightness <span class="math inline">\(\theta\)</span>.</label></li>
+</ul></li>
+<li><label><input type="checkbox"><strong>A.X. Proof of Convergence to the Deterministic Limit</strong></label>
+<ul class="task-list">
+<li><label><input type="checkbox"><strong>TODO:</strong> Write out the formal mathematical proof.</label></li>
+<li><label><input type="checkbox"><strong>TODO:</strong> Start with the log-sum-exp formula for the expected surplus.</label></li>
+<li><label><input type="checkbox"><strong>TODO:</strong> Use the logic of Laplace’s Method to show that as <span class="math inline">\(\mu \to 0\)</span>, the expected surplus converges to the maximized surplus of the deterministic model.</label></li>
+<li><label><input type="checkbox"><strong>TODO:</strong> Show that the probability density <span class="math inline">\(P(\alpha)\)</span> converges to a Dirac delta function at the deterministic <span class="math inline">\(\alpha^*\)</span>, and therefore <span class="math inline">\(E[\alpha]\)</span> converges to <span class="math inline">\(\alpha^*\)</span>.</label></li>
+</ul></li>
+</ul>
+</section>
+<section id="appendix-c-computation-of-model-generated-moments" class="level3" data-number="7.0.2">
+<h3 data-number="7.0.2" class="anchored" data-anchor-id="appendix-c-computation-of-model-generated-moments"><span class="header-section-number">7.0.2</span> <strong>Appendix C: Computation of Model-Generated Moments</strong></h3>
+<!-- Appendix B: Identification Analysis -->
+</section>
+</section>
+<section id="identification-strategy" class="level1" data-number="8">
+<h1 data-number="8"><span class="header-section-number">8</span> Identification Strategy</h1>
+<p>The parameters are divided into two groups. The first group consists of parameters that are set externally, based on standard values in the literature or straightforward calculations from aggregate data. The second group contains the core parameters that are estimated jointly to match a set of key moments that characterize the labor market in each period.</p>
+<section id="group-1-externally-calibrated-parameters" class="level2" data-number="8.1">
+<h2 data-number="8.1" class="anchored" data-anchor-id="group-1-externally-calibrated-parameters"><span class="header-section-number">8.1</span> <strong>Group 1: Externally Calibrated Parameters</strong></h2>
+<p>These parameters are generally considered to be stable structural parameters or are easily pinned down from aggregate statistics. The following table summarizes these parameters along with their values for 2019 and 2024.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 6%">
+<col style="width: 15%">
+<col style="width: 66%">
+<col style="width: 6%">
+<col style="width: 6%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Parameter</th>
+<th style="text-align: left;">Description</th>
+<th style="text-align: left;">Source/Target</th>
+<th style="text-align: left;">2019 Value</th>
+<th style="text-align: left;">2024 Value</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\beta\)</span></td>
+<td style="text-align: left;">Discount Factor</td>
+<td style="text-align: left;">Matches a 5% annual real interest rate. Standard in macro models (Lise and Robin, 2017; Bagga et al., 2024).</td>
+<td style="text-align: left;">0.996</td>
+<td style="text-align: left;">0.996</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\gamma_0\)</span></td>
+<td style="text-align: left;">Matching Efficiency</td>
+<td style="text-align: left;">Set to 1 as a normalization. The level of matching is absorbed by other parameters, primarily vacancy costs.</td>
+<td style="text-align: left;">1.0</td>
+<td style="text-align: left;">1.0</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\gamma_1\)</span></td>
+<td style="text-align: left;">Matching Elasticity</td>
+<td style="text-align: left;">Common value in the search and matching literature (Petrongolo and Pissarides, 2001).</td>
+<td style="text-align: left;">0.5</td>
+<td style="text-align: left;">0.5</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\xi\)</span></td>
+<td style="text-align: left;">Worker Bargaining Power</td>
+<td style="text-align: left;">Standard value implying equal surplus sharing (Shimer, 2005).</td>
+<td style="text-align: left;">0.5</td>
+<td style="text-align: left;">0.5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\delta\)</span></td>
+<td style="text-align: left;">Exogenous Separation Rate</td>
+<td style="text-align: left;">Matches the average monthly Layoffs and Discharges rate, calculated from JOLTS data for the target year.</td>
+<td style="text-align: left;">0.012</td>
+<td style="text-align: left;">0.011</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\kappa_1\)</span></td>
+<td style="text-align: left;">Vacancy Cost Convexity</td>
+<td style="text-align: left;">Imposes a standard quadratic cost function, <span class="math inline">\(c(v)=\frac{\kappa_0}{2}v^{2}\)</span></td>
+<td style="text-align: left;">1.0</td>
+<td style="text-align: left;">1.0</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="group-2-internally-estimated-parameters" class="level2" data-number="8.2">
+<h2 data-number="8.2" class="anchored" data-anchor-id="group-2-internally-estimated-parameters"><span class="header-section-number">8.2</span> <strong>Group 2: Internally Estimated Parameters</strong></h2>
+<p>These parameters are estimated jointly for each period (2019 and 2024) using the Simulated Method of Moments (SMM). The goal is to choose the parameter values that minimize the distance between moments generated by the model and their counterparts in the data for each specific year. This allows us to see which parameters have changed following the pandemic.</p>
+<section id="worker-skill-h-distribution" class="level3" data-number="8.2.1">
+<h3 data-number="8.2.1" class="anchored" data-anchor-id="worker-skill-h-distribution"><span class="header-section-number">8.2.1</span> <strong>Worker Skill <span class="math inline">\((h)\)</span> Distribution</strong></h3>
+<ul>
+<li><p><strong>Functional Form Assumption:</strong> Following Lise and Robin (2017), we assume a flexible parametric form for the unobserved distribution of worker skill. Specifically, worker skill <span class="math inline">\(h\)</span> is assumed to be drawn from a Beta distribution with shape parameters <span class="math inline">\(a_h &gt; 0\)</span> and <span class="math inline">\(b_h &gt; 0\)</span>: <span class="math display">\[h \sim \text{Beta}(a_h, b_h)\]</span></p></li>
+<li><p><strong>Identification Rationale:</strong> The parameters (<span class="math inline">\(a_h, b_h\)</span>) are identified by matching the moments of the unconditional wage distribution in the model to the data. The shape of the skill distribution is the primary source of wage dispersion in the model. A distribution of <span class="math inline">\(h\)</span> with a higher mean will raise the average wage, while a higher variance in <span class="math inline">\(h\)</span> will, all else equal, increase wage inequality.</p>
+<ul>
+<li><strong>Moment 1: Average Wage Level:</strong> This moment pins down the central tendency of the skill distribution.
+<ul>
+<li><strong>Data Moment:</strong> The sample mean of log hourly wages for all employed workers in the target year. <span class="math display">\[\text{Moment}_1^{\text{Data}} = \frac{1}{N} \sum_{i=1}^{N} \log(w_i)\]</span></li>
+<li><strong>Model Counterpart:</strong> The theoretical expectation of log wages in the model’s steady state. This is calculated by integrating over the equilibrium distribution of employed workers, <span class="math inline">\(n(h, \psi)\)</span>, and the conditional distribution of work arrangements, <span class="math inline">\(p(\alpha \mid h, \psi)\)</span>. <span class="math display">\[\text{Moment}_1^{\text{Model}}(a_h, b_h, \dots) = \iint \mathbb{E}_{\alpha}[\log(w(h, \psi; \alpha))] n(h, \psi) \,dF_h \,dF_\psi\]</span></li>
+</ul></li>
+<li><strong>Moment 2: Wage Inequality:</strong> This moment pins down the dispersion of the skill distribution.
+<ul>
+<li><strong>Data Moment:</strong> The sample variance of log hourly wages for all employed workers in the target year. <span class="math display">\[\text{Moment}_2^{\text{Data}} = \frac{1}{N-1} \sum_{i=1}^{N} (\log(w_i) - \overline{\log(w)})^2\]</span></li>
+<li><strong>Model Counterpart:</strong> The theoretical variance of log wages in the model’s steady state. <span class="math display">\[\text{Moment}_2^{\text{Model}}(a_h, b_h, \dots) = \mathbb{E}\left[ (\log(w^*) - \mathbb{E}[\log(w^*)])^2 \right]\]</span></li>
+</ul></li>
+<li><strong>Joint Identification:</strong> The mean and variance of the Beta distribution are known functions of its shape parameters: <span class="math display">\[\mathbb{E}[h] = \frac{a_h}{a_h + b_h} \quad \text{and} \quad \text{Var}(h) = \frac{a_h b_h}{(a_h + b_h)^2 (a_h + b_h + 1)}\]</span> While the mapping from these theoretical moments of <span class="math inline">\(h\)</span> to the moments of the log wage distribution is complex, the intuition is direct. The SMM estimator will adjust <span class="math inline">\(a_h\)</span> and <span class="math inline">\(b_h\)</span> to find the unique shape of the skill distribution that, when filtered through the model’s sorting, choice, and wage-setting mechanisms, best replicates the observed mean and variance of wages. Even in the continuous logit model, where wages depend on the chosen <span class="math inline">\(\alpha\)</span>, the fundamental driver of a worker’s productivity and surplus-generating potential remains their skill <span class="math inline">\(h\)</span>, preserving this identification channel. For example, to match a high level of wage inequality (a high <span class="math inline">\(\text{Var}(\log(w))\)</span>), the estimator will need to choose <span class="math inline">\(a_h\)</span> and <span class="math inline">\(b_h\)</span> that imply a high <span class="math inline">\(\text{Var}(h)\)</span>.</li>
+</ul></li>
+</ul>
+</section>
+<section id="in-office-cost-and-preference-heterogeneity-c_0-chi-mu" class="level3" data-number="8.2.2">
+<h3 data-number="8.2.2" class="anchored" data-anchor-id="in-office-cost-and-preference-heterogeneity-c_0-chi-mu"><span class="header-section-number">8.2.2</span> <strong>In-Office Cost and Preference Heterogeneity (<span class="math inline">\(c_{0}\)</span>, <span class="math inline">\(\chi\)</span>, <span class="math inline">\(\mu\)</span>)</strong></h3>
+<p>These three parameters jointly define worker preferences over work arrangements. The deterministic part of the in-office disutility is specified by the function <span class="math inline">\(c(1-\alpha) = c_{0} \frac{(1-\alpha)^{1+\chi}}{1+\chi}\)</span>, while <span class="math inline">\(\mu\)</span> governs the scale of idiosyncratic taste shocks around this baseline. While they are estimated together, they are identified by distinct features of the data: - <span class="math inline">\(c_{0}\)</span> governs the overall <strong>scale</strong> or average “price” of the remote work amenity. - <span class="math inline">\(\chi\)</span> governs the <strong>curvature</strong> of the cost, which shapes the incentives for corner vs.&nbsp;interior solutions. - <span class="math inline">\(\mu\)</span> governs the <strong>dispersion</strong> of preferences, which determines how much choices deviate from the deterministic optimum.</p>
+<p>To separately identify these three parameters, we require three distinct moments that are uniquely sensitive to each one.</p>
+<ul>
+<li><strong>Identification of the Scale Parameter (<span class="math inline">\(c_{0}\)</span>)</strong>: The scale parameter <span class="math inline">\(c_{0}\)</span> is primarily identified by the <strong>average compensating wage differential</strong> between in-person and remote work. It directly scales the monetary compensation a worker receives for the disutility of their chosen work arrangement.
+<ul>
+<li><strong>Mechanism:</strong> In the continuous logit model, the wage paid to a worker in a match <span class="math inline">\((h, \psi)\)</span> who has chosen arrangement <span class="math inline">\(\alpha\)</span> is: <span class="math display">\[w(h, \psi; \alpha) = \underbrace{\text{Base Wage}(h, \psi)}_{\text{From surplus split}} + \underbrace{c_{0} \frac{(1-\alpha)^{1+\chi}}{1+\chi}}_{\text{Compensation for in-office disutility}}\]</span> The “Base Wage” component depends on the total expected surplus. The second term is the compensating differential. The average observed wage gap between groups is therefore a direct reflection of the average compensation paid, which is scaled by <span class="math inline">\(c_{0}\)</span>.</li>
+<li><strong>Identification Argument:</strong> Holding the distribution of choices constant, a larger observed wage premium for in-person work requires a larger <span class="math inline">\(c_{0}\)</span> for the model to generate the necessary compensation. While the choice of <span class="math inline">\(\alpha\)</span> is itself endogenous, <span class="math inline">\(c_{0}\)</span> remains the primary parameter governing the magnitude of this wage-arrangement relationship.</li>
+<li><strong>Data Moment:</strong> The estimated coefficient, <span class="math inline">\(\hat{\beta}_2\)</span>, from a Mincer-style wage regression with dummy variables for work arrangements, where “Fully Remote” is the omitted reference category: <span class="math display">\[\log(w_i) = \beta_0 + \beta_1 \mathbf{I}(\text{Hybrid}_i) + \beta_2 \mathbf{I}(\text{In-Person}_i) + \mathbf{X}_i'\Gamma + \varepsilon_i\]</span></li>
+<li><strong>Model Counterpart:</strong> The analogous regression coefficient, <span class="math inline">\(\hat{\beta}_{2, \text{sim}}\)</span>, estimated from a large cross-section of simulated data generated by the model.</li>
+</ul></li>
+<li><strong>Identification of the Curvature Parameter (<span class="math inline">\(\chi\)</span>)</strong>: The curvature parameter <span class="math inline">\(\chi\)</span> is primarily identified by the <strong>share of workers in corner solutions, specifically the share that is fully remote (<span class="math inline">\(\alpha = 1\)</span>)</strong>. It determines how quickly the marginal disutility of in-office work changes, thereby shaping the desirability of full vs.&nbsp;partial remote work.
+<ul>
+<li><strong>Mechanism:</strong> A high <span class="math inline">\(\chi\)</span> makes the deterministic value function <span class="math inline">\(V(h, \psi; \alpha)\)</span> highly convex in <span class="math inline">\(\alpha\)</span> (as a function of in-office time <span class="math inline">\(1-\alpha\)</span>). This creates a strong incentive to “snap” to a corner solution. For matches where remote work is productive (<span class="math inline">\(g(h, \psi) &gt; 1\)</span>), a high <span class="math inline">\(\chi\)</span> makes the final step from <span class="math inline">\(\alpha=0.99\)</span> to <span class="math inline">\(\alpha = 1\)</span> very attractive.</li>
+<li><strong>Identification Argument:</strong> The model’s predicted share of workers who choose <span class="math inline">\(\alpha = 1\)</span> is highly sensitive to <span class="math inline">\(\chi\)</span>. While other parameters influence <em>which</em> matches are candidates for remote work, <span class="math inline">\(\chi\)</span> has a disproportionate effect on whether those candidates choose a full or partial arrangement. To match a large observed share of fully remote workers, the estimation must select a high value for <span class="math inline">\(\chi\)</span>.</li>
+<li><strong>Data Moment:</strong> The share of the employed workforce in fully remote work arrangements.</li>
+<li><strong>Model Counterpart:</strong> The share of simulated workers in the model’s steady state for whom the drawn work arrangement <span class="math inline">\(\alpha\)</span> is equal to 1 (or within a small tolerance, e.g., <span class="math inline">\(\alpha &gt; 0.95\)</span>).</li>
+</ul></li>
+<li><strong>Identification of the Taste Dispersion Parameter (<span class="math inline">\(\mu\)</span>)</strong>: The scale parameter <span class="math inline">\(\mu\)</span> is primarily identified by the <strong>share of workers in hybrid arrangements</strong>. It determines the degree of randomness in choices, and therefore the prevalence of interior solutions that deviate from the deterministic corners.
+<ul>
+<li><strong>Mechanism:</strong> The deterministic value function <span class="math inline">\(V(h, \psi; \alpha)\)</span> is often bimodal (with peaks at <span class="math inline">\(\alpha = 0\)</span> and <span class="math inline">\(\alpha = 1\)</span>). In the absence of taste shocks (<span class="math inline">\(\mu=0\)</span>), all choices would be at these corners. The parameter <span class="math inline">\(\mu\)</span> “smears out” these choices. A larger <span class="math inline">\(\mu\)</span> implies more significant taste shocks, making it more likely that a worker will choose an interior “hybrid” <span class="math inline">\(\alpha\)</span> even if the deterministic optimum is at a corner.</li>
+<li><strong>Identification Argument:</strong> The model’s predicted share of workers in hybrid arrangements is highly sensitive to <span class="math inline">\(\mu\)</span>. To match a large observed share of hybrid workers in the data, the estimation must select a high value for <span class="math inline">\(\mu\)</span>, indicating significant preference heterogeneity.</li>
+<li><strong>Data Moment:</strong> The share of the employed workforce in hybrid work arrangements.</li>
+<li><strong>Model Counterpart:</strong> The share of simulated workers in the model’s steady state for whom the drawn work arrangement <span class="math inline">\(\alpha\)</span> is an interior solution (e.g., <span class="math inline">\(0.05 &lt; \alpha &lt; 0.95\)</span>).</li>
+<li><strong>TODO:</strong> “The Gumbel scale parameter <span class="math inline">\(\mu\)</span> is strongly identified by the variance of remote work (<span class="math inline">\(var_\alpha\)</span>), as shown in its sharp likelihood profile (Figure B.X). The estimated value of <span class="math inline">\(\mu\)</span> is an empirical measure of the importance of idiosyncratic preferences. It quantifies how ‘blurry’ the decision margins are in the real world, telling us how far the true data generating process is from the simplified, deterministic benchmark.”</li>
+</ul></li>
+</ul>
+<p><strong>Joint Identification:</strong> The parameters <span class="math inline">\(c_{0}\)</span>, <span class="math inline">\(\chi\)</span>, and <span class="math inline">\(\mu\)</span> are disentangled by targeting three distinct moments: 1. The <strong>wage gap</strong> between remote and in-person workers identifies the scale of the amenity value, <span class="math inline">\(c_{0}\)</span>. 2. The <strong>share of fully remote workers</strong> identifies the preference curvature, <span class="math inline">\(\chi\)</span>, which drives corner solutions. 3. The <strong>share of hybrid workers</strong> identifies the taste dispersion, <span class="math inline">\(\mu\)</span>, which drives interior solutions. - By forcing the model to match the “price” (wage gap), the “corner quantity” (full remote share), and the “interior quantity” (hybrid share) simultaneously, the estimator can separately identify the scale <span class="math inline">\(c_{0}\)</span>, the curvature <span class="math inline">\(\chi\)</span>, and the dispersion <span class="math inline">\(\mu\)</span>.</p>
+</section>
+<section id="production-function-psi_0-phi-nu" class="level3" data-number="8.2.3">
+<h3 data-number="8.2.3" class="anchored" data-anchor-id="production-function-psi_0-phi-nu"><span class="header-section-number">8.2.3</span> <strong>Production Function (<span class="math inline">\(\psi_{0}\)</span>, <span class="math inline">\(\phi\)</span>, <span class="math inline">\(\nu\)</span>)</strong></h3>
+<p>These parameters jointly determine the output of a worker-firm match. Their identification relies on the wage distribution and the distribution of work arrangements, conditional on firm and worker types.</p>
+<p><strong>Remote Productivity Parameters (<span class="math inline">\(\psi_{0}\)</span>, <span class="math inline">\(\nu\)</span>)</strong> These parameters govern the level and dispersion of remote work productivity. - <strong>Mechanism:</strong> These parameters enter the production function via the relative remote productivity term, <span class="math inline">\(g(h, \psi) = \psi_0 \exp(\nu\psi + \phi h)\)</span>. This term shapes the deterministic value function <span class="math inline">\(V(h, \psi; \alpha)\)</span> and, consequently, the flow surplus <span class="math inline">\(s(h, \psi)\)</span> and the total surplus <span class="math inline">\(S(h, \psi)\)</span>. Since the wage is an increasing function of the surplus, the properties of <span class="math inline">\(g(h, \psi)\)</span> directly map to the properties of wages.</p>
+<ul>
+<li><p><strong>Identification Argument:</strong></p>
+<ol type="1">
+<li><strong>Firm-Remote Complementarity (<span class="math inline">\(\nu\)</span>):</strong> This elasticity is identified by the <strong>slope of the wage-efficiency profile</strong>, which we measure in the data by the <strong>correlation between firm efficiency <span class="math inline">\(\psi\)</span> and wages</strong>. Formally, the parameter <span class="math inline">\(\nu\)</span> directly scales the sensitivity of the flow surplus, <span class="math inline">\(s(h, \psi)\)</span>, to changes in <span class="math inline">\(\psi\)</span>. A steeper observed wage profile in the data therefore requires a higher <span class="math inline">\(\nu\)</span> in the model to generate a sufficiently strong surplus response. (A formal proof is provided in Appendix ).
+<ul>
+<li><strong>Data Moment:</strong> The estimated coefficient, <span class="math inline">\(\hat{\beta}_1\)</span>, from a Mincer-style wage regression that estimates the semi-elasticity of wages with respect to the firm’s remote work efficiency, <span class="math inline">\(\psi\)</span>, after controlling for observable worker characteristics: <span class="math display">\[\log(w_i) = \beta_0 + \beta_1 \psi_{i} + \mathbf{X}_i'\Gamma + \varepsilon_i\]</span></li>
+<li><strong>Model Counterpart:</strong> The analogous regression coefficient, <span class="math inline">\(\hat{\beta}_{1, \text{sim}}\)</span>, estimated from a large cross-section of simulated data generated by the model.</li>
+</ul></li>
+<li><strong>Remote Productivity Scale (<span class="math inline">\(\psi_{0}\)</span>):</strong> Given the slope <span class="math inline">\(\nu\)</span>, the scale <span class="math inline">\(\psi_{0}\)</span> is identified by the <strong>average wage premium</strong> of high-<span class="math inline">\(\psi\)</span> firms over low-<span class="math inline">\(\psi\)</span> firms. This moment pins down the overall level of the remote productivity advantage.
+<ul>
+<li><strong>Mechanism:</strong> The parameter <span class="math inline">\(\psi_{0}\)</span> acts as a level shifter on the relative productivity term <span class="math inline">\(g(h, \psi)\)</span>. This directly scales the flow surplus <span class="math inline">\(s(h, \psi)\)</span> and, consequently, the average wage for any given <span class="math inline">\(\psi\)</span>. The parameter <span class="math inline">\(\nu\)</span> determines <em>how much steeper</em> the wage-<span class="math inline">\(\psi\)</span> profile is, while <span class="math inline">\(\psi_{0}\)</span> shifts the entire profile up or down.</li>
+<li><strong>Identification:</strong> To match a large average wage premium in the data for high-<span class="math inline">\(\psi\)</span> firms, the estimator must choose a sufficiently large <span class="math inline">\(\psi_{0}\)</span> to scale up the productivity advantage of these firms.</li>
+<li><strong>Data Moment:</strong> The estimated <strong>average wage premium</strong> for firms with high remote-work efficiency, controlling for worker characteristics. This is captured by the coefficient on a dummy variable in a Mincer-style wage regression: <span class="math display">\[\log(w_i) = \beta_0 + \beta_1 \mathbf{I}(\psi_i \in \text{High}) + \mathbf{X}_i'\Gamma + \varepsilon_i\]</span></li>
+<li><strong>Model Counterpart:</strong> The analogous regression coefficient, <span class="math inline">\(\hat{\beta}_{1, \text{sim}}\)</span>, estimated from a large cross-section of simulated data generated by the model.</li>
+</ul></li>
+</ol></li>
+</ul>
+<p><strong>Skill-Remote Complementarity (<span class="math inline">\(\phi\)</span>)</strong> This is a key parameter of interest, determining whether worker skill and firm remote technology are complements or substitutes. - <strong>Mechanism:</strong> The parameter <span class="math inline">\(\phi\)</span> governs the <strong>cross-partial derivative</strong> of the deterministic value function, which determines the nature of sorting in the market. <span class="math display">\[ \frac{\partial^2 V(h, \psi; \alpha)}{\partial h \partial \psi} \propto \phi \]</span> - If <strong><span class="math inline">\(\phi &gt; 0\)</span> (Complements)</strong>, high-skill workers are disproportionately more productive in high-<span class="math inline">\(\psi\)</span> firms, creating gains from <strong>positive assortative matching</strong>. - If <strong><span class="math inline">\(\phi &lt; 0\)</span> (Substitutes)</strong>, high-skill workers’ advantage is diminished in high-<span class="math inline">\(\psi\)</span> firms, creating gains from <strong>negative assortative matching</strong>. - <strong>Identification Argument:</strong> The parameter <span class="math inline">\(\phi\)</span> is identified by the <strong>sorting pattern between worker skill <span class="math inline">\(h\)</span> and firm efficiency <span class="math inline">\(\psi\)</span></strong>. We use the conditional distribution of work arrangements as the primary identifying moment. - <strong>The Logic:</strong> Sorting not only affects wages but also the <strong>distribution of chosen work arrangements</strong>. The probability of choosing a high <span class="math inline">\(\alpha\)</span> is increasing in the deterministic value <span class="math inline">\(V(h, \psi; \alpha)\)</span>. - If <strong><span class="math inline">\(\phi &gt; 0\)</span> (Complements)</strong>, high-<span class="math inline">\(h\)</span> workers sort into high-<span class="math inline">\(\psi\)</span> firms. In these matches, the term <span class="math inline">\(g(h, \psi)\)</span> is particularly large, making the deterministic value of remote work high. This pushes the entire probability distribution <span class="math inline">\(p(\alpha \mid h,\psi)\)</span> to the right, increasing the average chosen <span class="math inline">\(\alpha\)</span>. - Therefore, <span class="math inline">\(\phi\)</span> is identified by how the <strong>average share of remote work, <span class="math inline">\(\mathbb{E}[\alpha]\)</span>, differs across firms with high and low <span class="math inline">\(\psi\)</span></strong>. - <strong>The Data Moment:</strong> We compute the average share of remote work (e.g., average days worked from home) for workers in high-<span class="math inline">\(\psi\)</span> firms and low-<span class="math inline">\(\psi\)</span> firms and take the difference: <span class="math display">\[\text{Moment}_{\text{Data}} = \mathbb{E}[\alpha \mid \psi \in \text{High Quantile}] - \mathbb{E}[\alpha \mid \psi \in \text{Low Quantile}]\]</span> - <strong>The Model Counterpart:</strong> We simulate the model and compute the same conditional difference in the average drawn <span class="math inline">\(\alpha\)</span>.</p>
+</section>
+<section id="search-matching" class="level3" data-number="8.2.4">
+<h3 data-number="8.2.4" class="anchored" data-anchor-id="search-matching"><span class="header-section-number">8.2.4</span> <strong>Search &amp; Matching</strong></h3>
+<ul>
+<li><strong>Vacancy Cost Scale (<span class="math inline">\(\kappa_0\)</span>):</strong> This parameter governs the overall cost of posting vacancies and is the primary determinant of the number of vacancies firms create in equilibrium.
+<ul>
+<li><strong>Mechanism:</strong> The parameter <span class="math inline">\(\kappa_0\)</span> directly scales the cost of vacancy creation. As shown in the model’s derivation, the equilibrium labor market tightness, <span class="math inline">\(\theta\)</span>, is a decreasing function of <span class="math inline">\(\kappa_0\)</span>.</li>
+<li><strong>Identification Argument:</strong> <span class="math inline">\(\kappa_0\)</span> is identified by matching the model’s equilibrium market tightness to the data. The estimator adjusts <span class="math inline">\(\kappa_0\)</span> until the model’s implied <span class="math inline">\(\theta\)</span> matches its empirical counterpart.</li>
+<li><strong>Data Moment:</strong> The average <strong>vacancy-to-unemployment ratio (V/U)</strong> for the target year, constructed from JOLTS and CPS data.</li>
+<li><strong>Model Counterpart:</strong> The value of <span class="math inline">\(\theta\)</span> calculated from the model’s closed-form solution for a given set of parameters.</li>
+</ul></li>
+</ul>
+</section>
+<section id="summary-for-implementation" class="level3" data-number="8.2.5">
+<h3 data-number="8.2.5" class="anchored" data-anchor-id="summary-for-implementation"><span class="header-section-number">8.2.5</span> <strong>Summary for Implementation</strong></h3>
+<p>This section provides a quick reference guide for the mapping between the internally estimated parameters and their primary identifying moments.</p>
+<ul>
+<li><strong>Parameters <span class="math inline">\(a_h\)</span>, <span class="math inline">\(b_h\)</span> (Skill Distribution):</strong>
+<ul>
+<li><strong>Data Moment 1:</strong> Mean of log wages (unconditional).</li>
+<li><strong>Data Moment 2:</strong> Variance of log wages (unconditional).</li>
+<li><strong>Model Counterpart:</strong> Calculate the full steady-state distribution of employed workers <span class="math inline">\(n(h,\psi)\)</span> and the conditional choice probabilities <span class="math inline">\(p(\alpha\mid h,\psi)\)</span>. Simulate a large sample of <span class="math inline">\((h,\psi,\alpha)\)</span> draws, compute the wage for each, and then calculate the mean and variance of the log wages.</li>
+</ul></li>
+<li><strong>Parameter <span class="math inline">\(c_{0}\)</span> (Amenity Scale):</strong>
+<ul>
+<li><strong>Data Moment:</strong> Regression coefficient on an “In-Person” dummy in a Mincer regression (<span class="math inline">\(\log(w) ~ \text{In-Person} + \text{Hybrid} + \text{Controls}\)</span>), with “Fully Remote” as the base group.</li>
+<li><strong>Model Counterpart:</strong> Simulate a large sample of workers. Classify each into “In-Person” (<span class="math inline">\(\alpha &lt; 0.05\)</span>), “Hybrid” (<span class="math inline">\(0.05 \leq \alpha \leq 0.95\)</span>), and “Fully Remote” (<span class="math inline">\(\alpha &gt; 0.95\)</span>). Run the exact same Mincer regression on the simulated data and target the coefficient on the “In-Person” dummy.</li>
+</ul></li>
+<li><strong>Parameter <span class="math inline">\(\chi\)</span> (Amenity Curvature):</strong>
+<ul>
+<li><strong>Data Moment:</strong> Share of the workforce that is “Fully Remote”.</li>
+<li><strong>Model Counterpart:</strong> In the simulated sample, calculate the fraction of workers for whom the drawn <span class="math inline">\(\alpha\)</span> is greater than 0.95.</li>
+</ul></li>
+<li><strong>Parameter <span class="math inline">\(\mu\)</span> (Taste Dispersion):</strong>
+<ul>
+<li><strong>Data Moment:</strong> Share of the workforce that is “Hybrid”.</li>
+<li><strong>Model Counterpart:</strong> In the simulated sample, calculate the fraction of workers for whom the drawn <span class="math inline">\(\alpha\)</span> is between 0.05 and 0.95.</li>
+</ul></li>
+<li><strong>Parameter <span class="math inline">\(\nu\)</span> (Firm-Remote Complementarity):</strong>
+<ul>
+<li><strong>Data Moment:</strong> Regression coefficient on firm remote efficiency <span class="math inline">\(\psi\)</span> in a Mincer regression (<span class="math inline">\(\log(w) ~ \psi + \text{Controls}\)</span>).</li>
+<li><strong>Model Counterpart:</strong> Simulate a large sample of workers. Run the exact same Mincer regression on the simulated data and target the coefficient on <span class="math inline">\(\psi\)</span>.</li>
+</ul></li>
+<li><strong>Parameter <span class="math inline">\(\psi_{0}\)</span> (Remote Productivity Scale):</strong>
+<ul>
+<li><strong>Data Moment:</strong> Regression coefficient on a “High-<span class="math inline">\(\psi\)</span> Firm” dummy in a Mincer regression (<span class="math inline">\(\log(w) ~ I(\psi &gt; \text{median}) + \text{Controls}\)</span>).</li>
+<li><strong>Model Counterpart:</strong> Simulate a large sample of workers. Classify firms as “High-<span class="math inline">\(\psi\)</span>” if their <span class="math inline">\(\psi\)</span> is above the median of the <span class="math inline">\(\psi\)</span> distributi. on. Run the exact same Mincer regression on the simulated data and target the coefficient on the “High-<span class="math inline">\(\psi\)</span>” dummy.</li>
+</ul></li>
+<li><strong>Parameter <span class="math inline">\(\phi\)</span> (Skill-Remote Complementarity):</strong>
+<ul>
+<li><strong>Data Moment:</strong> The difference in the average remote work share between high-<span class="math inline">\(\psi\)</span> and low-<span class="math inline">\(\psi\)</span> firms: <span class="math inline">\(\mathbb{E}[\alpha \mid \psi &gt; \text{median}] - \mathbb{E}[\alpha \mid \psi &lt; \text{median}]\)</span>.</li>
+<li><strong>Model Counterpart:</strong> In the simulated sample, classify firms as “High-<span class="math inline">\(\psi\)</span>” or “Low-<span class="math inline">\(\psi\)</span>”. Calculate the average drawn <span class="math inline">\(\alpha\)</span> within each group and take the difference.</li>
+</ul></li>
+<li><strong>Parameter <span class="math inline">\(\kappa_0\)</span> (Vacancy Cost Scale):</strong>
+<ul>
+<li><strong>Data Moment:</strong> The average Vacancy-to-Unemployment (V/U) ratio.</li>
+<li><strong>Model Counterpart:</strong> The equilibrium market tightness <span class="math inline">\(\theta\)</span> that solves the model’s fixed-point problem.</li>
+</ul></li>
+</ul>
+</section>
+<section id="summary-table-for-the-paper" class="level3" data-number="8.2.6">
+<h3 data-number="8.2.6" class="anchored" data-anchor-id="summary-table-for-the-paper"><span class="header-section-number">8.2.6</span> <strong>Summary Table for the Paper</strong></h3>
+<p>This table provides a formal summary of the internally estimated parameters and their corresponding empirical targets, suitable for inclusion in the main body of the paper.</p>
+<p><strong>Table X: Summary of Moments for SMM Estimation</strong></p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 19%">
+<col style="width: 29%">
+<col style="width: 51%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Parameter(s)</th>
+<th style="text-align: left;">Description</th>
+<th style="text-align: left;">Empirical Target Moment</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;"><strong>Skill Distribution</strong></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(a_h, b_h\)</span></td>
+<td style="text-align: left;">Shape of the worker skill distribution</td>
+<td style="text-align: left;">Mean of log wages (unconditional)</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;">Variance of log wages (unconditional)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Preferences</strong></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(c_0\)</span></td>
+<td style="text-align: left;">Scale of in-office disutility</td>
+<td style="text-align: left;">Compensating Wage Differential (In-Person vs.&nbsp;Remote)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\chi\)</span></td>
+<td style="text-align: left;">Curvature of in-office disutility</td>
+<td style="text-align: left;">Share of Workforce in Fully Remote Arrangements</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\mu\)</span></td>
+<td style="text-align: left;">Scale of idiosyncratic taste shocks</td>
+<td style="text-align: left;">Share of Workforce in Hybrid Arrangements</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Production Technology</strong></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\psi_0\)</span></td>
+<td style="text-align: left;">Baseline remote productivity</td>
+<td style="text-align: left;">Wage Premium for High-<span class="math inline">\(\psi\)</span> Firms</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><span class="math inline">\(\nu\)</span></td>
+<td style="text-align: left;">Return to firm remote efficiency</td>
+<td style="text-align: left;">Slope of the Wage-Efficiency Profile</td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\phi\)</span></td>
+<td style="text-align: left;">Skill-remote complementarity</td>
+<td style="text-align: left;">Difference in Avg. Remote Share (High-<span class="math inline">\(\psi\)</span> vs.&nbsp;Low-<span class="math inline">\(\psi\)</span> Firms)</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;"><strong>Search Frictions</strong></td>
+<td style="text-align: left;"></td>
+<td style="text-align: left;"></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;"><span class="math inline">\(\kappa_0\)</span></td>
+<td style="text-align: left;">Scale of vacancy posting costs</td>
+<td style="text-align: left;">Labor Market Tightness (V/U Ratio)</td>
+</tr>
+</tbody>
+</table>
+</section>
+<section id="rigorous-justification-for-the-wage-efficiency-profile" class="level3" data-number="8.2.7">
+<h3 data-number="8.2.7" class="anchored" data-anchor-id="rigorous-justification-for-the-wage-efficiency-profile"><span class="header-section-number">8.2.7</span> Rigorous Justification for the Wage-Efficiency Profile</h3>
+<p>This appendix formally shows that the sensitivity of the expected wage with respect to firm remote efficiency <span class="math inline">\(\psi\)</span> is directly and monotonically related to the parameter <span class="math inline">\(\nu\)</span>, justifying the use of the wage-<span class="math inline">\(\psi\)</span> slope as the primary identifying moment for <span class="math inline">\(\nu\)</span>.</p>
+<p><strong>Step 1: The Effect of <span class="math inline">\(\psi\)</span> on the Flow Surplus <span class="math inline">\(s(h, \psi)\)</span></strong></p>
+<p>The flow surplus is defined by the “inclusive value” or “log-sum-exp” formula: <span class="math display">\[ s(h, \psi) = \mu \ln \left( \int_0^1 \exp\left(\frac{V(h, \psi; \alpha)}{\mu}\right) d\alpha \right) - b(h) \]</span> To find the sensitivity to <span class="math inline">\(\psi\)</span>, we differentiate with respect to <span class="math inline">\(\psi\)</span>. The derivative of the log-sum-exp term is a standard result in random utility theory, yielding the expectation of the derivative of the inner term: <span class="math display">\[ \frac{\partial s(h, \psi)}{\partial \psi} = \int_0^1 p(\alpha \mid h, \psi) \frac{\partial V(h, \psi; \alpha)}{\partial \psi} d\alpha = \mathbb{E}_{\alpha} \left[ \frac{\partial V(h, \psi; \alpha)}{\partial \psi} \right] \]</span> The derivative of the deterministic value <span class="math inline">\(V(\alpha) = Y(\alpha) - c(1-\alpha)\)</span> with respect to <span class="math inline">\(\psi\)</span> is: <span class="math display">\[ \frac{\partial V(h, \psi; \alpha)}{\partial \psi} = \frac{\partial Y(\alpha)}{\partial \psi} = A_1 h \cdot \alpha \cdot \frac{\partial g(h, \psi)}{\partial \psi} \]</span> Substituting the functional form <span class="math inline">\(g(h, \psi) = \psi_0 \exp(\nu\psi + \phi h)\)</span>, we have <span class="math inline">\(\frac{\partial g}{\partial \psi} = g(h, \psi) \cdot \nu\)</span>. <span class="math display">\[ \frac{\partial V(h, \psi; \alpha)}{\partial \psi} = A_1 h \cdot \alpha \cdot g(h, \psi) \cdot \nu \]</span> Plugging this back into the expression for the derivative of the flow surplus: <span class="math display">\[ \frac{\partial s(h, \psi)}{\partial \psi} = \int_0^1 p(\alpha \mid h, \psi) \left( A_1 h \cdot \alpha \cdot g(h, \psi) \cdot \nu \right) d\alpha \]</span> <span class="math display">\[ \frac{\partial s(h, \psi)}{\partial \psi} = \underbrace{\left( A_1 h \cdot g(h, \psi) \cdot \nu \right)}_{&gt;0} \cdot \underbrace{\mathbb{E}[\alpha \mid h, \psi]}_{&gt;0} \]</span> This shows that the sensitivity of the <em>flow surplus</em> to firm efficiency <span class="math inline">\(\psi\)</span> is directly and positively proportional to <span class="math inline">\(\nu\)</span>.</p>
+<p><strong>Step 2: The Effect on Total Surplus <span class="math inline">\(S(h, \psi)\)</span> and the Expected Wage <span class="math inline">\(\mathbb{E}[w]\)</span></strong></p>
+<ol type="1">
+<li><p><strong>From Flow to Total Surplus:</strong> The Bellman equation for the total surplus is: <span class="math display">\[ S(h, \psi) = \frac{s(h, \psi) - \text{Continuation Value}}{1 - \beta(1 - \delta)} \]</span> Differentiating with respect to <span class="math inline">\(\psi\)</span> (and holding the aggregate continuation value term constant, as it depends on the expectation over all <span class="math inline">\(\psi'\)</span>): <span class="math display">\[ \frac{\partial S(h, \psi)}{\partial \psi} = \frac{1}{1 - \beta(1 - \delta)} \frac{\partial s(h, \psi)}{\partial \psi} \]</span> The sensitivity of the total surplus is a discounted amplification of the sensitivity of the flow surplus. Therefore, <span class="math inline">\(\frac{\partial S(h, \psi)}{\partial \psi} \propto \nu\)</span>.</p></li>
+<li><p><strong>From Total Surplus to the Expected Wage:</strong> The wage for a chosen <span class="math inline">\(\alpha\)</span> is <span class="math inline">\(w(\alpha) = \text{Base Wage} + c(1-\alpha)\)</span>. The Base Wage component is an increasing function of the total surplus <span class="math inline">\(S(h, \psi)\)</span>. The expected wage is: <span class="math display">\[ \mathbb{E}[w \mid h, \psi] = \text{Base Wage}(S(h, \psi)) + \mathbb{E}[c(1-\alpha) \mid h, \psi] \]</span> The dominant channel through which <span class="math inline">\(\psi\)</span> affects the expected wage is via its effect on the total surplus <span class="math inline">\(S(h, \psi)\)</span>. A higher <span class="math inline">\(\nu\)</span> leads to a much larger surplus <span class="math inline">\(S(h, \psi)\)</span> in high-<span class="math inline">\(\psi\)</span> firms, and this larger surplus must be shared with the worker, leading to a higher Base Wage. While the expected compensation term also adjusts, the primary driver of the wage-<span class="math inline">\(\psi\)</span> profile is the surplus channel.</p></li>
+</ol>
+<p><strong>Conclusion:</strong> The semi-elasticity of the expected wage with respect to <span class="math inline">\(\psi\)</span> is a positive and monotonic function of <span class="math inline">\(\nu\)</span>. This provides a rigorous justification for using the slope of the wage-efficiency profile as the identifying moment for <span class="math inline">\(\nu\)</span>.</p>
+<!-- 
+
+ [ ] **Introduction:** State the purpose of this appendix: to provide rigorous visual evidence for the identification strategy outlined in Section 4.2, demonstrating that the model's parameters have a distinct and powerful influence on the target moments.
+-   [ ] **B.1. Likelihood Profile Analysis**
+    -   [ ] **Present the Figure:** Include the main figure showing the likelihood profiles for all 10 (or 11) estimated parameters.
+    -   [ ] **Write the Narrative:** Briefly explain how the clear "valley" shape in each plot confirms that the objective function has a well-defined minimum, indicating that the parameters are jointly identified. Note the specific shapes for $\psi_0$ (knife-edge) and $\kappa_0$ (asymmetric) and explain what they imply.
+-   [ ] **B.2. Moment Sensitivity Analysis**
+    -   [ ] **Present the Figures:** Include a selection of the most informative moment sensitivity plots that form the basis of your identification table. (e.g., the plot of `market_tightness` vs. $\kappa_0$; the plot of `diff_alpha_high_lowpsi` vs. $\nu$).
+    -   [ ] **Write the Narrative:** For each key parameter, briefly explain how the corresponding plot demonstrates its link to its primary identifying moment. (e.g., "Figure B.X shows the strong, monotonic relationship between the vacancy cost $\kappa_0$ and market tightness, confirming our choice of this moment...").
+
+-->
+<!-- Appendix C: Data Appendix -->
+</section>
+</section>
+<section id="data-appendix" class="level2" data-number="8.3">
+<h2 data-number="8.3" class="anchored" data-anchor-id="data-appendix"><span class="header-section-number">8.3</span> <strong>Data Appendix</strong></h2>
+<ul class="task-list">
+<li><label><input type="checkbox"><strong>C.1. Data Sources and Sample Construction</strong></label>
+<ul class="task-list">
+<li><label><input type="checkbox">List all datasets used with sources and links (IPUMS CPS, SWAA, JOLTS, FRED, O*NET, etc.).</label></li>
+<li><label><input type="checkbox">Provide a detailed table of the sample selection criteria (age, employment status, hours worked, wage floors, etc.) and the number of observations dropped at each stage.</label></li>
+</ul></li>
+<li><label><input type="checkbox"><strong>C.2. Variable Construction</strong></label>
+<ul class="task-list">
+<li><label><input type="checkbox">Detail the construction of key variables like real hourly wage, education categories, etc.</label></li>
+</ul></li>
+<li><label><input type="checkbox"><strong>C.3. Construction of the Teleworkability Index (<span class="math inline">\(\psi\)</span>)</strong></label>
+<ul class="task-list">
+<li><label><input type="checkbox"><strong>This is a key methodological contribution and needs significant detail.</strong></label></li>
+<li><label><input type="checkbox"><strong>Feature Set:</strong> List or summarize the O*NET variables used as features.</label></li>
+<li><label><input type="checkbox"><strong>Training Data:</strong> Describe the Occupational Requirements Survey (ORS) data used for labels.</label></li>
+<li><label><input type="checkbox"><strong>Model Specification:</strong> Detail the two-stage Random Forest model (Stage 1: Classifier for zero vs.&nbsp;non-zero; Stage 2: Regressor for the intensive margin).</label></li>
+<li><label><input type="checkbox"><strong>Validation:</strong> Report the key performance metrics from your validation set (e.g., Accuracy, F1-score for the classifier; MSE, Correlation for the regressor).</label></li>
+<li><label><input type="checkbox"><strong>Final Output:</strong> Show the final distribution of the predicted <span class="math inline">\(\psi\)</span> index.</label></li>
+</ul></li>
+</ul>
+</section>
+</section>
+
+
+<div id="quarto-appendix" class="default"><section id="footnotes" class="footnotes footnotes-end-of-document" role="doc-endnotes"><h2 class="anchored quarto-appendix-heading">Footnotes</h2>
+
+<ol>
+<li id="fn1"><p>The SIPP ask respondents this information for any number of jobs they have but we limit our analysis to their main job<a href="#fnref1" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+<li id="fn2"><p>We assume that free entry makes the value for a firm of a discontinued match equal to zero<a href="#fnref2" class="footnote-back" role="doc-backlink">↩︎</a></p></li>
+</ol>
+</section></div></main>
+<!-- /main column -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
+        }
+        return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+            // target, if specified
+            link.setAttribute("target", "_blank");
+            if (link.getAttribute("rel") === null) {
+              link.setAttribute("rel", "noopener");
+            }
+            // default icon
+            link.classList.add("external");
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+<script src="0_index_files/libs/quarto-html/zenscroll-min.js"></script>
+</body></html>

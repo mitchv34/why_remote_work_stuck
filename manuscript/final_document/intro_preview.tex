@@ -1,0 +1,138 @@
+\documentclass[12pt]{article}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{geometry}
+\usepackage{booktabs}
+\usepackage{color}
+\usepackage{babel}
+\usepackage{float}
+\usepackage{amsmath}
+\usepackage{amsthm}
+\usepackage{amssymb}
+\usepackage{graphicx}
+\usepackage{setspace}
+\usepackage[authoryear]{natbib}
+\usepackage{longtable}
+\usepackage{multirow}
+\usepackage{threeparttable}
+\doublespacing
+\usepackage[unicode=true,pdfusetitle,
+ bookmarks=true,bookmarksnumbered=false,bookmarksopen=false,
+ breaklinks=false,pdfborder={0 0 1},backref=false,colorlinks=true]
+ {hyperref}
+\hypersetup{
+ linkcolor=blue,urlcolor=blue,citecolor=blue,pdfstartview={FitH}}
+ \setlength{\arrayrulewidth}{0.5mm}
+ \setlength{\tabcolsep}{18pt}
+\makeatletter
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% LyX specific LaTeX commands.
+
+%% Because HTML converters don\'t know tabularnewline
+\providecommand{\tabularnewline}{\\}
+
+%%%%%%%%%%%%%%%%%%%%%%%%%%%%%% User specified LaTeX commands.
+\usepackage{etex}
+\usepackage{amsfonts}
+\usepackage{mathpazo}
+\usepackage{hyperref}
+\usepackage{xcolor}
+\hypersetup{
+ colorlinks,
+ linkcolor={blue!75!black},
+ citecolor={blue!75!black},
+}
+\usepackage{multimedia}
+\usepackage{graphicx, color}
+\usepackage{epsfig}
+\usepackage{amsthm}
+\usepackage{mathtools}
+\usepackage{amssymb}
+\usepackage{url}
+\usepackage{graphicx,subfig}
+\usepackage{amsfonts}
+\usepackage{float}
+\usepackage{color}
+\usepackage{setspace}
+\usepackage{caption}
+\usepackage{rotating}
+\usepackage{booktabs}
+\usepackage[T1]{fontenc}
+\usepackage{geometry}
+\newtheorem{thm}{Theorem}[section]
+\newtheorem{cor}[thm]{Corollary}
+\newtheorem{lem}[thm]{Lemma}
+\newtheorem{prop}[thm]{Proposition}
+\usepackage[bottom]{footmisc}
+\usepackage{enumerate}
+
+\newenvironment{definition}[1][Definition]{\begin{trivlist}
+ \item[\hskip \labelsep {\bfseries #1}]}{\end{trivlist}}
+
+\setlength{\topmargin}{-0.4in}
+\setlength{\textheight}{8.85in}
+
+\setlength{\oddsidemargin}{-0.2in}
+\setlength{\evensidemargin}{0.0in}
+\setlength{\textwidth}{6.93in}
+
+\renewcommand{\baselinestretch}{1.44}
+
+\usepackage{setspace}
+\onehalfspacing
+
+\@ifundefined{showcaptionsetup}{}{%
+ \PassOptionsToPackage{caption=false}{subfig}}
+\usepackage{subfig}
+\makeatother
+
+\geometry{verbose,tmargin=0.9in,bmargin=0.9in,lmargin=1in,rmargin=1in}
+
+\begin{document}
+\sloppy
+\title{Why Remote Work Stuck: A Structural Decomposition of the Post-Pandemic Equilibrium\thanks{Valdes-Bobes: University of Wisconsin--Madison. Email: valdsbobes@wisc.edu. Lukianova: University of Wisconsin--Madison. Email: lukianova@wisc.edu. }}
+\author{Mitchell Valdes-Bobes \and Anna Lukianova}
+\maketitle
+\begin{center}
+\textit{\href{https://mitchv34.github.io/mitchv34.github.io-my-website/assets/pdf/valdes_mitchell_jmp.pdf}{ \textbf{ For the latest version, click here. }}}
+\end{center}
+
+\begin{abstract}
+We find that preference shifts, not technology, explain the post-pandemic persistence of remote work. We use a structural equilibrium search model, estimated on 2019 and 2024 microdata, to decompose the 9.1 percentage point rise in remote work. Our decomposition reveals that a "Great Re-valuation" of flexibility by workers accounts for 60\% of the increase. Technological improvements (e.g., Zoom, Slack) explain 30\%, while changes in skill composition explain 10\%. We identify these channels using a novel continuous teleworkability index, which moves beyond binary classifications to capture hybrid arrangements. Our model shows that baseline remote productivity rose 46\%, but workers' valuation of remote work increased significantly. Counterfactuals confirm preferences are the primary driver: absent this preference shift, remote work would have risen by only 3.8 percentage points, less than half of the observed increase.
+\end{abstract}
+
+\newpage
+
+\section{Introduction}
+\label{sec:introduction}
+
+Why does remote work remain elevated five years after the pandemic? Conventional wisdom points to technological breakthroughs like Zoom, Slack, cloud infrastructure, that closed the productivity gap between home and office \citep{davis2024work}. We show this misses the bigger picture. Using a structural model estimated on microdata from 2019 and 2024, we find that shifts in worker preferences, not technology improvements, explain most of the persistent increase in remote work. This challenges the technology-focused narrative dominating policy discussions and reshapes how we think about the future of work.
+
+Our research question is direct: How much of the increase in remote work came from workers valuing flexibility more versus technology making remote work more productive? We answer this by estimating a structural equilibrium model separately for each period and then constructing counterfactuals that isolate each channel. The decomposition reveals a striking imbalance. Starting from a baseline of 6.8\% remote work in 2019, the share rose to 15.9\% by 2024. Our estimates show that preference shifts alone would have driven remote work to 12.1\%—capturing 58\% of the total increase. Technology improvements, by contrast, would have produced only 9.5\%, accounting for 30\% of the change. The remaining 10\% reflects compositional shifts in the workforce. Understanding why requires unpacking what we mean by preferences and technology.
+
+The preference channel captures how workers learned about their own valuations during forced mass adoption \citep{aksoy2022working}. Before 2020, most workers had never experienced sustained remote work. The pandemic served as a giant natural experiment that revealed true preferences—many discovered they valued flexibility far more than previously believed, while others learned they needed in-person interaction. The technology channel, meanwhile, reflects genuine productivity improvements: better videoconferencing, refined cloud collaboration tools, and organizational learning about managing distributed teams \citep{davis2024work}. These channels interact through workplace arrangements. Workers and firms don't just negotiate wages—they jointly choose how much time to spend remote versus in-person, trading off productivity against amenity value \citep{mas2017}. This joint determination means both channels affect who works where and under what arrangements, making their separation empirically demanding. 
+
+Recent work by \citet{bagga2025job} examines how amenity shocks drive the dynamic adjustment path—the sustained labor reallocation, surge in vacancies, and vertical Beveridge curve loop following the pandemic. Our focus differs: we decompose the equilibrium level shift to quantify how much preferences versus technology contributed. Despite different approaches, we reach the same conclusion about preference dominance.
+
+We combine three data sources to measure both outcomes and underlying characteristics. The Current Population Survey provides labor market outcomes and remote work practices for 2019 and 2024. The Occupational Information Network supplies detailed task content and skill requirements for hundreds of occupations. The Bureau of Labor Statistics Occupational Requirements Survey gives us ground truth on which jobs can feasibly be done remotely. Our analysis focuses on employed wage workers aged 25 to 64. What we lack is equally important: we observe two cross-sectional snapshots, not individual transitions, which means we capture equilibrium shifts but not the adjustment paths that got us there.
+
+Separating preferences from technology requires measuring how suitable different jobs are for remote work. We construct a continuous teleworkability index trained on objective survey data using machine learning. Previous research classified occupations as simply ``teleworkable'' or ``not teleworkable'' \citep{dingel2020many}—a binary split that obscures crucial variation \citep{langemeier2022ability}. A software engineer and a customer service representative might both be teleworkable, yet their remote productivity differs fundamentally. The engineer might lose collaborative synergies when remote; the representative might not. Our continuous measure captures these gradations, revealing that high-skilled workers systematically sort into highly-amenable occupations—a pattern that proves essential for identifying how skill and technology complement each other.
+
+Four empirical patterns motivate our structural approach. First, remote work rose sharply from 6.8\% to 15.9\% between 2019 and 2024—a 134\% relative increase. Second, a steep educational gradient persists: on the one hand college graduates work in far more amenable occupations, yet this gap remained remarkably stable through the pandemic, on the other hand the percentage of time working remotely increased for college graduates during the pandemic and stayed high while non college graduates this number came back to pre-pandemic levels. Third, we document persistent wage premiums even after controlling for education and demographics and industry: we show a concave premium for occupational amenability and an inverted-U premium for actual remote practice that peaks at hybrid arrangements. Fourth, the structure of these premiums shifted: pre-pandemic markets priced potential for remote work, while post-pandemic markets price actual practice. 
+
+Each fact demands a specific modeling ingredient. The persistent wage premium for job amenability, even controlling for observables, reveals sorting on unobserved worker skill, high-ability workers must be matching to high-amenability jobs for reasons standard human capital can't explain. The prevalence of hybrid work, especially the inverted-U wage profile peaking around three days per week remote, rules out simple corner solutions and demands a production technology with interior optima. The massive dispersion in arrangements among workers in identical occupations with identical education proves that match-specific heterogeneity matters—some workers will commute two hours to avoid remote work while others in the same job work fully remote. Hybrid arrangements deserve special emphasis: they're not transitional compromises but optimal steady-state choices that balance collaborative productivity gains against flexibility value. Together, these facts require a model with heterogeneity, non-linear production, and explicit bargaining over both wages and arrangements.
+
+We build a search and matching model where workers and firms meet randomly but match selectively based on mutual gains from trade. Three types of heterogeneity drive the equilibrium. Workers differ in skill—their baseline productivity in any match. Firms differ in technology—how suitable their jobs are for remote work, determined by occupation and organizational infrastructure. Individual matches differ in preferences—idiosyncratic tastes for flexibility that get revealed only after the match forms. The production side features two key mechanisms. Remote and in-person work can substitute, but with diminishing returns, which naturally generates hybrid optima. Worker skill and job technology complement each other, so high-skill workers are substantially more productive in high-amenability jobs—this drives positive assortative matching. On the bargaining side, matched pairs jointly choose both wage and work arrangement to maximize their total surplus \citep{mas2017}, with the wage serving to split the gains and the arrangement balancing productivity against amenity value.
+
+We estimate all model parameters separately for 2019 and 2024, which lets us observe which deep structural features actually changed. The estimation uses moment-matching methods targeting key empirical patterns. Preference parameters—the average taste for flexibility, the dispersion in tastes, and how amenity value curves with remote intensity—come from the observed distribution of work arrangements and how wages vary with actual remote practice. Technology parameters—baseline remote productivity, how worker skill and job technology interact, and how substitutable remote and in-person work are—come from sorting patterns across occupations and wage premiums for job amenability. Estimating both periods separately is crucial: we can't just assume technology improved and back out preferences, or vice versa. By letting the data speak about both channels simultaneously, we avoid prejudging the answer.
+
+The counterfactual decomposition reveals the dominance of preferences. If only preferences had changed while holding technology fixed at 2019 levels, remote work would have reached 12.1\%—a 5.3 percentage point increase that captures 58\% of the actual 9.1 point rise. If only technology had improved while holding preferences constant, remote work would have climbed to just 9.5\%—a 2.7 point gain representing 30\% of the total shift. Compositional changes in workforce demographics account for the remaining 10\%. Technology still matters substantially—we estimate a 46\% increase in baseline remote productivity, validating stories about learning-by-doing and network effects. But preferences changed even more.
+
+Preference dominance has important implications. Because the structural shift occurred primarily in workers' valuations rather than productive capabilities, technology alone cannot account for the persistence we observe. Our findings explain a broader labor market transformation we call the Great Re-Valuation \citep{aksoy2022working}: markets fundamentally shifted from pricing the scarce option of remote work before the pandemic to pricing actual practice afterward. The flattening premium for potential and steepening premium for practice reflect this maturation—what was once an elite perk became a standard negotiated amenity. This amenity shift has contributed to broader wage dynamics in the post-pandemic labor market \citep{barrero2024shift}.
+
+The remainder of the paper proceeds as follows. Section 2 reviews related research on remote work trends, compensating differentials, and equilibrium sorting. Section 3 constructs the teleworkability index and documents key facts. Section 4 presents the structural model. Section 5 describes estimation and identification. Section 6 reports parameters, model fit, and the main decomposition. Section 7 concludes with implications and limitations.
+
+\bibliographystyle{plainnat}
+\bibliography{references}
+
+\end{document}

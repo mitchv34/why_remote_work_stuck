@@ -1,0 +1,24 @@
+# Bootstrap data moments for year 2019
+# Generated on: 2025-10-08 13:26:16
+# Based on 512 bootstrap samples
+# Mean moments computed from bootstrap distribution
+
+DataMoments:
+  job_filling_rate: 0.8161884253425911
+  wage_alpha: 0.1350142810358895
+  wage_h_curvature: 1.4762271260125603
+  wage_psi_slope: -0.03216178706802031
+  var_alpha: 0.011667346656238585
+  p90_p10_logwage: 1.6110163970789984
+  wage_psi_curvature: 0.04651950447697963
+  alpha_psi_slope: 0.2121401172413215
+  wage_h_slope: 1.3652497636601664
+  wage_alpha_curvature: 0.05793527537968315
+  mean_alpha: 0.06746194873951382
+  market_tightness: 1.1930238928757952
+  mean_psi: 0.17158970608369953
+  inperson_share: 0.8866820719215502
+  var_logwage: 0.42136896327152124
+  alpha_h_slope: 0.37533843805207323
+  mean_logwage: 3.0383331846829496
+  alpha_psi_h_ratio: 0.5653006029491419
