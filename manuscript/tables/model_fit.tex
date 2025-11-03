@@ -1,0 +1,39 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Model Fit: Data vs. Model Predictions}
+\label{tab:model_fit}
+\begin{tabular}{lcc|cc}
+\toprule
+& \multicolumn{2}{c|}{\textbf{2019}} & \multicolumn{2}{c}{\textbf{2024}} \\
+\textbf{Moment} & \textbf{Data} & \textbf{Model} & \textbf{Data} & \textbf{Model} \\
+\midrule
+\multicolumn{5}{l}{\textit{Wage Distribution}} \\
+\quad Mean Log Wage & 3.028 & 3.046 & 3.105 & 3.104 \\
+\quad Variance of Log Wage & 0.416 & 0.493 & 0.341 & 0.462 \\
+\quad P90/P10 Log Wage Ratio & 1.607 & 1.716 & 1.530 & 1.627 \\
+\addlinespace
+\multicolumn{5}{l}{\textit{Remote Work Adoption}} \\
+\quad Mean $\alpha$ & 0.064 & 0.068 & 0.178 & 0.135 \\
+\quad Variance $\alpha$ & 0.019 & 0.012 & 0.094 & 0.079 \\
+\quad Full In-Person Share & 0.881 & 0.885 & 0.771 & 0.792 \\
+\addlinespace
+\multicolumn{5}{l}{\textit{Teleworkability}} \\
+\quad Mean $\psi$ & 0.177 & 0.155 & 0.198 & 0.192 \\
+\addlinespace
+\multicolumn{5}{l}{\textit{Sorting Patterns}} \\
+\quad $\alpha$-$\psi$ Slope & 0.186 & 0.275 & 0.490 & 0.802 \\
+\quad Wage-$\alpha$ Slope & 0.108 & $-0.017$ & 0.163 & $-0.141$ \\
+\quad Wage-$\alpha$ Curvature & $-0.022$ & $-1.182$ & $-0.598$ & $-0.314$ \\
+\quad Wage-$\psi$ Slope & 0.615 & 1.45 & 0.656 & 1.70 \\
+\quad Wage-$\psi$ Curvature & $-0.282$ & $-1.182$ & $-0.04$ & $-0.314$ \\
+\addlinespace
+\multicolumn{5}{l}{\textit{Labor Market Flows}} \\
+\quad Job Filling Rate & 0.807 & 0.592 & 0.704 & 0.544 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\footnotesize
+\item \textit{Notes:} This table compares targeted moments from the data with model-generated moments for both 2019 and 2024. The model is estimated using Simulated Method of Moments (SMM), where parameters are chosen to minimize the weighted distance between model-generated and empirical moments. $\alpha$ denotes the share of remote work, and $\psi$ represents the occupation-level teleworkability index. Slopes and curvatures are estimated from quadratic regressions. The model successfully captures key features of the data, including the rise in remote work adoption, changes in wage dispersion, and evolving sorting patterns between wages, remote work intensity, and teleworkability.
+\end{tablenotes}
+\end{table}

@@ -1,0 +1,32 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Parameter Estimates: Structural Shifts from 2019 to 2024}
+\label{tab:parameter_estimates}
+\begin{tabular}{lccc}
+\toprule
+\textbf{Parameter} & \textbf{2019} & \textbf{2024} & \textbf{Change (\%)} \\
+\midrule
+\multicolumn{4}{l}{\textit{Preferences}} \\
+\quad $\chi$ (Amenity Curvature) & 0.634 & 0.409 & $-35.49$ \\
+\quad $\mu_z$ (Preference Dist. Mean) & 0.0088 & 0.0098 & $+12.29$ \\
+\quad $\sigma_z$ (Preference Dist. Std Dev) & 1.254 & 1.629 & $+29.89$ \\
+\addlinespace
+\multicolumn{4}{l}{\textit{Technology}} \\
+\quad $\psi_0$ (Baseline Remote Productivity) & 0.392 & 0.571 & $+45.66$ \\
+\quad $\nu$ (Firm-Technology Complementarity) & 0.032 & 0.039 & $+21.88$ \\
+\quad $\rho$ (Input Substitutability) & 0.999 & 0.999 & $0.00$ \\
+\addlinespace
+\multicolumn{4}{l}{\textit{Skill Distribution ($h \sim \text{Beta}(a_h, b_h)$)}} \\
+\quad $a_h$ & 4.912 & 4.209 & $-14.31$ \\
+\quad $b_h$ & 4.118 & 4.964 & $+20.54$ \\
+\addlinespace
+\multicolumn{4}{l}{\textit{Total Factor Productivity}} \\
+\quad $A_1$ & 14.197 & 16.448 & $+15.86$ \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\footnotesize
+\item \textit{Notes:} This table presents the estimated structural parameters for 2019 and 2024, along with the percentage change between periods. The model is estimated separately for each year using Simulated Method of Moments (SMM). Preference parameters capture workers' taste for remote work flexibility, technology parameters govern the production function for remote vs. in-person work, and skill distribution parameters characterize the heterogeneity in worker productivity. The contribution of each parameter group to the overall increase in remote work adoption is quantified in our decomposition analysis presented in Section~\ref{subsec:decomposition}.
+\end{tablenotes}
+\end{table}

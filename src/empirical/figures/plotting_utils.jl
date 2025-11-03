@@ -163,9 +163,9 @@ Create a standardized axis with consistent styling.
 """
 function create_axis(position, title, xlabel, ylabel; presentation::Bool=PRESENTATION_MODE)
     # Translate labels if in presentation mode
-    title_text = translate_label(title, use_plain=presentation)
-    xlabel_text = translate_label(xlabel, use_plain=presentation)
-    ylabel_text = translate_label(ylabel, use_plain=presentation)
+    title_text = title
+    xlabel_text =xlabel
+    ylabel_text =ylabel
     
     # Larger multipliers for presentation
     font_mult = presentation ? 1.4 : 1.0

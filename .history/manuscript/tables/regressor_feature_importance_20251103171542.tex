@@ -1,0 +1,29 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Feature Importance: Stage 2 Regressor (Intensive Margin)}
+\label{tab:regressor-features}
+\begin{tabular}{clc}
+\toprule
+\textbf{Rank} & \textbf{O*NET Feature} & \textbf{MDI Importance} \\
+\midrule
+1 & Handling and Moving Objects & 0.190 \\
+2 & Controlling Machines and Processes & 0.078 \\
+3 & Assisting and Caring for Others & 0.062 \\
+4 & Spend Time Standing & 0.056 \\
+5 & Performing General Physical Activities & 0.051 \\
+6 & Working with Computers & 0.043 \\
+7 & Spend Time Using Hands to Handle Objects & 0.041 \\
+8 & Inspecting Equipment, Structures, or Materials & 0.038 \\
+9 & Operating Vehicles or Equipment & 0.035 \\
+10 & Deal with Physically Aggressive People & 0.032 \\
+\addlinespace
+\multicolumn{2}{l}{\quad \textit{Cumulative Importance (Top 10)}} & 0.626 \\
+\multicolumn{2}{l}{\quad \textit{Total Features in Model}} & 86 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\footnotesize
+\item \textit{Notes:} This table reports Mean Decrease in Impurity (MDI) importance scores for the top 10 features in the second-stage Random Forest regressor. The regressor predicts the degree of remote work potential (continuous outcome on [0,1]) for occupations classified as amenable in Stage 1. MDI measures the total reduction in mean squared error attributable to splits on each feature, averaged across all trees. The dominance of physical task requirements (Handling/Moving Objects, Controlling Machines, Physical Activities) with negative effects indicates that even among potentially teleworkable occupations, those requiring hands-on work have lower remote potential. Conversely, Working with Computers (rank 6) positively predicts higher $\psi$ values. The top 10 features account for 62.6\% of the model's predictive importance. The regressor was trained on 623 occupations classified as having remote potential (Stage 1 positives) using 86 O*NET features.
+\end{tablenotes}
+\end{table}

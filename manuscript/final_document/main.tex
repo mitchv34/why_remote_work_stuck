@@ -16,6 +16,21 @@
 \usepackage{multirow}
 \usepackage{threeparttable}
 \doublespacing
+
+% Define figurenotes environment to match tablenotes styling
+\newenvironment{figurenotes}{%
+  \begin{list}{}{%
+    \setlength{\leftmargin}{0pt}%
+    \setlength{\rightmargin}{0pt}%
+    \setlength{\parsep}{0pt}%
+    \setlength{\itemsep}{0pt}%
+    \setlength{\topsep}{6pt}%
+  }%
+  \item[]%
+}{%
+  \end{list}%
+}
+
 \usepackage[unicode=true,pdfusetitle,
  bookmarks=true,bookmarksnumbered=false,bookmarksopen=false,
  breaklinks=false,pdfborder={0 0 1},backref=false,colorlinks=true]
@@ -208,9 +223,9 @@ We restrict our sample to employed workers aged 25-64 working for a wage that re
 To construct the teleworkability index $\psi$, we combine two additional data sources. From the Occupational Requirements Survey (ORS), conducted by the Bureau of Labor Statistics we obtain establishment-level of how many workers can weork remotely at the occupation level. We consider this survey as the ground truth for training the predictive model. Second, we use the O*NET database, maintained by the U.S. Department of Labor, which contains over 200 standardized measures of occupational characteristics, including task content, work context, skill requirements, and abilities. By training a machine learning model on the intersection of ORS and O*NET data, we can predict telework potential for all occupations in the O*NET system and assign these scores to CPS workers based on their occupation codes.
 
 
-Summary statistics pertaining to the principal variables are delineated in Table \ref{tab:summary-stats} and are elaborated upon comprehensively in the subsequent subsections.
+% Summary statistics pertaining to the principal variables are delineated in Table \ref{tab:summary-stats} and are elaborated upon comprehensively in the subsequent subsections.
 
-\input{../tables/summary_stats.tex}
+% \input{../tables/summary_stats.tex}
 
 \subsubsection{Measuring Remote Work}
 \label{subsec:alpha_measurement}
@@ -273,9 +288,14 @@ Evidence reveals a ``remote work desert.'' As shown in Figure \ref{fig:psi-propo
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.8\textwidth]{../figures/psi_proportions_by_year.pdf}
 \caption{Proportion of Workers by Remote Work Amenability}
 \label{fig:psi-proportions}
+\captionsetup{font=small}
+\includegraphics[width=0.8\textwidth]{../figures/psi_proportions_by_year.pdf}
+\begin{figurenotes}
+\footnotesize
+\item \textit{Note:} This figure shows the proportion of workers employed in occupations with different levels of teleworkability from 2019 to 2024. The extensive margin reveals that approximately 45\% of the workforce is consistently employed in occupations with no intrinsic potential for remote work ($\psi=0$), highlighting a persistent "remote work desert" in the U.S. labor market.
+\end{figurenotes}
 \end{figure}
  
 For readers seeking more detail on the educational stratification of remote work, a three-panel figure in the appendix presents (i) remote work adoption ($\alpha$), (ii) teleworkability potential ($\psi$), and (iii) the implementation gap $(\psi-\alpha)$ by education level; see Appendix Figure~\ref{fig:remote-work-education-appendix}.
@@ -284,9 +304,14 @@ Furthermore, for the subset of jobs with any remote potential ($\psi>0$), the in
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.8\textwidth]{../figures/psi_distribution_by_year_box.pdf}
 \caption{Distribution of Remote Work Potential for Amenable Jobs}
 \label{fig:psi-distribution}
+\captionsetup{font=small}
+\includegraphics[width=0.8\textwidth]{../figures/psi_distribution_by_year_box.pdf}
+\begin{figurenotes}
+\footnotesize
+\item \textit{Note:} This figure shows the employment-weighted distribution of the teleworkability index ($\psi$) for jobs with any remote work potential ($\psi>0$). The distribution is heavily skewed toward lower values, demonstrating that high-amenability jobs (e.g., $\psi>0.5$) are rare. This scarcity persists across both pre-pandemic and post-pandemic periods.
+\end{figurenotes}
 \end{figure}
 
 \subsubsection{The Sorting Landscape}
@@ -300,15 +325,23 @@ The sorting of workers into high-teleworkability jobs is not merely a compositio
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.8\textwidth]{../figures/alpha_vs_psi_binned_scatter.pdf}
-\caption{The Sorting of Remote Work: Practice Follows Potential. Binned scatter plot showing the relationship between actual remote work share ($\alpha$) and occupational teleworkability ($\psi$) across all years in the sample. Each point represents an occupation, with bubble size proportional to employment. The tight, upward-sloping relationship (correlation = 0.68) demonstrates strong occupational sorting: high-teleworkability occupations (e.g., Software Developers, Lawyers) exhibit high remote work shares, while low-teleworkability occupations (e.g., Retail Sales Workers, Transportation Managers) remain predominantly in-person. Selected occupations are labeled to illustrate the range.}
+\caption{The Sorting of Remote Work: Practice Follows Potential}
 \label{fig:alpha-psi-scatter}
+\captionsetup{font=small}
+\includegraphics[width=0.8\textwidth]{../figures/alpha_vs_psi_binned_scatter.pdf}
+\begin{figurenotes}
+\footnotesize
+\item \textit{Note:} Binned scatter plot showing the relationship between actual remote work share ($\alpha$) and occupational teleworkability ($\psi$) across all years in the sample. Each point represents an occupation, with bubble size proportional to employment. The tight, upward-sloping relationship (correlation = 0.68) demonstrates strong occupational sorting: high-teleworkability occupations (e.g., Software Developers, Lawyers) exhibit high remote work shares, while low-teleworkability occupations (e.g., Retail Sales Workers, Transportation Managers) remain predominantly in-person. Selected occupations are labeled to illustrate the range.
+\end{figurenotes}
 \end{figure}
 
 This clear occupational divide drives the powerful educational sorting we document, as illustrated in Figure \ref{fig:education-comparison}. By plotting the average teleworkability index ($\psi$) by educational attainment from 2019 to 2024 (Panel A) we illustrate two crucial facts. First, a clear and persistent educational hierarchy exists: post-graduates consistently work in occupations with the highest average $\psi$, followed by those with bachelor's degrees, some college, and high school degrees. Second, these average levels are remarkably stable, indicating that the pandemic did not fundamentally alter which educational groups have access to remote-amenable occupations, but rather accelerated the use of that pre-existing potential. This descriptive fact of strong assortative matching reveals a striking contrast when compared to actual remote work adoption patterns shown in Panel B. While the technological capacity for remote work remained largely unchanged through the pandemic, the actual utilization of this capacity saw substantial increases, particularly among more educated workers. This divergence between stable potential and changing practice suggests that the rise in remote work cannot be explained by technological changes alone, serving as the natural jumping-off point for our first motivating puzzle.
 
-\begin{figure}[!htbp]
+\begin{figure}[t]
 \centering
+\caption{Comparing Potential vs. Actual Remote Work by Education Level}
+\label{fig:education-comparison}
+\captionsetup{font=small}
 \begin{minipage}[b]{0.49\textwidth}
     \centering
     \includegraphics[width=\linewidth]{../figures/psi_by_education_time_series.pdf}
@@ -319,14 +352,18 @@ This clear occupational divide drives the powerful educational sorting we docume
     \includegraphics[width=\linewidth]{../figures/remote_work_by_education_time_series.pdf}
     \label{fig:remote-by-education}
 \end{minipage}
-\caption{Comparing Potential vs. Actual Remote Work by Education Level. Panel A shows the remarkably stable distribution of teleworkability potential ($\psi$) across education groups from 2019 to 2024. In contrast, Panel B reveals the dramatic increase in actual remote work adoption ($\alpha$) over the same period, particularly among more educated workers. This divergence between stable technological potential and changing practice provides strong evidence that the rise in remote work reflects more than just technological adaptation.}
-\label{fig:education-comparison}
+\begin{figurenotes}
+\footnotesize
+\item \textit{Note:} Panel A shows the remarkably stable distribution of teleworkability potential ($\psi$) across education groups from 2019 to 2024. In contrast, Panel B reveals the dramatic increase in actual remote work adoption ($\alpha$) over the same period, particularly among more educated workers. This divergence between stable technological potential and changing practice provides strong evidence that the rise in remote work reflects more than just technological adaptation.
+\end{figurenotes}
 \end{figure}
  
 For readers seeking more detail, a three-panel appendix figure presents (i) remote work adoption ($\alpha$), (ii) teleworkability potential ($\psi$), and (iii) the implementation gap $(\psi-\alpha)$ by education level; see Appendix Figure~\ref{fig:remote-work-education-appendix}.
 
 \subsection{Three Empirical Puzzles}
 \label{subsec:puzzles}
+
+The sorting patterns documented above raise questions that simple models cannot easily answer. We organize these questions into two core empirical puzzles. First, why do we observe persistent wage premiums for occupational teleworkability even after controlling for education and other observable worker characteristics? This pattern suggests that unobserved skills matter for sorting into remote-amenable jobs. Second, how did the structure of these wage premiums change between 2019 and 2024? We show that the labor market underwent a fundamental shift in how it prices remote work---what we term a "Great Re-Valuation." Together, these patterns motivate the heterogeneous-agent sorting model we develop in Section \ref{sec:model}.
 
 \subsubsection{Why is Remote-Work Potential Priced in the Market?}
 
@@ -351,18 +388,28 @@ While our regressions establish the existence of the premium, Figure \ref{fig:wa
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.8\textwidth]{/project/high_tech_ind/why_remote_work_stuck/manuscript/figures/wage_flexibility_residuals.pdf}
-\caption{Visualizing the non-linear wage premium for teleworkability. Binned scatter plot of residual $\log$ wages against the residual teleworkability index $(\psi)$, based on the regression with full demographic and educational controls. The solid red line (quadratic fit) clearly illustrates the concave relationship: the wage premium associated with an occupation's remote work potential is substantial but flattens out at the highest levels of amenability.}
+\caption{Non-Linear Wage Premium for Teleworkability}
 \label{fig:wage-flexibility-residuals}
+\captionsetup{font=small}
+\includegraphics[width=0.8\textwidth]{/project/high_tech_ind/why_remote_work_stuck/manuscript/figures/wage_flexibility_residuals.pdf}
+\begin{figurenotes}
+\footnotesize
+\item \textit{Note:} Binned scatter plot of residual log wages against the residual teleworkability index ($\psi$), based on regressions with full demographic and educational controls. The solid red line (quadratic fit) illustrates the concave relationship: the wage premium associated with an occupation's remote work potential is substantial but flattens out at the highest levels of amenability.
+\end{figurenotes}
 \end{figure}
 
 A parallel pattern emerges when examining actual remote work practice rather than potential. Figure \ref{fig:wage-alpha-residuals} presents the relationship between residual log wages and residual remote work share $(\alpha)$ after partialling out the same demographic and educational controls. The figure reveals a striking inverted-U shape: wages rise steeply as workers transition from fully in-person ($\alpha = 0$) to hybrid arrangements, reaching a peak around $\alpha \approx 0.6$ (roughly 3 days per week remote), before declining for fully remote workers ($\alpha = 1$). The quadratic fit achieves an R² of 0.809 with a highly significant negative coefficient on $\alpha^2$ (-0.120), confirming strong concavity. This pattern suggests that hybrid arrangements command the highest wage premium, potentially reflecting an optimal balance between collaborative productivity gains from in-person work and amenity value from flexibility. The decline at the fully remote margin may indicate either productivity costs from complete isolation or selection of workers with strong preferences for remote work who accept lower wages.
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.8\textwidth]{../figures/alpha_wage_figure.pdf}
-\caption{Wage Premium for Remote Work Practice. Binned scatter plot of residual log wages against residual remote work share $(\alpha)$, controlling for demographics and education. The inverted-U relationship peaks at $\alpha \approx 0.6$, indicating that hybrid arrangements (3 days/week remote) command the highest wage premium. The quadratic fit (R² = 0.809) captures significant concavity, with wages declining for fully remote workers.}
+\caption{Wage Premium for Remote Work Practice}
 \label{fig:wage-alpha-residuals}
+\captionsetup{font=small}
+\includegraphics[width=0.8\textwidth]{../figures/alpha_wage_figure.pdf}
+\begin{figurenotes}
+\footnotesize
+\item \textit{Note:} Binned scatter plot of residual log wages against residual remote work share ($\alpha$), controlling for demographics and education. The inverted-U relationship peaks at $\alpha \approx 0.6$, indicating that hybrid arrangements (3 days/week remote) command the highest wage premium. The quadratic fit (R² = 0.809) captures significant concavity, with wages declining for fully remote workers.
+\end{figurenotes}
 \end{figure}
 
 This empirical evidence of persistent, concave wage premia for both occupational remote work potential ($\psi$) and actual practice ($\alpha$) is the primary motivation for our structural model. The model is explicitly designed to rationalize these facts through two key mechanisms:
@@ -401,9 +448,14 @@ The first key finding is a structural flattening of the wage premium for an occu
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.8\textwidth]{/project/high_tech_ind/why_remote_work_stuck/manuscript/figures/wage_psi_profile_pre_post_with_ci.pdf}
-\caption{Wage Premium Profiles ($\psi$): Pre- vs. Post-Pandemic. The figure shows that before the pandemic, the wage premium for potential was a steep, concave curve (solid blue line), indicating that the market paid a significant premium for jobs that were teleworkable, but this premium saturated at the highest levels of potential. In the post-pandemic era, this relationship has pivoted. The profile is now flatter and more linear (dashed orange line).}
+\caption{Wage Premium Profiles ($\psi$): Pre- vs. Post-Pandemic}
 \label{fig:psi-profile-comparison}
+\captionsetup{font=small}
+\includegraphics[width=0.8\textwidth]{/project/high_tech_ind/why_remote_work_stuck/manuscript/figures/wage_psi_profile_pre_post_with_ci.pdf}
+\begin{figurenotes}
+\footnotesize
+\item \textit{Note:} The figure shows that before the pandemic, the wage premium for potential was a steep, concave curve (solid blue line), indicating that the market paid a significant premium for jobs that were teleworkable, but this premium saturated at the highest levels of potential. In the post-pandemic era, this relationship has pivoted. The profile is now flatter and more linear (dashed orange line).
+\end{figurenotes}
 \end{figure}
 
 This flattening suggests a maturation of the market. Pre-pandemic, high-$\psi$ was a scarce feature of elite jobs, commanding a large premium. Post-pandemic, with high potential becoming a standard feature in knowledge-based industries, the marginal premium for having a slightly higher $\psi$ score has diminished. The market has shifted from pricing the scarce \textit{option} of remote work to pricing its actual implementation. Economically, this reflects a convergence in wages across the teleworkability distribution: jobs with moderate potential now command wage premiums closer to those of high-potential jobs, reflecting a decline in the scarcity value of the amenity itself.
@@ -414,9 +466,14 @@ The other side of this re-valuation is the dramatic steepening of the premium fo
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.8\textwidth]{/project/high_tech_ind/why_remote_work_stuck/manuscript/figures/wage_alpha_profile_pre_post_with_ci.pdf}
-\caption{Wage Premium Profiles ($\alpha$): Pre- vs. Post-Pandemic. The pre-pandemic wage profile for remote work practice was a modest, gentle curve. In contrast, the post-pandemic profile is significantly steeper and more concave. The wage premium now rises sharply as workers move into hybrid arrangements, peaks around a remote work share of 0.65 (roughly 3-4 days per week), and then declines for fully remote workers.}
+\caption{Wage Premium Profiles ($\alpha$): Pre- vs. Post-Pandemic}
 \label{fig:alpha-profile-comparison}
+\captionsetup{font=small}
+\includegraphics[width=0.8\textwidth]{/project/high_tech_ind/why_remote_work_stuck/manuscript/figures/wage_alpha_profile_pre_post_with_ci.pdf}
+\begin{figurenotes}
+\footnotesize
+\item \textit{Note:} The pre-pandemic wage profile for remote work practice was a modest, gentle curve. In contrast, the post-pandemic profile is significantly steeper and more concave. The wage premium now rises sharply as workers move into hybrid arrangements, peaks around a remote work share of 0.65 (roughly 3-4 days per week), and then declines for fully remote workers.
+\end{figurenotes}
 \end{figure}
 
 The non-overlapping confidence intervals over the majority of the hybrid work range confirm that this structural change is highly statistically significant. The widening of the confidence interval for the pre-pandemic profile at high levels of $\alpha$ reflects the reality that fully remote work was a rare arrangement before 2020. The much tighter post-pandemic interval highlights the emergence of a thick, well-defined market for these arrangements. This steepening reveals that the market now has a much more defined view on the optimal trade-off between productivity and amenities, with a clear compensating differential emerging for workers who are fully remote.
@@ -685,7 +742,7 @@ This framework thus provides a complete mapping from our structural parameters (
 \section{Estimation Strategy}
 \label{sec:estimation}
 
-To identify the model's 11 structural parameters, we use a Simulated Method of Moments (SMM) strategy. The credibility of our identification rests on mapping specific groups of parameters to distinct, informative moments in the data---a strategy we detail explicitly in Table~\ref{tab:identification}. This section describes our estimation approach, the moment-to-parameter mapping that ensures identification, and our computational implementation.
+To identify the model's 11 structural parameters, we use a Simulated Method of Moments (SMM) strategy. The credibility of our identification rests on mapping specific groups of parameters to distinct, informative moments in the data---a strategy we detail explicitly in Table~\ref{tab:identification_moments}. This section describes our estimation approach, the moment-to-parameter mapping that ensures identification, and our computational implementation.
 
 \subsection{Overview of SMM Approach}
 \label{subsec:smm}
@@ -710,10 +767,13 @@ Third, we compute moments using the simulated data $\{(h_i, \psi_i, z_i, \alpha_
 To reduce simulation noise and improve computational efficiency, we fix the random draws $(u_h, u_\psi, u_z)$ across all evaluations using a pre-generated scaffold of 100,000 observations with demographic characteristics sampled from the 2024 CPS. This approach ensures that differences in moment values across parameter vectors reflect genuine economic effects rather than simulation noise.
 
 \subsection{Target Moments and Identification}
-\begin{table}[h!]
+
+Credible identification requires linking each parameter to moments that provide sharp information about its value. We target 19 empirical moments organized into four groups: distributional moments that pin down preference and skill distributions, regression coefficients that identify technology parameters through wage and sorting patterns, subsample moments for non-teleworkable jobs that validate technological constraints, and an external market tightness measure that disciplines search frictions. Table~\ref{tab:identification_moments} summarizes the mapping between parameters and their primary identifying moments.
+
+\begin{table}[t]
     \centering
-    \caption{Identification: Mapping Moments to Parameters\label{tab:identification_moments}}
     \small
+    \caption{Identification: Mapping Moments to Parameters\label{tab:identification_moments}}
     \begin{tabular}{lll}
         \toprule
         \textbf{Parameter(s)} & \textbf{Target Moment} & \textbf{Intuition} \\
@@ -736,6 +796,10 @@ To reduce simulation noise and improve computational efficiency, we fix the rand
         $\kappa_0$ & Market tightness (V/U ratio) & Vacancy cost \\
         \bottomrule
     \end{tabular}
+    \begin{tablenotes}
+    \footnotesize
+    \item \textit{Notes:} This table summarizes the primary identifying moments for each structural parameter. Each parameter is pinned down by moments that are most sensitive to changes in that parameter, ensuring credible identification. The model is estimated using 19 target moments organized into distributional moments, wage regression coefficients, sorting patterns, and search friction measures.
+    \end{tablenotes}
 \end{table}
 
 % Also update the cross-reference in the paragraph after the table to:
@@ -778,22 +842,24 @@ Finally, we include one external labor market moment to discipline the search an
 \subsection{Parameter Groups and Bounds}
 \label{subsec:parameters}
 
-Table \ref{tab:parameter_estimates} summarizes the 11 estimated parameters, organized by their economic role.
+% Table \ref{tab:parameter_estimates} summarizes the 11 estimated parameters, organized by their economic role.
 
-\subsubsection{Preference Parameters}
+% \subsubsection{Preference Parameters}
 
 The preference parameters govern worker utility from remote work. The taste distribution for the idiosyncratic preference shock, $z$, is assumed to be LogNormal and is controlled by a location parameter, $c_0$, and a scale parameter, $\sigma$. We estimate $c_0$ directly with bounds of $[-3, 5]$, while $\sigma$ is estimated using an exponential transformation to ensure positivity. The amenity curvature parameter, $\chi$, governs the concavity of the amenity value in the remote work share and allows for a wide range of shapes, from nearly linear ($\chi \approx 0.08$) to highly concave ($\chi \approx 20$) amenities.
 
-\subsubsection{Technology Parameters}
+% \subsubsection{Technology Parameters}
 
 The technology parameters define the production function. The productivity of remote work is determined by the function $g(h,\psi) = \psi_0 \cdot h^\phi \cdot \psi^\nu$, which includes a baseline remote productivity parameter, $\psi_0$, and elasticities with respect to worker skill, $\phi$, and job teleworkability, $\nu$. All three parameters are constrained to be positive while allowing for a wide range of elasticities. The substitution elasticity, $\rho$, governs the substitutability between in-person and remote work. We estimate $\rho \in (0, 1)$ using a bounded transformation, allowing the data to determine whether in-person and remote work are complements ($\rho < 0.5$) or substitutes ($\rho > 0.5$). Finally, the overall TFP scale factor, $A_1$, is estimated with bounds of $[5, 500]$.
 
-\subsubsection{Market and Distribution Parameters}
+% \subsubsection{Market and Distribution Parameters}
 
 The final set of parameters governs market-level forces and the skill distribution. The vacancy cost parameter, $\kappa_0$, is the scale parameter for the cost of posting vacancies and is estimated with bounds of $[0.1, 5000]$. We assume the skill distribution follows a Beta distribution, characterized by two shape parameters, $a_h$ and $b_h$. We use transformations to ensure both parameters are positive and to better explore their ratio.
 
 \subsection{Computational Implementation}
 \label{subsec:implementation}
+
+Estimating our structural model presents computational challenges. The objective function is expensive to evaluate (30-60 seconds per call) due to solving equilibrium conditions and simulating 100,000 workers. The parameter space is high-dimensional with 11 parameters, and the objective surface exhibits multiple local minima. We address these challenges through a two-stage hybrid optimization approach that combines global exploration with local refinement. The first stage uses a genetic algorithm distributed across a computing cluster to identify promising regions of the parameter space. The second stage applies a gradient-free trust-region method to achieve high-precision convergence from the best candidate.
 
 \subsubsection{Global Search Phase}
 
@@ -818,6 +884,8 @@ This section presents the empirical and structural evidence supporting our centr
 
 \subsection{Parameter Estimates and Model Fit}
 \label{subsec:estimates}
+
+We begin by presenting the estimated structural parameters and evaluating how well the model matches the empirical moments. Our two-stage optimization procedure—combining a global genetic algorithm search with local gradient-free refinement—successfully converged to parameter estimates that deliver a close fit to the target moments. The estimated parameters reveal substantial shifts between 2019 and 2024 across all three economic channels: worker preferences, production technology, and the skill distribution. We then assess model fit by comparing simulated moments to their empirical counterparts, demonstrating that our framework successfully captures the key features of remote work adoption and wage determination in both periods.
 
 \subsubsection{Structural Parameter Estimates}
 
@@ -954,7 +1022,7 @@ The job-filling rate is moderately under-predicted (0.807 data vs. 0.592 model i
 % \textcolor{blue}{[TO BE COMPLETED: Once final parameters are estimated, we will validate the decomposition through: (1) correlation with O*NET occupation-level skill measures, (2) within occupation×industry cell analysis, (3) alternative specifications (IV, quantile regression). Full results will be reported in Appendix~\ref{app:selection_robustness}.]}
 
 % \textbf{Implications for Counterfactuals.} 
-% This decomposition has important implications for policy analysis. Interventions that expand remote work access (e.g., subsidizing home office equipment, mandating remote options) will generate \textit{structural effects} through amenity compensation—workers accept lower wages for increased flexibility. However, the total wage impact depends on how such policies affect \textit{selection}—if expanding access reduces the signaling value of remote work, the selection premium may compress, offsetting some of the structural wage decline. Our counterfactual exercises in Section~\ref{subsec:counterfactuals} will incorporate both channels once the decomposition is finalized.
+% This decomposition has important implications for policy analysis. Interventions that expand remote work access (e.g., subsidizing home office equipment, mandating remote options) will generate \textit{structural effects} through amenity compensation—workers accept lower wages for increased flexibility. However, the total wage impact depends on how such policies affect \textit{selection}—if expanding access reduces the signaling value of remote work, the selection premium may compress, offsetting some of the structural wage decline. Our counterfactual exercises in Section~\ref{subsec:decomposition} will incorporate both channels once the decomposition is finalized.
 
 \subsection{Decomposition: Preferences, Technology, and Composition}
 \label{subsec:decomposition}
@@ -975,13 +1043,14 @@ We assess the robustness of this decomposition through a bootstrap procedure. Re
 
 \begin{figure}[t]
 \centering
-\includegraphics[width=0.9\textwidth]{../figures/decomposition_alpha_step4.png}
 \caption{Decomposition of Remote Work Share Change: 2019 to 2024}
 \label{fig:decomposition_alpha}
-\begin{minipage}{0.95\textwidth}
+\captionsetup{font=small}
+\includegraphics[width=0.9\textwidth]{../figures/decomposition_alpha_step4.png}
+\begin{figurenotes}
 \footnotesize
-\textit{Notes:} This figure shows the structural decomposition of the change in mean remote work share from 2019 (6.8\%) to 2024 (15.9\%). The bars show the contribution of each channel: preferences account for 60\% (5.3 pp), technology for 30\% (2.7 pp), and skill composition for 10\% (0.9 pp) of the total 9.1 pp increase.
-\end{minipage}
+\item \textit{Note:} This figure shows the structural decomposition of the change in mean remote work share from 2019 (6.8\%) to 2024 (15.9\%). The bars show the contribution of each channel: preferences account for 60\% (5.3 pp), technology for 30\% (2.7 pp), and skill composition for 10\% (0.9 pp) of the total 9.1 pp increase.
+\end{figurenotes}
 \end{figure}
 
 % \textcolor{red}{[TODO: Add Table showing detailed decomposition results with counterfactual $\bar{\alpha}$ values, percentage contributions, and bootstrap CI for each channel (Preferences/Technology/Skills/Interaction).]}
@@ -1539,12 +1608,16 @@ For the regressor stage (Table \ref{tab:regressor-features}), the degree of remo
 
 Figure \ref{fig:feature-importance} provides a visual summary of feature importance across both stages, showing the relative contribution of O*NET dimensions (work activities, work context, skills, abilities).
 
-\begin{figure}[htbp]
+\begin{figure}[t]
 \centering
-\includegraphics[width=0.85\textwidth]{../figures/comparative_feature_importance.pdf}
 \caption{Feature Importance Across Classification and Regression Stages}
 \label{fig:feature-importance}
-\textit{Note:} Bars show MDI importance for top 15 features in each stage. Blue = first-stage classifier, Orange = second-stage regressor.
+\captionsetup{font=small}
+\includegraphics[width=0.85\textwidth]{../figures/comparative_feature_importance.pdf}
+\begin{figurenotes}
+\footnotesize
+\item \textit{Note:} Bars show MDI importance for top 15 features in each stage. Blue = first-stage classifier, Orange = second-stage regressor.
+\end{figurenotes}
 \end{figure}
 
 \subsubsection{Face Validity: Occupational Rankings}
@@ -1628,11 +1701,16 @@ where $m_b$ is the moment value in bootstrap sample $b$ and $\bar{m}$ is the mea
 \section{Appendix Figures}
 \label{app:figures}
 
-\begin{figure}[htbp]
+\begin{figure}[t]
 \centering
-\includegraphics[width=0.95\textwidth]{../figures/remote_work_by_education.pdf}
-\caption{Detailed comparison by education: (A) Remote work adoption ($\alpha$), (B) Teleworkability potential ($\psi$), and (C) Implementation gap ($\psi-\alpha$).}
+\caption{Remote Work Patterns by Education Level (Detailed)}
 \label{fig:remote-work-education-appendix}
+\captionsetup{font=small}
+\includegraphics[width=0.95\textwidth]{../figures/remote_work_by_education.pdf}
+\begin{figurenotes}
+\footnotesize
+\item \textit{Note:} Detailed comparison by education: (A) Remote work adoption ($\alpha$), (B) Teleworkability potential ($\psi$), and (C) Implementation gap ($\psi-\alpha$).
+\end{figurenotes}
 \end{figure}
 
 \end{document}

@@ -1,0 +1,29 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Feature Importance: Stage 1 Classifier (Extensive Margin)}
+\label{tab:classifier-features}
+\begin{tabular}{clc}
+\toprule
+\textbf{Rank} & \textbf{O*NET Feature} & \textbf{MDI Importance} \\
+\midrule
+1 & Electronic Mail & 0.185 \\
+2 & Telephone & 0.092 \\
+3 & Interacting with Computers & 0.067 \\
+4 & Face-to-Face Discussions & 0.054 \\
+5 & Contact with Others & 0.048 \\
+6 & Freedom to Make Decisions & 0.043 \\
+7 & Establishing and Maintaining Relationships & 0.039 \\
+8 & Structured versus Unstructured Work & 0.037 \\
+9 & Communicating with Supervisors & 0.035 \\
+10 & Working with Work Group or Team & 0.032 \\
+\addlinespace
+\multicolumn{2}{l}{\quad \textit{Cumulative Importance (Top 10)}} & 0.632 \\
+\multicolumn{2}{l}{\quad \textit{Total Features in Model}} & 86 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\footnotesize
+\item \textit{Notes:} This table reports Mean Decrease in Impurity (MDI) importance scores for the top 10 features in the first-stage Random Forest classifier. The classifier predicts whether an occupation has any potential for remote work (binary outcome). MDI measures the total reduction in node impurity (Gini coefficient) attributable to splits on each feature, averaged across all trees in the forest. Higher values indicate features that provide more discriminatory power. The dominance of communication-related features (Electronic Mail, Telephone, Face-to-Face Discussions) reflects that remote work fundamentally depends on the ability to coordinate and communicate without physical presence. The top 10 features collectively account for 63.2\% of the model's total predictive importance. The classifier was trained on 812 occupations from the BLS Occupational Requirements Survey with 86 O*NET work activity, work context, skill, and ability features.
+\end{tablenotes}
+\end{table}

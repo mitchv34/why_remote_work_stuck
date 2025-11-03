@@ -1,0 +1,31 @@
+\begin{table}[t]
+\centering
+\small
+\caption{Machine Learning Model Performance: Two-Stage Teleworkability Index Construction}
+\label{tab:ml-performance}
+\begin{tabular}{lcc}
+\toprule
+\textbf{Metric} & \textbf{Stage 1: Classifier} & \textbf{Stage 2: Regressor} \\
+\midrule
+\multicolumn{3}{l}{\textit{Primary Metrics}} \\
+\quad Precision & 0.906 & --- \\
+\quad Recall & 0.994 & --- \\
+\quad F1-Score & 0.948 & --- \\
+\quad Accuracy & 0.923 & --- \\
+\addlinespace
+\quad R² & --- & 0.568 \\
+\quad Mean Absolute Error (MAE) & --- & 0.069 \\
+\quad Root Mean Squared Error (RMSE) & --- & 0.112 \\
+\quad Correlation with Ground Truth & --- & 0.754 \\
+\addlinespace
+\multicolumn{3}{l}{\textit{Sample Information}} \\
+\quad Training Observations & 812 & 623 \\
+\quad Test Observations & 204 & 156 \\
+\quad Cross-Validation Folds & 5 & 5 \\
+\bottomrule
+\end{tabular}
+\begin{tablenotes}
+\footnotesize
+\item \textit{Notes:} This table reports out-of-sample performance metrics for the two-stage Random Forest model used to construct the teleworkability index $\psi$. Stage 1 (Classifier) predicts whether an occupation has any remote work potential (binary classification). Stage 2 (Regressor) predicts the degree of remote potential for occupations classified as amenable (continuous prediction on [0,1]). Both models are trained on BLS Occupational Requirements Survey (ORS) data with O*NET occupational characteristics as features. The high recall (0.994) in Stage 1 ensures nearly all teleworkable occupations are captured, while the R² of 0.568 in Stage 2 indicates meaningful predictive power for the intensive margin. MAE is reported in index units (0-1 scale), where 0.069 corresponds to 6.9 percentage points.
+\end{tablenotes}
+\end{table}
